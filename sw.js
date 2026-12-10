@@ -5,7 +5,7 @@
  *  - index.html은 "네트워크 먼저": 인터넷이 되면 언제나 새 버전, 안 되면 저장된 화면.
  *  - 아이콘·manifest를 바꿨다면 아래 CACHE 숫자를 올려 주세요(v1 → v2).
  */
-const CACHE = 'ce-v1';
+const CACHE = 'ce-v2';
 const SHELL = ['./', './index.html', './manifest.json', './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png'];
 
 self.addEventListener('install', e => {
@@ -38,8 +38,8 @@ self.addEventListener('fetch', e => {
     return;
   }
 
-  // 글꼴(구글 폰트): 저장본 먼저, 없으면 받아서 저장
-  if (url.hostname === 'fonts.googleapis.com' || url.hostname === 'fonts.gstatic.com') {
+  // 글꼴(구글 폰트)·PDF 미리보기 도구(cdnjs): 저장본 먼저, 없으면 받아서 저장
+  if (url.hostname === 'fonts.googleapis.com' || url.hostname === 'fonts.gstatic.com' || url.hostname === 'cdnjs.cloudflare.com') {
     e.respondWith(
       caches.match(req).then(hit => hit || fetch(req).then(res => {
         const copy = res.clone(); caches.open(CACHE).then(c => c.put(req, copy)); return res;

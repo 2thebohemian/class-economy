@@ -6,8 +6,8 @@
 <title>학급 경제 나라</title>
 <!-- [PWA] 앱 설치 정보 -->
 <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#fcc419">
-<meta name="description" content="우리 반 작은 나라의 은행 · 증권 · 기업 · 국가예산">
+<meta name="theme-color" content="#FBFF00">
+<meta name="description" content="우리 반 작은 나라의 은행 · 증권 · 기업 · 국가예산 · 학부모 알림">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -16,64 +16,73 @@
 <meta name="apple-mobile-web-app-title" content="학급 경제 나라">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700;900&display=swap" rel="stylesheet">
+<!-- 플랫 디자인: 본문 Noto Sans KR + 메뉴·버튼 아이콘은 단색 Noto Emoji -->
+<link href="https://fonts.googleapis.com/css2?family=Noto+Emoji:wght@500&family=Noto+Sans+KR:wght@400;700;900&display=swap" rel="stylesheet">
 <style>
+/* =====================================================
+   플랫 디자인 — 그림자·그라데이션 없이 선명한 단색 면과 단순한 아이콘
+   주조색 #FBFF00 (20%) · 배경색 #FFFFFF (40%) · 강조색 #398E0B (20%) · 기타 #000000 (20%)
+   하양 = 바탕·카드 본문·입력칸 / 노랑 = 상단바·카드 제목줄·창 머리·강조 칸
+   초록 = 버튼·선택된 메뉴·핵심 카드 / 검정 = 옆 메뉴·하단바·테두리·글자
+   빨강·파랑은 금액의 마이너스·주식 등락·위험 표시에만 조금 씀
+   ===================================================== */
 :root{
-  --o9:#0d0d0d; --o8:#1a1a1a; --o7:#2b2b2b; --o6:#3d3a32; --o5:#f59f00; --o4:#fcc419; --o3:#ffe066; --o2:#ffec99; --o1:#fff9db;
-  --ink:#1f1d17; --muted:#6b6455; --line:rgba(60,45,0,.12);
-  --plus:#2b8a3e; --minus:#d64545; --up:#e03131; --down:#1c7ed6; --ok:#2b9a66; --gold:#e8b84a;
-  --r:24px; --r-sm:14px;
-  --sh:0 14px 30px -12px rgba(45,35,0,.35), 0 4px 10px -4px rgba(45,35,0,.18);
-  --sh-in:inset 0 2px 5px rgba(45,35,0,.12), inset 0 -1px 0 rgba(255,255,255,.9);
-  --bevel:inset 0 1px 0 rgba(255,255,255,.95), inset 0 -2px 0 rgba(60,45,0,.06);
+  --y:#FBFF00; --w:#FFFFFF; --g:#398E0B; --k:#000000;
+  --ink:#000; --muted:#555; --line:rgba(0,0,0,.16); --bd:2px solid #000;
+  --plus:#398E0B; --minus:#D92D20; --up:#D92D20; --down:#1D5FD6; --ok:#398E0B; --gold:#000;
+  --r:14px; --r-sm:10px;
+  --font:'Noto Sans KR',system-ui,-apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;
+  --icon:'Noto Sans KR','Noto Emoji',system-ui,sans-serif; /* 메뉴·버튼의 이모지는 단색 아이콘으로 */
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;padding:0}
-body{font-family:'Noto Serif KR',serif;color:var(--ink);background:linear-gradient(180deg,#fff9db 0%,#fff3bf 45%,#ffe8a3 100%) fixed;min-height:100vh;word-break:keep-all;overflow-wrap:break-word;line-height:1.55;font-size:15px}
+body{font-family:var(--font);color:var(--ink);background:var(--w);min-height:100vh;word-break:keep-all;overflow-wrap:break-word;line-height:1.55;font-size:15px}
 [hidden]{display:none!important}
 button,input,select,textarea{font:inherit;color:inherit}
 small{font-size:12.5px}
 .muted{color:var(--muted)}
 .mono{font-variant-numeric:tabular-nums;letter-spacing:.02em}
 .plus{color:var(--plus)} .minus{color:var(--minus)} .up{color:var(--up)} .down{color:var(--down)}
-hr{border:none;border-top:1px dashed var(--line);margin:14px 0}
+hr{border:none;border-top:2px solid var(--k);margin:14px 0}
+.sn span,.bn .bi,.card-h,.tab,.btn,.pill,.chip,#title,.tx-ic,.legend,.mh h3,.icon-btn:not(.ava-btn),.seat em,.empty,.note b,.thr-ic{font-family:var(--icon)}
 
 /* ---------- 상단바 · 사이드바 · 하단바 ---------- */
-#top{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:10px;padding:10px 16px;background:linear-gradient(180deg,rgba(255,255,255,.9),rgba(255,251,230,.88));backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,255,255,.7);box-shadow:0 6px 18px -12px rgba(45,35,0,.4)}
-#title{flex:1;min-width:0;font-weight:900;font-size:18px;color:var(--o8);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#top{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:10px;padding:10px 16px;background:var(--y);border-bottom:var(--bd)}
+#title{flex:1;min-width:0;font-weight:900;font-size:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .top-r{display:flex;gap:8px;align-items:center}
-.icon-btn{width:42px;height:42px;border-radius:14px;border:1px solid rgba(255,255,255,.9);background:linear-gradient(180deg,#fff,#fff1c2);box-shadow:var(--sh),var(--bevel);cursor:pointer;font-size:18px;display:grid;place-items:center;padding:0;color:var(--o8)}
-.icon-btn:active,.icon-btn.on{box-shadow:var(--sh-in);transform:translateY(1px)}
-.icon-btn.ava-btn{background:none;border:none;box-shadow:none}
-#side{position:fixed;top:0;left:0;bottom:0;width:260px;z-index:50;background:linear-gradient(180deg,var(--o8),var(--o9));color:#fff8dc;padding:18px 14px;display:flex;flex-direction:column;gap:10px;transform:translateX(-105%);transition:transform .28s ease;box-shadow:8px 0 30px rgba(45,35,0,.35);overflow-y:auto}
+.icon-btn{position:relative;width:42px;height:42px;border-radius:12px;border:var(--bd);background:var(--w);cursor:pointer;font-size:18px;display:grid;place-items:center;padding:0;color:var(--k)}
+.icon-btn:active,.icon-btn.on{background:var(--k);color:var(--y)}
+.icon-btn .badge{position:absolute;top:-7px;right:-7px;margin:0}
+.icon-btn.ava-btn{background:none;border:none;width:auto}
+#side{position:fixed;top:0;left:0;bottom:0;width:260px;z-index:50;background:var(--k);color:var(--w);padding:18px 14px;display:flex;flex-direction:column;gap:10px;transform:translateX(-105%);transition:transform .25s ease;border-right:var(--bd);overflow-y:auto}
 body.side-open #side{transform:none}
-#scrim{position:fixed;inset:0;background:rgba(45,35,0,.4);z-index:40;opacity:0;pointer-events:none;transition:.25s}
+#scrim{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:40;opacity:0;pointer-events:none;transition:.2s}
 body.side-open #scrim{opacity:1;pointer-events:auto}
-.brand{display:flex;gap:12px;align-items:center;padding:6px 6px 14px;border-bottom:1px solid rgba(255,255,255,.12)}
-.brand .logo{width:48px;height:48px;border-radius:16px;display:grid;place-items:center;font-size:26px;background:linear-gradient(160deg,#ffe066,#fab005);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 6px 14px rgba(0,0,0,.3)}
-.brand b{display:block;font-size:16px}.brand small{color:var(--o3)}
-.side-me{display:flex;gap:10px;align-items:center;padding:10px;border-radius:16px;background:rgba(255,255,255,.08);box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
-.side-me small{display:block;color:var(--o3)}
-.side-nav{display:flex;flex-direction:column;gap:4px}
-.sn{display:flex;align-items:center;gap:12px;width:100%;padding:11px 12px;border:none;border-radius:14px;background:transparent;color:#f8f1d8;cursor:pointer;text-align:left;font-weight:600;position:relative}
+.brand{display:flex;gap:12px;align-items:center;padding:4px 4px 14px;border-bottom:2px solid var(--y)}
+.brand .logo{width:48px;height:48px;border-radius:12px;display:grid;place-items:center;font-size:26px;background:var(--y);border:2px solid var(--y)}
+.brand b{display:block;font-size:16px;color:var(--w)}.brand small{color:var(--y);font-weight:700}
+.side-me{display:flex;gap:10px;align-items:center;padding:10px;border-radius:12px;background:var(--y);color:var(--k);border:2px solid var(--y)}
+.side-me small{display:block;color:var(--muted)}
+.side-nav{display:flex;flex-direction:column;gap:3px}
+.sn{display:flex;align-items:center;gap:12px;width:100%;padding:10px 12px;border:2px solid transparent;border-radius:10px;background:transparent;color:var(--w);cursor:pointer;text-align:left;font-weight:700;position:relative}
 .sn span{width:26px;text-align:center;font-size:18px}
-.sn:hover{background:rgba(255,255,255,.07)}
-.sn.on{background:linear-gradient(180deg,rgba(255,255,255,.18),rgba(255,255,255,.08));color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 4px 10px rgba(0,0,0,.2)}
-.sn.out{margin-top:auto;color:#ffc9c9}
-.badge{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 6px;border-radius:10px;background:#e03131;color:#fff;font-size:11px;font-weight:700;margin-left:auto;box-shadow:0 2px 6px rgba(224,49,49,.5)}
+.sn:hover{border-color:var(--y)}
+.sn.on{background:var(--g);color:var(--w);border-color:var(--g)}
+.sn.out{margin-top:auto;color:var(--y)}
+.badge{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 6px;border-radius:10px;background:var(--minus);color:#fff;font-size:11px;font-weight:700;margin-left:auto;font-family:var(--font)}
 .badge.dot{min-width:10px;height:10px;padding:0;font-size:0}
 #main{padding:16px 16px calc(100px + env(safe-area-inset-bottom))}
-.page{max-width:1240px;margin:0 auto;animation:fade .25s ease}
-@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-#bottom{position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;overflow-x:auto;gap:4px;padding:8px 8px calc(8px + env(safe-area-inset-bottom));background:linear-gradient(180deg,rgba(255,255,255,.95),#fff1c2);border-top:1px solid #fff;box-shadow:0 -8px 24px -12px rgba(45,35,0,.35);scrollbar-width:none}
+.page{max-width:1240px;margin:0 auto;animation:fade .2s ease}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+#bottom{position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;overflow-x:auto;gap:2px;padding:6px 6px calc(6px + env(safe-area-inset-bottom));background:var(--k);scrollbar-width:none}
 #bottom::-webkit-scrollbar{display:none}
-.bn{flex:1 0 54px;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 4px;border:none;border-radius:16px;background:transparent;cursor:pointer;color:var(--muted);font-weight:600}
+.bn{flex:1 0 54px;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 4px;border:none;border-radius:10px;background:transparent;cursor:pointer;color:var(--w);font-weight:700}
 .bn .bi{font-size:21px;line-height:1.1;position:relative}
 .bn .bi .badge{position:absolute;top:-4px;right:-12px;margin:0;min-width:16px;height:16px;font-size:10px}
-.bn .bi .badge.dot{min-width:9px;width:9px;height:9px;top:-1px;right:-5px;font-size:0;border:2px solid #fff;box-sizing:content-box}
+.bn .bi .badge.dot{min-width:9px;width:9px;height:9px;top:-1px;right:-5px;font-size:0;border:2px solid var(--k);box-sizing:content-box}
 .bn .bl{font-size:11.5px;white-space:nowrap}
-@media(max-width:480px){#bottom.many{gap:2px;padding-left:4px;padding-right:4px}#bottom.many .bn{flex:1 1 0;min-width:0;padding:6px 0}#bottom.many .bi{font-size:19px}#bottom.many .bl{font-size:10px;letter-spacing:-.6px}}
-.bn.on{color:var(--o7);background:linear-gradient(180deg,#fff,#ffeca8);box-shadow:inset 0 2px 4px rgba(45,35,0,.12)}
+@media(max-width:480px){#bottom.many{gap:1px;padding-left:3px;padding-right:3px}#bottom.many .bn{flex:1 1 0;min-width:0;padding:6px 0}#bottom.many .bi{font-size:19px}#bottom.many .bl{font-size:10px;letter-spacing:-.6px}}
+.bn.on{color:var(--w);background:var(--g)}
 @media(min-width:1024px){
   #side{transform:none}
   #scrim{display:none}
@@ -85,62 +94,68 @@ body.side-open #scrim{opacity:1;pointer-events:auto}
 }
 
 /* ---------- 벤토 그리드 · 카드 ---------- */
-.bento{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;grid-auto-flow:dense;margin-bottom:16px}
+.bento{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;grid-auto-flow:dense;margin-bottom:14px}
 .c2{grid-column:span 2}.c3{grid-column:span 3}.c4{grid-column:1/-1}.r2{grid-row:span 2}
 @media(max-width:1023px){.bento{grid-template-columns:repeat(2,minmax(0,1fr))}.c3,.c4{grid-column:1/-1}}
 @media(max-width:620px){.bento{grid-template-columns:minmax(0,1fr);gap:12px}.c2,.c3,.c4{grid-column:auto}.r2{grid-row:auto}#main{padding-left:12px;padding-right:12px}}
-.card{position:relative;background:linear-gradient(180deg,#ffffff 0%,#fffcf0 100%);border:1px solid rgba(255,255,255,.95);border-radius:var(--r);padding:18px;box-shadow:var(--sh),var(--bevel);min-width:0}
-.card.flat{background:transparent;border:none;box-shadow:none;padding:0}
-.card.clickable{cursor:pointer;transition:transform .15s}
-.card.clickable:hover{transform:translateY(-2px)}
-.card-h{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-weight:700;color:var(--o8);margin-bottom:12px;font-size:15.5px}
+.card{position:relative;background:var(--w);border:var(--bd);border-radius:var(--r);padding:16px;min-width:0}
+.card.flat{background:transparent;border:none;padding:0}
+.card.clickable{cursor:pointer}
+.card.clickable:hover{border-color:var(--g)}
+.card.clickable:active{background:var(--y)}
+.card-h{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-weight:900;margin-bottom:12px;font-size:15.5px}
 .card-h>.btn,.card-h>select{margin-left:auto}
+.card:not(.hero):not(.flat)>.card-h:first-child{align-self:stretch;margin:-16px -16px 14px;padding:11px 16px;background:var(--y);border-bottom:var(--bd);border-radius:calc(var(--r) - 2px) calc(var(--r) - 2px) 0 0}
+.danger-zone>.card-h:first-child{border-bottom-color:var(--minus)}
 .card h2{margin:4px 0;font-size:22px}.card h3{margin:2px 0 6px;font-size:17px}
 .center{text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px}
-.hero{background:radial-gradient(circle at 80% 110%,rgba(255,212,59,.55),transparent 55%),linear-gradient(160deg,#2b2b2b,#0d0d0d);color:#fff;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;overflow:hidden;border-color:rgba(255,255,255,.35)}
-.hero::after{content:'';position:absolute;left:-10%;right:-10%;bottom:-30px;height:90px;background:radial-gradient(60px 22px at 25% 30px,rgba(255,255,255,.18),transparent 70%),radial-gradient(80px 26px at 70% 40px,rgba(255,255,255,.14),transparent 70%);pointer-events:none}
-.hero .muted,.hero small{color:#ffe066}
-.hero h2 small{font-size:14px;font-weight:400;opacity:.85}
-.hero .chip{background:rgba(255,255,255,.16);color:#fff;border-color:rgba(255,255,255,.3)}
-.hero .stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;width:100%;margin-top:8px}
-.hero .stats div{background:rgba(255,255,255,.12);border-radius:16px;padding:10px;box-shadow:inset 0 1px 0 rgba(255,255,255,.2)}
-.hero .stats b{display:block;font-size:20px}
-.big{font-size:26px;font-weight:900;color:var(--o8);margin:2px 0 8px}
-.big small{font-size:14px;font-weight:600;color:var(--muted)}
-.hero .big{color:#fff}
-.kv{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:6px 0;border-bottom:1px dashed var(--line)}
+.hero{background:var(--g);border-color:var(--g);color:var(--w);text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;overflow:hidden}
+.hero .muted,.hero small{color:var(--w)}
+.hero h2{color:var(--y)}
+.hero h2 small{font-size:14px;font-weight:400}
+.hero .chip{background:transparent;color:var(--w);border-color:var(--w)}
+.hero .stats{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;width:100%;margin-top:8px}
+.hero .stats div{background:transparent;border:2px solid var(--w);border-radius:10px;padding:8px}
+.hero .stats b{display:block;font-size:20px;color:var(--y)}
+.hero .btn.ghost{background:var(--y);border-color:var(--y)}
+.big{font-size:26px;font-weight:900;margin:2px 0 8px}
+.big small{font-size:14px;font-weight:700;color:var(--muted)}
+.hero .big{color:var(--y)}
+.kv{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:6px 0;border-bottom:1px solid var(--line)}
 .kv:last-of-type{border-bottom:none}
 .kv span{color:var(--muted);font-size:14px}
-.money{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
-.money small{font-weight:600;color:var(--muted)}
+.money{font-weight:900;font-variant-numeric:tabular-nums;white-space:nowrap}
+.money small{font-weight:700;color:var(--muted)}
 .chips{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
-.chip,.pill{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:999px;font-size:12.5px;font-weight:700;background:var(--o1);color:var(--o7);border:1px solid rgba(60,45,0,.08)}
-.pill.red{background:#ffe3e3;color:#c92a2a}.pill.green{background:#d3f9d8;color:#2b8a3e}.pill.gray{background:#eef1f4;color:#6b7b8c}
-.note{margin:10px 0;padding:10px 14px;border-radius:14px;background:linear-gradient(180deg,#fffbe8,#fff4cc);box-shadow:var(--sh-in);font-size:13.5px;color:var(--o7)}
-.note.ok{background:#e6f8ee;color:#22764c}
-.note.bad{background:#fff0f0;color:#b42318}
+.chip,.pill{display:inline-flex;align-items:center;gap:4px;padding:2px 10px;border-radius:999px;font-size:12.5px;font-weight:700;background:var(--y);color:var(--k);border:2px solid var(--k);white-space:nowrap}
+.pill.red{background:var(--w);color:var(--minus);border-color:var(--minus)}.pill.green{background:var(--g);color:var(--w);border-color:var(--g)}.pill.gray{background:var(--w);color:#666;border-color:#888}
+.card-h .chip:not(.red),.card-h .pill:not(.red):not(.green):not(.gray):not(.orange):not(.black){background:var(--w)}
+.pill.orange{background:var(--k);color:var(--y);border-color:var(--k)}
+.pill.black{background:var(--k);color:var(--y);border-color:var(--k)}
+.note{margin:10px 0;padding:10px 14px;border-radius:10px;background:var(--y);border:var(--bd);font-size:13.5px}
+.note.ok{background:var(--w);border-color:var(--g);color:var(--g)}
+.note.bad{background:var(--w);border-color:var(--minus);color:var(--minus)}
 .frz-note{margin:0 0 14px;font-size:14.5px}.frz-note small{display:block;margin-top:4px;font-size:13px}
 .note a{color:inherit;font-weight:700;overflow-wrap:anywhere}
-.pill.orange{background:#fff1d6;color:#c46a00}
 .stats-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin-bottom:10px}
-.stats-row div{background:linear-gradient(180deg,#fffbea,#fff3cc);border-radius:14px;padding:8px 12px;box-shadow:var(--sh-in)}
+.stats-row div{background:var(--y);border:var(--bd);border-radius:10px;padding:8px 12px}
 .stats-row small{display:block;color:var(--muted)}.stats-row b{font-size:17px}
 .tbl th.num,.tbl td.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 .rank-tbl td.rk{white-space:nowrap;font-size:15px}
-.rank-tbl tr.top td{background:linear-gradient(90deg,#fff8e1,transparent 70%)}
-.rbar{height:6px;border-radius:6px;background:#f3e8c2;margin-top:4px;min-width:70px;overflow:hidden}
-.rbar i{display:block;height:100%;border-radius:6px;background:linear-gradient(90deg,var(--gold),#f59f00)}
+.rank-tbl tr.top td{background:var(--y)}
+.rbar{height:6px;border-radius:3px;background:var(--w);border:1px solid var(--k);margin-top:4px;min-width:70px;overflow:hidden}
+.rbar i{display:block;height:100%;background:var(--g)}
 .rank-card{text-align:center}
-.rank-big{font-size:44px;font-weight:900;color:var(--o8);line-height:1.1;margin:4px 0}
+.rank-big{font-size:44px;font-weight:900;line-height:1.1;margin:4px 0}
 .rank-big small{font-size:17px;font-weight:700;color:var(--muted);margin-left:2px}
 .rank-card .rank-note{display:block;margin-top:8px;font-size:12px}
 .rank-mini li span{color:var(--ink)}
 .idx-sub{display:block;font-size:12px;color:var(--muted);font-weight:400}
-.tr-sum{margin:4px 0 10px;padding:8px 14px;border-radius:14px;background:linear-gradient(180deg,#fffbea,#fff3cc);box-shadow:var(--sh-in)}
+.tr-sum{margin:4px 0 10px;padding:8px 14px;border-radius:10px;background:var(--y);border:var(--bd)}
 .tr-sum:empty{display:none}
 .tr-sum .kv{border-bottom:none}
 .tr-sum small{display:block}
-.tab-n{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 6px;margin-left:6px;border-radius:999px;background:#fa5252;color:#fff;font-size:12px;line-height:1}
+.tab-n{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 6px;margin-left:6px;border-radius:999px;background:var(--minus);color:#fff;font-size:12px;line-height:1;font-family:var(--font)}
 .ck-top{display:flex;justify-content:space-between;align-items:center;gap:4px 10px;flex-wrap:wrap}
 .ck-top .tabs{padding-bottom:10px}
 .ck-h{display:flex;justify-content:space-between;align-items:flex-start;gap:10px 16px;flex-wrap:wrap;margin-bottom:14px}
@@ -149,51 +164,55 @@ body.side-open #scrim{opacity:1;pointer-events:auto}
 .ck-prog{flex:0 1 220px;min-width:150px;text-align:right}
 .ck-prog .meter{margin:6px 0 0}
 .ck-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:8px}
-.ck-i{display:flex;gap:8px;align-items:center;min-width:0;padding:9px 10px;border-radius:12px;background:#fff;box-shadow:0 1px 3px rgba(45,35,0,.14);cursor:pointer;font-size:14px;font-weight:600;user-select:none;transition:background .15s,color .15s}
-.ck-i input{width:19px;height:19px;flex:none;margin:0;accent-color:var(--ok)}
+.ck-i{display:flex;gap:8px;align-items:center;min-width:0;padding:8px 10px;border-radius:10px;background:var(--w);border:var(--bd);cursor:pointer;font-size:14px;font-weight:700;user-select:none}
+.ck-i input{width:19px;height:19px;flex:none;margin:0;accent-color:var(--g)}
 .ck-i span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.ck-i.on{background:#e3f8ea;color:#22764c}
-.ck-i.late{background:#fff0f0;color:#b42318;box-shadow:0 0 0 1.5px #ffc9c9}
+.ck-i.on{background:var(--g);color:var(--w);border-color:var(--g)}
+.ck-i.late{color:var(--minus);border-color:var(--minus)}
 .ck-ex{display:block;margin-top:10px}
 .ck-list{list-style:none;margin:0;padding:0}
-.ck-list li{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px dashed var(--line)}
+.ck-list li{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
 .ck-list li:last-child{border-bottom:none}
 .ck-list li>div{flex:1;min-width:0}
 .ck-list li small{display:block;color:var(--muted);font-size:13px}
 .ck-list .pill{flex:none}
 .ck-list .ck-box{font-size:20px;flex:none}
 .ck-list li.done b{color:var(--muted);text-decoration:line-through}
-.ck-list li.late b{color:#c92a2a}
-.ck-home.alert{outline:2px solid #ffc9c9;outline-offset:-2px}
+.ck-list li.late b{color:var(--minus)}
+.ck-home.alert{border-color:var(--minus)}
 @media(max-width:620px){.ck-list li{flex-wrap:wrap;row-gap:4px}.ck-list li>div{flex:1 1 calc(100% - 40px)}.ck-list li .pill{margin-left:30px}}
 .reset-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:12px}
-.reset-opts>div{display:flex;flex-direction:column;gap:6px;padding:14px;border-radius:18px;background:linear-gradient(180deg,#fff,#fffaf0);box-shadow:var(--sh-in)}
+.reset-opts>div{display:flex;flex-direction:column;gap:6px;padding:14px;border-radius:12px;background:var(--w);border:var(--bd)}
 .reset-opts small{color:var(--muted);line-height:1.55;flex:1}
 .reset-opts .btn{align-self:flex-start;margin-top:4px}
 .empty{padding:22px 10px;text-align:center;color:var(--muted)}
-.err{color:var(--minus);font-size:13.5px;min-height:20px;margin-bottom:6px}
+.err{color:var(--minus);font-size:13.5px;min-height:20px;margin-bottom:6px;font-weight:700}
 .toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
 .toolbar .search{flex:1 1 220px;width:auto}
 
 /* ---------- 버튼 · 입력 ---------- */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:none;border-radius:14px;padding:11px 18px;font-weight:700;cursor:pointer;color:#fff;background:linear-gradient(180deg,var(--o4),var(--o6));box-shadow:0 6px 14px -6px rgba(35,122,53,.7),inset 0 1px 0 rgba(255,255,255,.45),inset 0 -2px 0 rgba(0,0,0,.12);text-shadow:0 1px 0 rgba(0,0,0,.15);transition:transform .08s,box-shadow .15s;white-space:nowrap}
-.btn:active{transform:translateY(1px);box-shadow:inset 0 2px 6px rgba(0,0,0,.25)}
-.btn:disabled{opacity:.45;cursor:not-allowed}
-.btn.ghost{color:var(--o7);background:linear-gradient(180deg,#fff,#fff1c2);text-shadow:none;box-shadow:0 4px 10px -6px rgba(45,35,0,.4),inset 0 1px 0 #fff,inset 0 -2px 0 rgba(60,45,0,.08);border:1px solid rgba(60,45,0,.08)}
-.btn.danger{background:linear-gradient(180deg,#f07171,#c73b3b);box-shadow:0 6px 14px -6px rgba(199,59,59,.7),inset 0 1px 0 rgba(255,255,255,.4)}
-.btn.up-btn{background:linear-gradient(180deg,#f36b6b,#d02f2f)}
-.btn.down-btn{background:linear-gradient(180deg,#4c9cf0,#1864c4)}
-.btn.sm{padding:7px 12px;font-size:13px;border-radius:11px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:2px solid var(--g);border-radius:10px;padding:10px 18px;font-weight:700;cursor:pointer;color:var(--w);background:var(--g);white-space:nowrap}
+.btn:hover{filter:brightness(1.08)}
+.btn:active{background:var(--k);border-color:var(--k);color:var(--y)}
+.btn:disabled{opacity:.4;cursor:not-allowed;filter:none}
+.btn.ghost{color:var(--k);background:var(--w);border-color:var(--k)}
+.btn.ghost:active{background:var(--k);color:var(--y)}
+.btn.danger{background:var(--w);color:var(--minus);border-color:var(--minus)}
+.btn.danger:active{background:var(--minus);color:#fff}
+.btn.black{background:var(--k);border-color:var(--k);color:var(--y)}
+.btn.up-btn{background:var(--up);border-color:var(--up)}
+.btn.down-btn{background:var(--down);border-color:var(--down)}
+.btn.sm{padding:6px 12px;font-size:13px;border-radius:9px}
 .btn.block{width:100%}
 .btn-row{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap;align-items:center}
 .btn-row.sm{margin-top:10px}
-.in{width:100%;padding:11px 14px;border-radius:14px;border:1px solid rgba(60,45,0,.12);background:linear-gradient(180deg,#fff8e0,#fff);box-shadow:var(--sh-in);outline:none;font-size:15px;min-width:0}
-.in:focus{border-color:var(--o4);box-shadow:var(--sh-in),0 0 0 3px rgba(252,196,25,.25)}
+.in{width:100%;padding:10px 14px;border-radius:10px;border:var(--bd);background:var(--w);outline:none;font-size:15px;min-width:0}
+.in:focus{border-color:var(--g);outline:2px solid var(--g);outline-offset:0}
 select.in{cursor:pointer}
 textarea.in{min-height:200px;resize:vertical;line-height:1.7}
-.in.sm{padding:7px 10px;font-size:13px;width:auto}
+.in.sm{padding:6px 10px;font-size:13px;width:auto}
 .fld{display:flex;flex-direction:column;gap:6px;margin-bottom:12px;min-width:0}
-.fld>span{font-size:13px;font-weight:700;color:var(--o7)}
+.fld>span{font-size:13px;font-weight:700}
 .fld em{font-style:normal;font-size:12px;color:var(--muted)}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
 .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:0 12px}
@@ -201,16 +220,16 @@ textarea.in{min-height:200px;resize:vertical;line-height:1.7}
 @media(max-width:620px){.grid4,.grid3{grid-template-columns:1fr 1fr}}
 .tog{display:flex;align-items:center;gap:10px;margin:8px 0 12px;cursor:pointer;font-size:14px}
 .tog input{display:none}
-.tog i{width:46px;height:26px;border-radius:20px;background:#e9dfb8;box-shadow:var(--sh-in);position:relative;flex:none;transition:.2s}
-.tog i::after{content:'';position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:linear-gradient(180deg,#fff,#e6eef4);box-shadow:0 2px 4px rgba(0,0,0,.25);transition:.2s}
-.tog input:checked+i{background:linear-gradient(180deg,var(--o4),var(--o6))}
-.tog input:checked+i::after{left:23px}
+.tog i{width:46px;height:26px;border-radius:13px;background:var(--w);border:var(--bd);position:relative;flex:none;transition:background .15s}
+.tog i::after{content:'';position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:var(--k);transition:left .15s}
+.tog input:checked+i{background:var(--g);border-color:var(--g)}
+.tog input:checked+i::after{left:23px;background:var(--w)}
 .sched{display:flex;gap:8px}
 .stepper{display:flex;gap:8px;align-items:center}.stepper .in{text-align:center}
 
 /* ---------- 목록 · 표 · 탭 ---------- */
 .list{list-style:none;margin:0;padding:0}
-.list li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px dashed var(--line)}
+.list li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
 .list li:last-child{border-bottom:none}
 .list li small{display:block;color:var(--muted)}
 .list.compact li{padding:6px 0;font-size:14px}
@@ -219,172 +238,240 @@ textarea.in{min-height:200px;resize:vertical;line-height:1.7}
 .txl{list-style:none;margin:0;padding:0;max-height:560px;overflow-y:auto}
 .txl li{display:flex;align-items:center;gap:12px;padding:10px 4px;border-bottom:1px solid var(--line)}
 .txl li:last-child{border-bottom:none}
-.tx-ic{width:40px;height:40px;border-radius:14px;display:grid;place-items:center;font-size:18px;background:linear-gradient(180deg,#fff,#fff1c2);box-shadow:var(--bevel),0 3px 8px -4px rgba(45,35,0,.3);flex:none}
+.tx-ic{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;font-size:18px;background:var(--y);border:var(--bd);flex:none}
 .tx-m{flex:1;min-width:0}.tx-m b{display:block;font-size:14.5px}.tx-m small{color:var(--muted)}
 .tx-a{text-align:right}.tx-a small{display:block;color:var(--muted)}
 .tbl-wrap{overflow-x:auto;margin:0 -4px}
 .tbl{width:100%;border-collapse:collapse;font-size:14px}
-.tbl th{font-size:12.5px;color:var(--muted);text-align:left;padding:8px;border-bottom:2px solid var(--line);white-space:nowrap}
-.tbl td{padding:9px 8px;border-bottom:1px dashed var(--line);vertical-align:middle}
+.tbl th{font-size:12.5px;color:var(--muted);text-align:left;padding:8px;border-bottom:var(--bd);white-space:nowrap}
+.tbl td{padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
 .tbl td .btn{margin:2px}
-.tabs{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 12px;scrollbar-width:none}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:2px 2px 12px;scrollbar-width:none}
 .tabs::-webkit-scrollbar{display:none}
-.tab{flex:none;border:1px solid rgba(60,45,0,.08);padding:9px 16px;border-radius:999px;background:linear-gradient(180deg,#fff,#fff1c2);color:var(--o7);font-weight:700;cursor:pointer;box-shadow:0 4px 10px -6px rgba(45,35,0,.4),inset 0 1px 0 #fff}
-.tab.on{background:linear-gradient(180deg,var(--o5),var(--o7));color:#fff;box-shadow:inset 0 2px 5px rgba(0,0,0,.25)}
-.meter{height:14px;border-radius:10px;background:#f3e8c2;box-shadow:var(--sh-in);overflow:hidden;margin:8px 0 10px}
-.meter i{display:block;height:100%;border-radius:10px;background:linear-gradient(90deg,#f59f00,#40c057 60%,var(--o5));box-shadow:inset 0 1px 0 rgba(255,255,255,.5)}
+.tab{flex:none;border:var(--bd);padding:8px 14px;border-radius:999px;background:var(--w);color:var(--k);font-weight:700;cursor:pointer}
+.tab.on{background:var(--g);color:var(--w)}
+.meter{height:14px;border-radius:7px;background:var(--w);border:var(--bd);overflow:hidden;margin:8px 0 10px}
+.meter i{display:block;height:100%;background:var(--g)}
 .credit{display:flex;align-items:baseline;gap:10px}
-.credit b{font-size:42px;font-weight:900;color:var(--o7);line-height:1}
-.spark{width:100%;height:64px;color:var(--o5)}
+.credit b{font-size:42px;font-weight:900;line-height:1}
+.spark{width:100%;height:64px;color:var(--g)}
 .bars .bar{display:grid;grid-template-columns:120px 1fr auto;gap:8px;align-items:center;font-size:13px;margin:6px 0}
-.bars .bar i{height:10px;border-radius:6px;background:linear-gradient(90deg,var(--o3),var(--o6));display:block}
+.bars .bar i{height:10px;border-radius:2px;background:var(--g);display:block}
 
-/* ---------- 은행 카드(스큐어모피즘) ---------- */
-.bankcard{position:relative;border-radius:26px;padding:22px;color:#fff;min-height:200px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;
-  background:radial-gradient(circle at 15% 0%,rgba(255,255,255,.35),transparent 45%),repeating-linear-gradient(115deg,rgba(255,255,255,.04) 0 12px,rgba(255,255,255,0) 12px 24px),linear-gradient(145deg,#3a3a3a,#161616 60%,#000);
-  box-shadow:0 22px 40px -16px rgba(45,35,0,.65),inset 0 1px 0 rgba(255,255,255,.5),inset 0 -3px 0 rgba(0,0,0,.2)}
-.bankcard.sec{background:radial-gradient(circle at 85% 0%,rgba(255,255,255,.3),transparent 45%),linear-gradient(145deg,#40c057,#2b8a3e 55%,#123d1c)}
-.bankcard.co{background:radial-gradient(circle at 85% 0%,rgba(255,255,255,.3),transparent 45%),linear-gradient(145deg,#f08c00,#b35c00 60%,#4a2600)}
-.bankcard.gov{background:radial-gradient(circle at 15% 0%,rgba(255,255,255,.3),transparent 45%),linear-gradient(145deg,#ffd43b,#f59f00 50%,#2b2b2b)}
+/* ---------- 통장 카드 ---------- */
+.bankcard{position:relative;border-radius:16px;padding:20px;color:var(--w);min-height:190px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;background:var(--k);border:var(--bd)}
+.bankcard .bc-bal{color:var(--y)}
+.bankcard.sec{background:var(--g);border-color:var(--g)}
+.bankcard.sec .bc-bal{color:var(--w)}
+.bankcard.co{background:var(--w);color:var(--k)}
+.bankcard.co .bc-bal{color:var(--k)}
+.bankcard.gov{background:var(--y);color:var(--k)}
+.bankcard.gov .bc-bal{color:var(--k)}
 .bc-row{display:flex;justify-content:space-between;align-items:center;gap:10px}
-.bc-bank{font-weight:700;letter-spacing:.02em}
-.bc-chip{width:46px;height:34px;border-radius:8px;background:linear-gradient(135deg,#f8e08e,#c9a13b 60%,#f3d77a);box-shadow:inset 0 0 0 1px rgba(0,0,0,.2),inset 0 2px 3px rgba(255,255,255,.6)}
-.bc-label{font-size:13px;opacity:.8;margin-top:14px}
-.bc-bal{font-size:34px;font-weight:900;text-shadow:0 2px 6px rgba(0,0,0,.25);line-height:1.2;font-variant-numeric:tabular-nums}
-.bc-bal small{font-size:15px;font-weight:600;opacity:.85}
-.bc-no{font-family:ui-monospace,Menlo,monospace;letter-spacing:.12em;opacity:.9;font-size:14px}
+.bc-bank{font-weight:900;letter-spacing:.02em}
+.bc-chip{width:44px;height:32px;border-radius:6px;background:var(--y);border:2px solid currentColor}
+.bankcard.gov .bc-chip{background:var(--w)}
+.bc-label{font-size:13px;margin-top:14px;font-weight:700}
+.bc-bal{font-size:34px;font-weight:900;line-height:1.2;font-variant-numeric:tabular-nums}
+.bc-bal small{font-size:15px;font-weight:700}
+.bc-no{font-family:ui-monospace,Menlo,monospace;letter-spacing:.12em;font-size:14px}
 .bc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
-.bc-grid div{background:rgba(255,255,255,.12);border-radius:12px;padding:6px 10px}
-.bc-grid small{display:block;opacity:.8}.bc-grid b{font-size:15px}
+.bc-grid div{border:2px solid currentColor;border-radius:10px;padding:6px 10px}
+.bc-grid small{display:block}.bc-grid b{font-size:15px}
 
 /* ---------- 아바타 ---------- */
-.ava{width:var(--s);height:var(--s);border-radius:50%;position:relative;display:grid;place-items:center;flex:none;border:3px solid #fff;
-  box-shadow:inset 0 -6px 12px rgba(0,0,0,.12),inset 0 4px 8px rgba(255,255,255,.7),0 6px 14px rgba(45,35,0,.22)}
+.ava{width:var(--s);height:var(--s);border-radius:50%;position:relative;display:grid;place-items:center;flex:none;border:2px solid var(--k)}
 .ava>span{font-size:calc(var(--s)*.56);line-height:1}
-.ava-a{position:absolute;font-style:normal;top:-20%;left:50%;transform:translateX(-50%) rotate(-8deg);font-size:calc(var(--s)*.4);line-height:1;filter:drop-shadow(0 2px 2px rgba(0,0,0,.2))}
+.ava-a{position:absolute;font-style:normal;top:-20%;left:50%;transform:translateX(-50%) rotate(-8deg);font-size:calc(var(--s)*.4);line-height:1}
 .ava-a.mid{top:22%;transform:translateX(-50%);font-size:calc(var(--s)*.34)}
 .optgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:8px}
 .optgrid.sm{grid-template-columns:repeat(auto-fill,minmax(42px,1fr));gap:6px;margin-bottom:10px}
-.opt{aspect-ratio:1;border-radius:14px;border:2px solid transparent;background:linear-gradient(180deg,#fff,#fff3cc);box-shadow:var(--bevel),0 3px 8px -4px rgba(45,35,0,.3);font-size:24px;cursor:pointer;display:grid;place-items:center;padding:0}
-.optgrid.sm .opt{font-size:19px;border-radius:11px}
-.opt.on{border-color:var(--o5);box-shadow:var(--sh-in)}
-.opt.sw{border:3px solid #fff}
+.opt{aspect-ratio:1;border-radius:10px;border:var(--bd);background:var(--w);font-size:24px;cursor:pointer;display:grid;place-items:center;padding:0}
+.optgrid.sm .opt{font-size:19px;border-radius:9px}
+.opt.on{border-color:var(--g);outline:3px solid var(--g)}
 .ce{display:flex;flex-direction:column;align-items:stretch;gap:6px}
 .ce-prev{display:flex;justify-content:center;padding:14px 0 6px}
 
 /* ---------- 경매 · 상점 · 자리 ---------- */
-.auction-live{display:flex;gap:18px;align-items:flex-start;border:2px solid rgba(224,49,49,.25);background:linear-gradient(180deg,#fff,#fff4f4)}
-.au-em{font-size:64px;line-height:1;filter:drop-shadow(0 6px 8px rgba(0,0,0,.15))}
+.auction-live{display:flex;gap:18px;align-items:flex-start;border-color:var(--minus);background:var(--w)}
+.au-em{font-size:64px;line-height:1}
 .au-body{flex:1;min-width:0}
 .au-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;margin:10px 0}
-.au-stats div{background:linear-gradient(180deg,#fffbea,#fff3cc);border-radius:14px;padding:8px 12px;box-shadow:var(--sh-in)}
+.au-stats div{background:var(--y);border:var(--bd);border-radius:10px;padding:8px 12px}
 .au-stats small{display:block;color:var(--muted)}.au-stats b{font-size:18px}
 .bid-row{display:flex;gap:8px;flex-wrap:wrap}.bid-row .in{flex:1 1 120px;width:auto}
 @media(max-width:620px){.auction-live{flex-direction:column;align-items:center;text-align:center}}
-.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:14px;margin-bottom:16px}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px;margin-bottom:16px}
 @media(max-width:620px){.pgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
 .product{display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px}
-.product .p-em{font-size:46px;width:84px;height:84px;display:grid;place-items:center;border-radius:26px;background:linear-gradient(180deg,#fffbea,#fff0bd);box-shadow:var(--sh-in);margin-bottom:6px}
+.product .p-em{font-size:46px;width:84px;height:84px;display:grid;place-items:center;border-radius:16px;background:var(--y);border:var(--bd);margin-bottom:6px}
 .product h3{font-size:15.5px}
 .product p{font-size:12.5px;margin:0 0 4px;flex:1}
 .product .btn{margin-top:8px;width:100%}
-.product.soldout{opacity:.6}
+.product.soldout{opacity:.55}
 .product.off{opacity:.55}
-.shop-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;background:linear-gradient(160deg,#2b2b2b,#0d0d0d);color:#fff;padding:16px 20px;border-radius:var(--r);box-shadow:var(--sh)}
-.shop-top small{display:block;color:#ffe066}.shop-top .big{color:#fff;margin:0}
-.co-h{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:18px 2px 10px}.co-h b{font-size:17px;color:var(--o8)}.co-h .btn{margin-left:auto}
-.co-card.off{opacity:.7}
-.pick-co{font-size:13px;font-weight:700;color:var(--o7);margin:8px 2px 6px}
-.chip.red,.hero .chip.red{background:#ffe3e3;color:#c92a2a;border-color:#ffc9c9}
+.shop-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;background:var(--k);color:var(--w);padding:16px 20px;border-radius:var(--r)}
+.shop-top small{display:block;color:var(--y)}.shop-top .big{color:var(--y);margin:0}
+.co-h{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:18px 2px 10px}.co-h b{font-size:17px}.co-h .btn{margin-left:auto}
+.co-card.off{opacity:.65}
+.pick-co{font-size:13px;font-weight:700;margin:8px 2px 6px}
+.chip.red,.hero .chip.red{background:var(--w);color:var(--minus);border-color:var(--minus)}
 .seat-wrap{overflow-x:auto;padding:4px 2px 10px}
-.board-front{margin:0 auto 14px;max-width:420px;text-align:center;padding:8px;border-radius:10px;color:#e8f5e9;font-weight:700;letter-spacing:.3em;background:linear-gradient(180deg,#2f5d50,#1e3f36);box-shadow:inset 0 2px 6px rgba(0,0,0,.4),0 4px 0 #8d6e63}
-.seatgrid{--seat-min:72px;display:grid;gap:10px;min-width:min-content}
-@media(max-width:620px){.seatgrid{--seat-min:44px;gap:6px}.seat{min-height:70px;padding:6px 2px;border-radius:12px}.seat b{font-size:12.5px}.seat small,.seat em{font-size:10.5px}}
-.seat{border:none;border-radius:16px;padding:8px 6px;min-height:84px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font-size:12px;
-  background:linear-gradient(180deg,#fdf6e9,#ead7b5);box-shadow:0 6px 0 #b08d5c,0 10px 14px -6px rgba(0,0,0,.35),inset 0 1px 0 #fff;color:#5b4326}
+.board-front{margin:0 auto 14px;max-width:420px;text-align:center;padding:8px;border-radius:8px;color:var(--y);font-weight:900;letter-spacing:.3em;background:var(--k)}
+.board-front.locker{background:var(--y);color:var(--k);border:var(--bd);letter-spacing:.1em}
+.seatgrid{--seat-min:72px;display:grid;gap:8px;min-width:min-content}
+@media(max-width:620px){.seatgrid{--seat-min:44px;gap:5px}.seat{min-height:70px;padding:6px 2px;border-radius:9px}.seat b{font-size:12.5px}.seat small,.seat em{font-size:10.5px}}
+.seat{border:var(--bd);border-radius:12px;padding:8px 6px;min-height:84px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font-size:12px;background:var(--w);color:var(--k)}
+.seat.locker{border-radius:4px}
 .seat b{font-size:14px}.seat small{font-size:11.5px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .seat em{font-style:normal;font-size:11px;font-weight:700}
-.seat.owned{background:linear-gradient(180deg,#ebfbee,#b2f2bb);box-shadow:0 6px 0 #51a35f,0 10px 14px -6px rgba(0,0,0,.35),inset 0 1px 0 #fff;color:var(--o8)}
-.seat.mine{outline:3px solid var(--gold);outline-offset:2px}
-.seat.tenant{outline:3px dashed var(--ok);outline-offset:2px}
-.seat:active{transform:translateY(4px);box-shadow:0 2px 0 #b08d5c}
+.seat.owned{background:var(--g);border-color:var(--g);color:var(--w)}
+.seat.mine{outline:4px solid var(--k);outline-offset:2px}
+.seat.tenant{outline:4px dashed var(--k);outline-offset:2px}
+.seat:active{background:var(--k);color:var(--y)}
 .legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);margin:6px 0 16px}
-.legend i{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:4px}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:4px;border:2px solid var(--k)}
 
-/* ---------- 게시판 · 결재 ---------- */
+/* ---------- 게시판 · 첨부 · 결재 ---------- */
 .post{cursor:pointer}
+.post:hover{border-color:var(--g)}
 .post .clamp{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;color:var(--muted);margin:4px 0 8px;white-space:pre-line}
 .post-h{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
 .post-body{white-space:pre-wrap;line-height:1.85;font-size:15.5px;padding:6px 2px 14px}
-.board-info{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.post-meta{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:0 0 8px}
+.ckb{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border:var(--bd);border-radius:9px;background:var(--w);font-weight:700;font-size:13px;cursor:pointer;user-select:none}
+.ckb input{width:18px;height:18px;margin:0;accent-color:var(--g);cursor:pointer}
+.board-info{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.card.board-info{background:var(--y)}
 .board-info small{display:block;color:var(--muted)}
+.att-chips{display:flex;gap:6px;flex-wrap:wrap;margin:2px 0 8px}
+.att-edit{list-style:none;margin:0 0 10px;padding:0;display:flex;flex-direction:column;gap:6px}
+.att-edit li{display:flex;align-items:center;gap:8px;padding:6px 10px;border:var(--bd);border-radius:10px;background:var(--w);font-size:13.5px}
+.att-edit li span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.att-edit li.up{border-style:dashed;color:var(--muted)}
+.file-btn{position:relative;overflow:hidden}
+.file-btn input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.att-view{display:flex;flex-direction:column;gap:12px;margin:6px 0 10px}
+.att-box{border:var(--bd);border-radius:12px;background:var(--w);overflow:hidden}
+.att-box .att-h{display:flex;align-items:center;gap:8px;padding:8px 12px;border-bottom:var(--bd);background:var(--y);font-weight:700;font-size:13.5px}
+.att-box .att-h span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.att-box img{display:block;max-width:100%;max-height:70vh;margin:0 auto;cursor:zoom-in}
+.att-box .att-load{padding:24px;text-align:center;color:var(--muted)}
+.pdf-pages{display:flex;flex-direction:column;gap:8px;padding:8px;background:#e9e9e9;max-height:75vh;overflow-y:auto}
+.pdf-pages canvas{display:block;width:100%;height:auto;background:#fff;border:1px solid #bbb}
+.ord-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.ord-list li{display:flex;align-items:center;gap:8px;padding:8px 10px;border:var(--bd);border-radius:10px;background:var(--w);font-weight:700}
+.ord-list li span{flex:1}
 .appr-flow{display:flex;align-items:center;justify-content:space-around;gap:8px;margin:8px 0;text-align:center}
 .appr-flow>div{display:flex;flex-direction:column;align-items:center;gap:4px}
-.appr-flow .arrow{color:var(--o5);font-size:22px}.appr-flow .arrow b{font-size:17px;color:var(--o8)}
-.pick{border-radius:16px;padding:10px;background:linear-gradient(180deg,#fffbe8,#fffef8);box-shadow:var(--sh-in);margin-bottom:12px}
-.pick-all{display:flex;gap:8px;align-items:center;font-weight:700;font-size:13.5px;margin-bottom:8px;color:var(--o7)}
+.appr-flow .arrow{color:var(--g);font-size:22px}.appr-flow .arrow b{font-size:17px;color:var(--k)}
+.pick{border-radius:12px;padding:10px;background:var(--w);border:var(--bd);margin-bottom:12px}
+.pick-all{display:flex;gap:8px;align-items:center;font-weight:700;font-size:13.5px;margin-bottom:8px}
 .pick-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:6px;max-height:220px;overflow-y:auto}
-.pick-i{display:flex;gap:6px;align-items:center;font-size:13.5px;padding:6px 8px;border-radius:10px;background:#fff;box-shadow:0 1px 3px rgba(45,35,0,.12);cursor:pointer}
-.pick-i input,.pick-all input{width:17px;height:17px;accent-color:var(--o6)}
+.pick-i{display:flex;gap:6px;align-items:center;font-size:13.5px;padding:6px 8px;border-radius:8px;background:var(--y);border:1px solid var(--k);cursor:pointer}
+.pick-i input,.pick-all input{width:17px;height:17px;accent-color:var(--g)}
+.pick-sub{font-size:12.5px;font-weight:700;margin:10px 0 6px}
 .ucard.off{opacity:.55}
 .u-top{display:flex;gap:12px;align-items:center;margin-bottom:8px}
 .u-top small{display:block;color:var(--muted)}
 .rule-row{display:grid;grid-template-columns:1fr 90px 40px;gap:8px;margin-bottom:8px}
-.danger-zone{border:2px solid #ffc9c9}
-details summary{cursor:pointer;color:var(--o6);font-weight:700;font-size:13.5px;margin-top:10px}
+.danger-zone{border-color:var(--minus)}
+details summary{cursor:pointer;color:var(--g);font-weight:700;font-size:13.5px;margin-top:10px}
 .detail-top{display:flex;gap:14px;align-items:center;margin-bottom:12px}
 .mini{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-bottom:12px}
-.mini div{background:linear-gradient(180deg,#fffbea,#fff3cc);border-radius:14px;padding:8px 12px;box-shadow:var(--sh-in)}
+.mini div{background:var(--y);border:var(--bd);border-radius:10px;padding:8px 12px}
 .mini small{display:block;color:var(--muted)}.mini b{font-size:16px}
+.pw-mask{font-family:ui-monospace,Menlo,monospace;letter-spacing:.08em}
+
+/* ---------- 국민청원 ---------- */
+.pet .pet-meta{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:12.5px;color:var(--muted);margin-bottom:6px}
+.pet h3{margin:2px 0 6px}
+.pet .pet-body{white-space:pre-wrap;margin:0 0 10px;font-size:14.5px}
+.pet-bar{display:flex;height:22px;border:var(--bd);border-radius:11px;overflow:hidden;background:var(--w);margin:8px 0 6px}
+.pet-bar i{display:block;height:100%}
+.pet-bar .ag{background:var(--g)}.pet-bar .dg{background:var(--k)}
+.pet-nums{display:flex;justify-content:space-between;gap:8px;font-size:13.5px;font-weight:700}
+.pet-nums .ag{color:var(--g)}
+.vote-row{display:flex;gap:8px;margin-top:10px}
+.vote-row .btn{flex:1}
+.vote-row .btn.ghost.on-ag{background:var(--g);border-color:var(--g);color:var(--w)}
+.vote-row .btn.ghost.on-dg{background:var(--k);color:var(--y)}
+.pet-ans{margin-top:10px;padding:10px 12px;border-radius:10px;background:var(--w);border:2px solid var(--g)}
+.pet-ans b{color:var(--g)}
+
+/* ---------- 쪽지(1:1) ---------- */
+.msg-wrap{display:grid;grid-template-columns:320px minmax(0,1fr);gap:14px;align-items:start}
+.thr-back{display:none;place-items:center;flex:none}
+.thr>.ava,.thr>.thr-ic,.chat-h>.ava,.chat-h>.thr-ic{flex:none}
+@media(max-width:860px){.msg-wrap{grid-template-columns:minmax(0,1fr)}.msg-wrap.open .thr-card{display:none}.msg-wrap:not(.open) .chat-card{display:none}.thr-back{display:grid}}
+.thr-card{padding:10px}
+.thr-list{list-style:none;margin:0;padding:0;max-height:calc(100vh - 260px);overflow-y:auto}
+.thr{display:flex;gap:10px;align-items:center;padding:10px 8px;border-radius:10px;cursor:pointer;border:2px solid transparent}
+.thr:hover{border-color:var(--k)}
+.thr.on{background:var(--k);color:var(--y)}
+.thr.on small{color:var(--y)}
+.thr>div{flex:1;min-width:0}
+.thr b{display:block;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.thr small{display:block;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.thr .thr-t{font-size:11.5px;color:var(--muted);white-space:nowrap;align-self:flex-start}
+.thr.unread b::after{content:'';display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--minus);margin-left:6px;vertical-align:2px}
+.thr-ic{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;flex:none;background:var(--y);border:var(--bd);font-size:20px;color:var(--k)}
+.chat-card{display:flex;flex-direction:column;padding:0;overflow:hidden;background:var(--w)}
+.chat-h{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:var(--bd);background:var(--y);font-weight:900}
+.chat-h>div{flex:1;min-width:0}
+.chat-h small{display:block;font-weight:400;color:var(--muted)}
+.chat-log{display:flex;flex-direction:column;gap:6px;padding:14px;height:min(56vh,560px);overflow-y:auto;background:var(--w)}
+.day-sep{align-self:center;font-size:12px;font-weight:700;padding:2px 10px;border-radius:999px;border:1px solid var(--k);margin:8px 0}
+.bub{max-width:78%;padding:9px 13px;border-radius:16px;white-space:pre-wrap;word-break:break-word;font-size:14.5px;line-height:1.5;position:relative}
+.bub.them{align-self:flex-start;background:var(--y);border:var(--bd);border-bottom-left-radius:4px}
+.bub.me{align-self:flex-end;background:var(--g);color:var(--w);border:2px solid var(--g);border-bottom-right-radius:4px}
+.bub-t{font-size:11px;color:var(--muted);margin:-2px 4px 4px}
+.bub-t.me{align-self:flex-end}
+.bub-t.them{align-self:flex-start}
+.bub-t button{border:none;background:none;color:var(--minus);cursor:pointer;font-size:11px;padding:0 0 0 6px}
+.chat-in{display:flex;gap:8px;align-items:flex-end;padding:10px;border-top:var(--bd);background:var(--w)}
+.chat-in textarea{flex:1;min-height:48px;max-height:160px;height:48px;resize:none;line-height:1.5;padding:10px 12px;overflow-y:auto}
+.chat-in .btn{height:48px}
+.chat-note{font-size:12px;color:var(--muted);padding:6px 14px 10px;background:var(--w)}
+
+/* ---------- 학부모 ---------- */
+.ro-note{display:flex;gap:8px;align-items:center;margin:0 0 14px;padding:10px 14px;border-radius:10px;background:var(--k);color:var(--y);font-weight:700;font-size:13.5px}
+.pv-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:4px 12px}
+.pv-grid .tog{margin:4px 0}
 
 /* ---------- 모달 · 토스트 · 로딩 ---------- */
-#modal{position:fixed;inset:0;z-index:80;background:rgba(45,35,0,.45);display:none;align-items:center;justify-content:center;padding:16px;backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+#modal{position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.5);display:none;align-items:center;justify-content:center;padding:16px}
 #modal.show{display:flex}
-.mbox{width:100%;max-width:480px;max-height:calc(100vh - 32px);display:flex;flex-direction:column;border-radius:26px;background:linear-gradient(180deg,#fff,#fffbe8);box-shadow:0 30px 60px -20px rgba(45,35,0,.6),inset 0 1px 0 #fff;animation:pop .2s ease}
+.mbox{width:100%;max-width:480px;max-height:calc(100vh - 32px);display:flex;flex-direction:column;border-radius:16px;background:var(--w);border:var(--bd);animation:pop .15s ease;overflow:hidden}
 .mbox.wide{max-width:760px}
-@keyframes pop{from{transform:scale(.96);opacity:0}to{transform:none;opacity:1}}
-.mh{display:flex;align-items:center;gap:10px;padding:16px 20px 10px}
-.mh h3{flex:1;margin:0;font-size:18px;color:var(--o8)}
-.x{border:none;background:var(--o1);width:34px;height:34px;border-radius:12px;cursor:pointer;box-shadow:var(--bevel)}
-.mb{padding:4px 20px 8px;overflow-y:auto}
-.mf{display:flex;gap:8px;justify-content:flex-end;padding:12px 20px 18px;flex-wrap:wrap}
-@media(max-width:620px){#modal{align-items:flex-end;padding:0}.mbox,.mbox.wide{max-width:none;border-radius:26px 26px 0 0;max-height:92vh}.mf{padding-bottom:calc(18px + env(safe-area-inset-bottom))}.mf .btn{flex:1}}
+@keyframes pop{from{transform:scale(.97);opacity:0}to{transform:none;opacity:1}}
+.mh{display:flex;align-items:center;gap:10px;padding:14px 18px 12px;border-bottom:var(--bd);background:var(--y)}
+.mh h3{flex:1;margin:0;font-size:18px}
+.x{border:var(--bd);background:var(--w);width:34px;height:34px;border-radius:10px;cursor:pointer;font-weight:900}
+.x:active{background:var(--k);color:var(--y)}
+.mb{padding:14px 18px 8px;overflow-y:auto}
+.mf{display:flex;gap:8px;justify-content:flex-end;padding:12px 18px 16px;flex-wrap:wrap;border-top:var(--bd)}
+@media(max-width:620px){#modal{align-items:flex-end;padding:0}.mbox,.mbox.wide{max-width:none;border-radius:16px 16px 0 0;max-height:92vh;border-bottom:none}.mf{padding-bottom:calc(16px + env(safe-area-inset-bottom))}.mf .btn{flex:1}}
 #toast{position:fixed;left:50%;top:16px;transform:translateX(-50%);z-index:100;display:flex;flex-direction:column;gap:8px;width:min(92vw,420px);pointer-events:none}
-.t{padding:12px 16px;border-radius:16px;color:#fff;font-weight:600;font-size:14px;background:linear-gradient(180deg,var(--o6),var(--o8));box-shadow:0 12px 24px -10px rgba(45,35,0,.6);animation:pop .2s ease}
-.t.err{background:linear-gradient(180deg,#e85d5d,#b52f2f)}.t.ok{background:linear-gradient(180deg,#35b37e,#1f7a55)}.t.warn{background:linear-gradient(180deg,#f0a43a,#c77a12)}
-#loading{position:fixed;inset:0;z-index:90;display:none;place-items:center;background:rgba(255,251,230,.35)}
+.t{padding:12px 16px;border-radius:12px;color:var(--y);font-weight:700;font-size:14px;background:var(--k);animation:pop .15s ease;pointer-events:auto}
+.t.err{background:var(--minus);color:#fff}.t.ok{background:var(--g);color:#fff}.t.warn{background:var(--k);color:var(--y);border:2px solid var(--y)}
+.t.msg{background:var(--w);color:var(--k);border:var(--bd);cursor:pointer}
+#loading{position:fixed;inset:0;z-index:90;display:none;place-items:center;background:rgba(255,255,255,.5)}
 #loading.show{display:grid}
-.spinner{width:54px;height:54px;border-radius:50%;border:5px solid rgba(35,122,53,.2);border-top-color:var(--o5);animation:spin .8s linear infinite}
+.spinner{width:50px;height:50px;border-radius:50%;border:6px solid var(--k);border-top-color:var(--g);animation:spin .8s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 
 /* ---------- 로그인 ---------- */
-#login{min-height:100vh;display:grid;place-items:center;padding:20px;position:relative;overflow:hidden;background:linear-gradient(180deg,#fff3bf,#ffd43b 55%,#f59f00)}
-#login::before,#login::after{content:'';position:absolute;left:-20%;right:-20%;height:220px;border-radius:50%;background:rgba(255,255,255,.12);bottom:-120px}
-#login::after{bottom:-160px;background:rgba(255,255,255,.1);left:-40%}
-.lg-card{position:relative;z-index:1;width:100%;max-width:400px;padding:30px 26px;border-radius:30px;background:linear-gradient(180deg,rgba(255,255,255,.97),rgba(255,251,235,.95));box-shadow:0 30px 60px -20px rgba(45,35,0,.6),inset 0 1px 0 #fff;text-align:center}
+#login{min-height:100vh;display:grid;place-items:center;padding:20px;background:var(--w)}
+.lg-card{width:100%;max-width:420px;padding:28px 24px;border-radius:18px;background:var(--y);border:3px solid var(--k);text-align:center}
 .lg-card .fld{text-align:left}
-.lg-logo{width:84px;height:84px;margin:0 auto 10px;border-radius:28px;display:grid;place-items:center;font-size:44px;background:linear-gradient(160deg,#ffe066,#fab005);box-shadow:0 12px 24px -8px rgba(45,35,0,.6),inset 0 2px 0 rgba(255,255,255,.4)}
-.lg-card h1{margin:4px 0;font-size:26px;color:var(--o8)}
-.seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:5px;border-radius:16px;background:#f5e9bd;box-shadow:var(--sh-in);margin:18px 0 16px}
-.seg button{border:none;border-radius:12px;padding:10px 6px;background:transparent;font-weight:700;color:var(--muted);cursor:pointer}
-.seg button.on{background:linear-gradient(180deg,#fff,#fff6d6);color:var(--o7);box-shadow:0 4px 10px -4px rgba(45,35,0,.35)}
-
-/* ---------- 테마: 노랑(바탕) 70% · 검정(메뉴·강조) 15% · 초록(버튼·확인) 15% ---------- */
-#top{background:linear-gradient(180deg,#ffe066,#fcc419);border-bottom-color:rgba(255,255,255,.5)}
-.btn{background:linear-gradient(180deg,#40c057,#2b8a3e);box-shadow:0 6px 14px -6px rgba(35,122,53,.7),inset 0 1px 0 rgba(255,255,255,.45),inset 0 -2px 0 rgba(0,0,0,.12)}
-.tab.on{background:linear-gradient(180deg,#2b2b2b,#0d0d0d);color:#ffd43b}
-.bn.on{color:#1a1a1a;background:linear-gradient(180deg,#ffe066,#fcc419)}
-.sn.on{background:linear-gradient(180deg,#ffe066,#fcc419);color:#1a1a1a;box-shadow:0 4px 10px rgba(0,0,0,.35)}
-.tog input:checked+i{background:linear-gradient(180deg,#40c057,#2b8a3e)}
-.pick-i input,.pick-all input{accent-color:#2b8a3e}
-details summary{color:#2b8a3e}
-.bars .bar i{background:linear-gradient(90deg,#ffe066,#2b8a3e)}
-.hero h2,.hero .big,.shop-top .big{color:#ffd43b}
-.bankcard:not(.sec):not(.co):not(.gov) .bc-bal{color:#ffd43b}
-.lg-card h1{color:#1a1a1a}
+.lg-logo{width:84px;height:84px;margin:0 auto 10px;border-radius:20px;display:grid;place-items:center;font-size:44px;background:var(--w);border:3px solid var(--k)}
+.lg-card h1{margin:4px 0;font-size:26px}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:4px;border-radius:12px;background:var(--w);border:var(--bd);margin:18px 0 16px}
+.seg button{border:none;border-radius:9px;padding:10px 4px;background:transparent;font-weight:700;cursor:pointer;font-family:var(--icon);font-size:14px}
+.seg button.on{background:var(--k);color:var(--y)}
 
 /* ---------- [PWA] 앱으로 설치했을 때 ---------- */
-/* 홈 화면 앱(전체 화면)에서 노치·상태 표시줄 영역을 피함. 일반 브라우저에서는 0이라 변화 없음 */
 #top{padding-top:calc(10px + env(safe-area-inset-top))}
 #side{padding-top:calc(18px + env(safe-area-inset-top))}
 #toast{top:calc(16px + env(safe-area-inset-top))}
@@ -392,7 +479,7 @@ details summary{color:#2b8a3e}
 body{overscroll-behavior-y:none}
 .install-box{margin-top:14px;display:flex;flex-direction:column;gap:6px;align-items:center}
 .install-box small{color:var(--muted);font-size:12.5px;line-height:1.5}
-#offline{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:95;padding:8px 16px;border-radius:999px;background:#1f1d17;color:#fff;font-size:13px;font-weight:700;white-space:nowrap;box-shadow:0 10px 24px -8px rgba(45,35,0,.6)}
+#offline{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:95;padding:8px 16px;border-radius:999px;background:var(--minus);color:#fff;font-size:13px;font-weight:700;white-space:nowrap}
 @media(min-width:1024px){#offline{bottom:20px}}
 </style>
 </head>
@@ -405,7 +492,8 @@ body{overscroll-behavior-y:none}
     <div class="muted" id="lg-cur">우리 반 작은 나라의 은행</div>
     <div class="seg">
       <button type="button" class="on" data-r="student" onclick="setLoginRole('student')">🧒 학생</button>
-      <button type="button" data-r="teacher" onclick="setLoginRole('teacher')">🧑‍🏫 선생님(관리자)</button>
+      <button type="button" data-r="parent" onclick="setLoginRole('parent')">👪 학부모</button>
+      <button type="button" data-r="teacher" onclick="setLoginRole('teacher')">🧑‍🏫 선생님</button>
     </div>
     <label class="fld"><span>아이디</span><input class="in" id="lg-id" autocomplete="username" autocapitalize="off" spellcheck="false"></label>
     <label class="fld"><span>비밀번호</span><input class="in" id="lg-pw" type="password" autocomplete="current-password"></label>
@@ -424,7 +512,7 @@ body{overscroll-behavior-y:none}
   <aside id="side"></aside>
   <div id="scrim" onclick="toggleSide(false)"></div>
   <header id="top">
-    <button class="icon-btn" onclick="toggleSide()" aria-label="메뉴">☰</button>
+    <button class="icon-btn" onclick="toggleSide()" aria-label="메뉴">☰<span id="menuBadge"></span></button>
     <div id="title"></div>
     <div class="top-r" id="topR"></div>
   </header>
@@ -448,7 +536,7 @@ const API_URL = 'https://script.google.com/macros/s/AKfycbxVJZPbFESvW8JbXEmEAiW_
    공통
    ===================================================== */
 const $ = s => document.querySelector(s);
-const S = { token: null, role: null, d: null, page: null, sub: {}, busy: false, stale: false, loginRole: 'student', onClose: null, ckq: {}, ckKeep: {}, ckMsg: '' };
+const S = { token: null, role: null, d: null, page: null, sub: {}, busy: false, stale: false, loginRole: 'student', onClose: null, ckq: {}, ckKeep: {}, ckMsg: '', seen: null };
 const store = {
   get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
   set(k, v) { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch (e) {} }
@@ -458,7 +546,7 @@ const ACCS = ['','👑','🎩','🧢','🎀','🎓','⛑️','🌸','⭐','🎧'
 const BGS = ['#bfe3f0','#89c2d9','#a9def9','#caf0f8','#d0f4de','#b9fbc0','#fcf6bd','#ffd6a5','#ffc8dd','#ffadad','#e4c1f9','#cdb4db'];
 const EMOJI_CUR = ['🪙','💎','🐚','⭐','🌊','🍀','🌰','🫧','💠','🐳'];
 const DAYS = ['일','월','화','수','목','금','토'];
-const APPR = { transfer: '💸 친구 이체', seatSale: '🪑 자리 매매', seatRent: '🔑 자리 임대' };
+const APPR = { transfer: '💸 친구 이체', seatSale: '🏠 부동산 매매', seatRent: '🔑 부동산 임대' };
 const STATUS = { approved: '승인', rejected: '거절', cancelled: '취소', pending: '대기', failed: '실패' };
 const IDX = { kospi: '코스피 (KOSPI)', spx: 'S&P500' };
 const KIND = { fixed: '정액(1인당 금액)', salaryPct: '급여의 %', balancePct: '은행 잔액의 %', propertyPct: '보유 자리 가격의 %' };
@@ -470,22 +558,35 @@ const CO_EMO = ['🏢','🛒','🏪','🍞','📚','✏️','🎨','🧃','🧸'
 const NAV = {
   student: {
     bottom: [['me','👤','나의 정보'],['bank','🏦','은행'],['stock','📈','증권'],['auction','🔨','경매'],['board','📋','게시판'],['shop','🏢','기업']],
-    side: [['seat','🪑','부동산(자리)'],['avatar','🎨','캐릭터 꾸미기']]
+    side: [['petition','🗳️','국민청원'],['msg','💬','선생님께 쪽지'],['seat','🪑','부동산(자리·사물함)'],['avatar','🎨','캐릭터 꾸미기']]
+  },
+  // 학부모: 보기 전용(자녀 정보·게시판) + 선생님과 쪽지
+  parent: {
+    bottom: [['child','🧒','자녀 정보'],['board','📋','게시판'],['msg','💬','선생님께 쪽지'],['pw','🔐','비밀번호']],
+    side: []
   },
   teacher: {
     bottom: [['accounts','👥','계정관리'],['bank','🏦','은행'],['invest','📈','투자'],['auction','🔨','경매'],['board','📋','게시판'],['shop','🏢','기업'],['tax','🏛️','국가예산'],['approve','✅','결재']],
-    side: [['dash','🏠','대시보드'],['rank','🏆','자산 순위'],['fine','🚨','법위반'],['credit','⭐','신용·직업'],['seat','🪑','부동산(자리)'],['settings','⚙️','설정']]
+    side: [['dash','🏠','대시보드'],['rank','🏆','자산 순위'],['msg','💬','쪽지함'],['parents','👪','학부모 계정'],['petition','🗳️','국민청원'],['fine','🚨','법위반'],['credit','⭐','신용·직업'],['seat','🪑','부동산(자리·사물함)'],['settings','⚙️','설정']],
+    // 옆 메뉴 순서
+    order: ['dash','msg','rank','accounts','parents','bank','invest','auction','board','petition','shop','fine','tax','approve','credit','seat','settings']
   }
 };
 // 입력 폼이 있는 화면은 자동 동기화 때 다시 그리지 않음(입력 중인 내용 보호)
-const NO_AUTO = { teacher: ['settings','credit','seat'], student: ['avatar'] };
+const NO_AUTO = { teacher: ['settings','credit','seat','parents'], student: ['avatar'], parent: ['pw'] };
+// 학부모가 볼 수 있는 자녀 정보(선생님이 설정 · Code.gs PARENT_VIEW_KEYS와 같음)
+const PV_ITEMS = [['job','💼 직업·급여'],['asset','💰 총자산'],['bank','🏦 은행 잔액·금리'],['tx','📒 은행 거래 내역'],['stock','📈 증권(주식)'],['credit','⭐ 신용점수'],['tax','🏛️ 낸 세금'],['fines','🚨 법위반·벌금·감옥'],['checklist','✅ 체크리스트(과제)'],['seat','🪑 부동산(자리·사물함)'],['rank','🏆 자산 순위']];
+const DATA_ACT = { teacher: 'teacherData', student: 'studentData', parent: 'parentData' };
+const HOME = { teacher: 'dash', student: 'me', parent: 'child' };
 
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const r2 = n => Math.round(Number(n) * 100) / 100;
 const fmt = (n, d = 0) => Number(n || 0).toLocaleString('ko-KR', { maximumFractionDigits: d });
 const sum = (arr, f) => arr.reduce((t, x) => t + (Number(f(x)) || 0), 0);
 const byNum = (a, b) => (a.number || 999) - (b.number || 999) || String(a.name).localeCompare(String(b.name));
-const postSort = (a, b) => (b.pinned - a.pinned) || String(b.ts).localeCompare(String(a.ts));
+const pubAt = p => p.publishAt || p.ts; // 예약 글은 발행 시각이 글 날짜
+const postSort = (a, b) => (b.pinned - a.pinned) || String(pubAt(b)).localeCompare(String(pubAt(a)));
+const isSched = p => !!p.publishAt && Date.parse(p.publishAt) > Date.now();
 function money(n, cls = '') { return `<span class="money ${cls}">${fmt(n)}<small> ${esc(S.d.settings.currencyName)}</small></span>`; }
 function signed(n, mode) {
   const p = n > 0, m = n < 0;
@@ -507,12 +608,13 @@ function ch(c) {
 function avatar(c, size = 48) {
   c = ch(c);
   const mid = ['👓','🕶️'].includes(c.acc);
-  return `<div class="ava" style="--s:${size}px;background:radial-gradient(circle at 35% 28%,rgba(255,255,255,.65),transparent 55%),${esc(c.bg)}"><span>${esc(c.base)}</span>${c.acc ? `<i class="ava-a ${mid ? 'mid' : ''}">${esc(c.acc)}</i>` : ''}</div>`;
+  return `<div class="ava" style="--s:${size}px;background:${esc(c.bg)}"><span>${esc(c.base)}</span>${c.acc ? `<i class="ava-a ${mid ? 'mid' : ''}">${esc(c.acc)}</i>` : ''}</div>`;
 }
-function people() { return S.role === 'teacher' ? S.d.users : S.d.classmates; }
+function people() { return S.role === 'teacher' ? S.d.users : S.role === 'parent' ? (S.d.children || []) : S.d.classmates; }
 function uname(id) {
   if (!id || id === 'nation') return '국가';
   const u = people().find(x => x.id === id); if (u) return u.name;
+  if (S.role === 'parent') return '친구';
   const c = (S.d.companies || []).find(x => x.id === id); // 기업 세금 기록은 userId 칸에 기업 id
   return c ? c.name : '(삭제된 계정)';
 }
@@ -614,13 +716,14 @@ async function api(action, args) {
 }
 let loadN = 0;
 function loading(on) { loadN = Math.max(0, loadN + (on ? 1 : -1)); $('#loading').classList.toggle('show', loadN > 0); }
-async function act(action, args) {
+async function act(action, args, quiet) {
   loading(true);
   try {
     const r = await api(action, args);
     if (r && r.data) S.d = r.data;
     render();
-    if (r && r.msg) toast(r.msg, 'ok');
+    notifyMsgs(false);
+    if (r && r.msg && !quiet) toast(r.msg, 'ok');
     return r;
   } finally { loading(false); }
 }
@@ -676,10 +779,15 @@ function confirmBox(msg, okLabel = '확인', danger = false) {
 }
 
 /* ---------- 로그인 · 화면 전환 ---------- */
+const LOGIN_HELP = {
+  student: '학생 계정은 선생님이 만들어 줘요.',
+  parent: '학부모 계정은 선생님이 만들어 드려요. 처음에는 선생님께 받은 초기 비밀번호로 로그인하세요.',
+  teacher: '처음 아이디 teacher / 비밀번호 1234 (로그인 후 꼭 바꾸세요)'
+};
 function setLoginRole(r) {
   S.loginRole = r;
   document.querySelectorAll('.seg button').forEach(b => b.classList.toggle('on', b.dataset.r === r));
-  $('#lg-help').textContent = r === 'teacher' ? '처음 아이디 teacher / 비밀번호 1234 (로그인 후 꼭 바꾸세요)' : '학생 계정은 선생님이 만들어 줘요.';
+  $('#lg-help').textContent = LOGIN_HELP[r];
   $('#lg-err').textContent = '';
 }
 async function doLogin(e) {
@@ -690,22 +798,25 @@ async function doLogin(e) {
     const r = await api('login', { role: S.loginRole, id: val('lg-id'), pw: val('lg-pw') });
     S.token = r.token; S.role = r.role;
     store.set('ce_token', r.token); store.set('ce_role', r.role);
-    S.d = await api(r.role === 'teacher' ? 'teacherData' : 'studentData');
+    S.d = await api(DATA_ACT[r.role]);
     $('#lg-pw').value = '';
     enterApp();
-    if (r.defaultPw) toast('초기 비밀번호를 사용 중이에요. 설정 ⚙️에서 꼭 바꿔 주세요!', 'warn', 6000);
+    if (r.defaultPw && r.role === 'parent') { go('pw'); toast('선생님이 정해 준 초기 비밀번호를 쓰고 있어요. 새 비밀번호로 바꿔 주세요.', 'warn', 6000); }
+    else if (r.defaultPw) toast('초기 비밀번호를 사용 중이에요. 설정 ⚙️에서 꼭 바꿔 주세요!', 'warn', 6000);
   } catch (err) { $('#lg-err').textContent = err.message; }
   finally { loading(false); }
 }
 function showLogin() { $('#app').hidden = true; $('#login').hidden = false; showInstall(); }
 function enterApp() {
   $('#login').hidden = true; $('#app').hidden = false;
-  S.page = S.role === 'teacher' ? 'dash' : 'me'; S.sub = {};
+  S.page = HOME[S.role]; S.sub = {}; S.seen = null;
   render();
+  notifyMsgs(true);
 }
 async function logout(silent) {
   if (!silent && !(await confirmBox('로그아웃할까요?', '로그아웃'))) return;
-  S.token = null; S.d = null; S.role = null;
+  S.token = null; S.d = null; S.role = null; S.seen = null;
+  appBadge(0);
   store.set('ce_token', null); store.set('ce_role', null);
   document.body.classList.remove('side-open');
   closeModal(); showLogin();
@@ -724,48 +835,68 @@ function toggleSide(force) {
 function allNav() {
   const n = NAV[S.role];
   if (S.role !== 'teacher') return [...n.bottom, ...n.side];
-  // 교사 옆 메뉴: 대시보드·자산 순위를 맨 위에, 법위반은 기업 바로 다음에
-  const list = [...n.side.slice(0, 2), ...n.bottom, ...n.side.slice(2)];
-  const i = list.findIndex(x => x[0] === 'fine');
-  if (i >= 0) { const [f] = list.splice(i, 1); list.splice(list.findIndex(x => x[0] === 'shop') + 1, 0, f); }
-  return list;
+  const all = [...n.bottom, ...n.side];
+  return n.order.map(k => all.find(x => x[0] === k)).filter(Boolean);
 }
-
+/* 안 읽은 쪽지: 교사 = 학생·학부모가 보낸 것, 학생·학부모 = 선생님이 보낸 것 */
+function unreadMsgs() {
+  const M = S.d.messages || [];
+  return S.role === 'teacher' ? M.filter(m => !m.fromTeacher && !m.readAt) : M.filter(m => m.fromTeacher && !m.readAt);
+}
+function navCount(k) {
+  const D = S.d;
+  if (k === 'msg') return unreadMsgs().length;
+  if (S.role === 'teacher') {
+    if (k === 'approve') return D.approvals.filter(a => a.status === 'pending').length;
+    if (k === 'fine') return D.fines.filter(f => f.status === 'unpaid').length;
+    if (k === 'petition') return (D.petitions || []).filter(p => p.status === 'pending').length;
+  }
+  if (S.role === 'student') {
+    if (k === 'me') return D.fines.filter(f => f.status === 'unpaid').length;
+    if (k === 'board') return myTodo().length;
+    if (k === 'petition') return (D.petitions || []).filter(p => p.status === 'open' && !p.mine && !p.myVote).length;
+  }
+  return 0;
+}
 function renderNav() {
   const D = S.d, st = D.settings;
   const badge = k => {
-    let c = 0;
-    if (S.role === 'teacher' && k === 'approve') c = D.approvals.filter(a => a.status === 'pending').length;
-    if (S.role === 'teacher' && k === 'fine') c = D.fines.filter(f => f.status === 'unpaid').length;
-    if (S.role === 'student' && k === 'me') c = D.fines.filter(f => f.status === 'unpaid').length;
-    if (S.role === 'student' && k === 'board') c = myTodo().length;
-    if (k === 'auction' && D.auctions.some(a => a.status === 'open')) return '<b class="badge dot">●</b>';
+    if (S.role !== 'parent' && k === 'auction' && D.auctions.some(a => a.status === 'open')) return '<b class="badge dot">●</b>';
+    const c = navCount(k);
     return c ? `<b class="badge">${c}</b>` : '';
   };
   const me = S.role === 'student' ? D.me : null;
-  $('#side').innerHTML = `<div class="brand"><div class="logo">${esc(st.currencyEmoji)}</div><div><b>${esc(st.className)}</b><small>${S.role === 'teacher' ? '🧑‍🏫 관리자 모드' : '🧒 국민(학생) 모드'}</small></div></div>
+  const mode = { teacher: '🧑‍🏫 관리자 모드', student: '🧒 국민(학생) 모드', parent: '👪 학부모 모드 · 보기 전용' }[S.role];
+  $('#side').innerHTML = `<div class="brand"><div class="logo">${esc(st.currencyEmoji)}</div><div><b>${esc(st.className)}</b><small>${mode}</small></div></div>
     ${me ? `<div class="side-me">${avatar(me.character, 44)}<div><b>${esc(me.name)}</b><small>${D.myJail ? '🔒 감옥 · ' : ''}${esc(D.job ? D.job.name : '무직')} · ${fmt(me.bank)} ${esc(st.currencyName)}</small></div></div>` : ''}
+    ${S.role === 'parent' ? `<div class="side-me"><div class="thr-ic">👪</div><div><b>${esc(D.me.name)}</b><small>자녀: ${esc((D.children || []).map(c => c.name).join(', ') || '-')}</small></div></div>` : ''}
     <nav class="side-nav">${allNav().map(([k, ic, l]) => `<button class="sn ${S.page === k ? 'on' : ''}" onclick="go('${k}')"><span>${ic}</span>${l}${badge(k)}</button>`).join('')}</nav>
     ${canInstall() ? '<button class="sn" onclick="installApp()"><span>📲</span>앱으로 설치하기</button>' : ''}
     <button class="sn out" onclick="logout()"><span>🚪</span>로그아웃</button>`;
   $('#bottom').className = NAV[S.role].bottom.length > 6 ? 'many' : '';
   $('#bottom').innerHTML = NAV[S.role].bottom.map(([k, ic, l]) => `<button class="bn ${S.page === k ? 'on' : ''}" onclick="go('${k}')"><span class="bi">${ic}${badge(k)}</span><span class="bl">${l}</span></button>`).join('');
+  const un = navCount('msg');
   $('#topR').innerHTML = `<button class="icon-btn" title="새로고침" onclick="refresh(true)">⟳</button>` +
-    (S.role === 'teacher'
-      ? `<button class="icon-btn ${S.page === 'settings' ? 'on' : ''}" title="설정" onclick="go('settings')">⚙️</button>`
-      : `<button class="icon-btn ava-btn" title="캐릭터" onclick="go('avatar')">${avatar(me.character, 38)}</button>`);
+    (S.role === 'parent' ? '' : `<button class="icon-btn ${S.page === 'msg' ? 'on' : ''}" title="쪽지" onclick="go('msg')">💬${un ? `<b class="badge">${un}</b>` : ''}</button>`) +
+    (S.role === 'teacher' ? `<button class="icon-btn ${S.page === 'settings' ? 'on' : ''}" title="설정" onclick="go('settings')">⚙️</button>`
+      : S.role === 'student' ? `<button class="icon-btn ava-btn" title="캐릭터" onclick="go('avatar')">${avatar(me.character, 38)}</button>` : '');
+  // ☰ 메뉴 안에만 있는 화면(옆 메뉴)에 알림이 있으면 ☰에 점 표시(휴대폰)
+  const sideOnly = NAV[S.role].side.some(([k]) => k !== 'msg' && navCount(k) > 0);
+  $('#menuBadge').innerHTML = sideOnly ? '<b class="badge dot">●</b>' : '';
   const cur = allNav().find(x => x[0] === S.page);
   $('#title').textContent = cur ? `${cur[1]} ${cur[2]}` : st.className;
+  appBadge(un);
 }
 function render() {
   if (!S.d) return;
   renderNav();
-  const pages = S.role === 'teacher' ? TP : SP;
-  if (!pages[S.page]) S.page = S.role === 'teacher' ? 'dash' : 'me';
+  const pages = S.role === 'teacher' ? TP : S.role === 'parent' ? PP : SP;
+  if (!pages[S.page]) S.page = HOME[S.role];
   const top = S.role === 'student' && FRZ_PAGES.includes(S.page) ? (jailNote() || freezeNote()) : ''; // 감옥 · 거래중지 안내
   try { $('#main').innerHTML = `<div class="page">${top}${pages[S.page]()}</div>`; }
   catch (e) { $('#main').innerHTML = card(`<b>화면을 그리는 중 오류가 났어요.</b><p class="muted">${esc(e.message)}</p>`); console.error(e); }
   if (S.page === 'accounts' && S.sub.q) filterCards(S.sub.q);
+  if (S.page === 'msg') afterChat();
 }
 function canRender() {
   if ($('#modal').classList.contains('show')) return false;
@@ -778,11 +909,13 @@ async function refresh(manual) {
   if (S.busy || !S.token) return;
   S.busy = true;
   try {
-    const d = await api(S.role === 'teacher' ? 'teacherData' : 'studentData', manual ? {} : { v: S.d && S.d.v });
+    const d = await api(DATA_ACT[S.role], manual ? {} : { v: S.d && S.d.v });
     if (!d.same) {
       S.d = d;
-      if (manual || canRender()) render();
+      if (S.page === 'msg' && !$('#modal').classList.contains('show')) { renderNav(); chatRefresh(); }   // 쪽지 화면: 쓰던 글은 그대로 두고 대화만 새로
+      else if (manual || canRender()) render();
       else { renderNav(); S.stale = $('#modal').classList.contains('show'); }
+      notifyMsgs(false);
     }
     if (manual) toast('최신 정보로 동기화했어요.', 'ok');
   } catch (e) { if (manual) toast(e.message, 'err'); }
@@ -792,8 +925,8 @@ let tick = 0;
 setInterval(() => {
   if (!S.token || !S.d || document.hidden || !navigator.onLine) return;
   tick++;
-  const live = S.page === 'auction' && S.d.auctions.some(a => a.status === 'open');
-  // 평소 15초마다, 경매 진행 중에는 3초마다 변경 여부 확인(변경 없으면 서버가 시트를 읽지 않음)
+  const live = (S.page === 'auction' && (S.d.auctions || []).some(a => a.status === 'open')) || (S.page === 'msg' && S.sub.thread);
+  // 평소 15초마다, 경매 진행 중·쪽지 대화 중에는 3초마다 변경 여부 확인(변경 없으면 서버가 시트를 읽지 않음)
   if (live || tick % 5 === 0) refresh(false);
 }, 3000);
 
@@ -869,23 +1002,29 @@ function ceSet(k, v) {
   document.querySelectorAll(`[data-ce="${k}"] .opt`).forEach(b => b.classList.toggle('on', b.dataset.v === v));
 }
 function ceRead() { const c = Object.assign({}, window._ce); const n = document.getElementById('ce-nick'); if (n) c.nick = n.value; return c; }
+/* 부동산: 자리(kind '')와 사물함(kind 'locker') — 같은 방식으로 사고팔고 빌려줌 */
+const KINDS = { seat: { ic: '🪑', name: '자리', front: '칠 판', obj: '를' }, locker: { ic: '🗄️', name: '사물함', front: '사 물 함', obj: '을' } };
+const kindOf = s => (s && s.kind === 'locker') ? 'locker' : 'seat';
+const curKind = () => S.sub.kind === 'locker' ? 'locker' : 'seat';
+const reName = s => `${KINDS[kindOf(s)].ic} ${esc(s.label)} ${KINDS[kindOf(s)].name}`;
+function kindTabs() {
+  const n = k => S.d.seats.filter(s => kindOf(s) === k).length;
+  return `<div class="tabs">${Object.entries(KINDS).map(([k, v]) => `<button class="tab ${curKind() === k ? 'on' : ''}" onclick="S.sub.kind='${k}';render()">${v.ic} ${v.name} ${n(k) ? `<small>${n(k)}칸</small>` : ''}</button>`).join('')}</div>`;
+}
 function seatLegend() {
-  return `<div class="legend"><span><i style="background:#ead7b5"></i>국가 소유</span><span><i style="background:#b2f2bb"></i>개인 소유</span>${S.role === 'student' ? '<span><i style="outline:3px solid var(--gold)"></i>내 자리</span><span><i style="outline:3px dashed var(--ok)"></i>내가 임대 중</span>' : ''}<span>💰 판매 중 · 🔑 임대 가능 · 🏠 임차인</span></div>`;
+  return `<div class="legend"><span><i style="background:#fff"></i>국가 소유</span><span><i style="background:var(--g);border-color:var(--g)"></i>개인 소유</span>${S.role === 'student' ? '<span><i style="outline:3px solid #000;outline-offset:1px"></i>내 소유</span><span><i style="outline:3px dashed #000;outline-offset:1px"></i>내가 빌려 씀</span>' : ''}<span>💰 판매 중 · 🔑 임대 가능 · 🏠 임차인</span></div>`;
 }
 function seatMap(teacher) {
-  const seats = [...S.d.seats].sort((a, b) => a.row - b.row || a.col - b.col);
-  if (!seats.length) return card(empty(teacher ? '위에서 자리 배치를 만들어 주세요.' : '선생님이 아직 자리 배치를 만들지 않았어요.'));
+  const k = curKind(), K = KINDS[k];
+  const seats = S.d.seats.filter(s => kindOf(s) === k).sort((a, b) => a.row - b.row || a.col - b.col);
+  if (!seats.length) return card(empty(teacher ? `위에서 ${K.name} 배치를 만들어 주세요.` : `선생님이 아직 ${K.name} 배치를 만들지 않았어요.`));
   const cols = Math.max(...seats.map(s => s.col));
   const me = S.role === 'student' ? S.d.me.id : null;
-  return `<section class="card"><div class="seat-wrap"><div class="board-front">칠 판</div><div class="seatgrid" style="grid-template-columns:repeat(${cols},minmax(var(--seat-min),1fr))">${seats.map(s => {
-    const cls = [s.ownerId ? 'owned' : 'nation', me && s.ownerId === me ? 'mine' : '', me && s.tenantId === me ? 'tenant' : ''].join(' ');
+  return `<section class="card"><div class="seat-wrap"><div class="board-front ${k === 'locker' ? 'locker' : ''}">${K.front}</div><div class="seatgrid" style="grid-template-columns:repeat(${cols},minmax(var(--seat-min),1fr))">${seats.map(s => {
+    const cls = [k === 'locker' ? 'locker' : '', s.ownerId ? 'owned' : 'nation', me && s.ownerId === me ? 'mine' : '', me && s.tenantId === me ? 'tenant' : ''].join(' ');
     const tag = s.forSale ? '💰' + fmt(s.ownerId ? s.salePrice : s.price) : s.forRent ? '🔑' + fmt(s.rent) : '';
     return `<button class="seat ${cls}" style="grid-row:${s.row};grid-column:${s.col}" onclick="${teacher ? 'seatEdit' : 'seatView'}('${s.id}')"><b>${esc(s.label)}</b><small>${s.ownerId ? esc(uname(s.ownerId)) : '국가'}</small>${s.tenantId ? `<small>🏠 ${esc(uname(s.tenantId))}</small>` : ''}<em>${tag}</em></button>`;
   }).join('')}</div></div></section>`;
-}
-function viewPost(id) {
-  const p = S.d.posts.find(x => x.id === id); if (!p) return;
-  modal(esc(p.title), `<div class="post-body">${esc(p.content)}</div><small class="muted">최종 수정 ${dt(p.updatedAt || p.ts)}</small>`, [{ label: '닫기' }], { wide: true });
 }
 /* 체크리스트 공통 */
 const CK = '__ck'; // 게시판 화면의 ‘체크리스트’ 탭
@@ -919,7 +1058,7 @@ function marketCard(m) {
 /* =====================================================
    학생 화면
    ===================================================== */
-function mySeat(uid) { return S.d.seats.find(s => s.tenantId === uid) || S.d.seats.find(s => s.ownerId === uid && !s.tenantId); }
+function mySeat(uid, kind = 'seat') { const L = S.d.seats.filter(s => kindOf(s) === kind); return L.find(s => s.tenantId === uid) || L.find(s => s.ownerId === uid && !s.tenantId); }
 function ckPills(todo) {
   const late = todo.filter(c => c.due && c.due < S.d.today).length, soon = todo.length - late;
   if (!todo.length) return '<span class="pill green">모두 완료</span>';
@@ -943,7 +1082,7 @@ const SP = {
     const unpaid = D.fines.filter(f => f.status === 'unpaid'), paid = D.fines.filter(f => f.status === 'paid').slice(0, 3);
     const month = (D.today || '').slice(0, 7);
     const taxMonth = sum(D.taxLog.filter(t => dayKey(t.ts).startsWith(month)), t => t.amount), taxAll = sum(D.taxLog, t => t.amount);
-    const seat = mySeat(u.id), owned = D.seats.filter(s => s.ownerId === u.id);
+    const seat = mySeat(u.id), locker = mySeat(u.id, 'locker'), owned = D.seats.filter(s => s.ownerId === u.id);
     const todo = myTodo(), lateN = todo.filter(x => x.due && x.due < D.today).length, jl = D.myJail;
     return `<div class="bento">
       <section class="card c2 ck-home ${lateN ? 'alert' : ''}">
@@ -972,7 +1111,7 @@ const SP = {
         <div class="big">${money(total)}</div>
         <div class="kv"><span>🏦 은행</span><b class="${u.bank < 0 ? 'minus' : ''}">${fmt(u.bank)}</b></div>
         <div class="kv"><span>📈 증권 (예수금+주식)</span><b>${fmt(a.cash + a.stock)}</b></div>
-        <div class="kv"><span>🪑 부동산 (자리)</span><b>${fmt(a.seat)}</b></div>
+        <div class="kv"><span>🏠 부동산 (자리·사물함)</span><b>${fmt(a.seat)}</b></div>
         <div class="kv"><span>실질 가치</span><b>${fmt(total * 100 / pi)}</b></div>
         <small class="muted">물가지수 ${pi} 기준으로 처음 물가로 환산한 값</small>
       </section>
@@ -995,9 +1134,10 @@ const SP = {
         <small class="muted">세금은 국가예산이 되어 우리 반 모두를 위해 쓰여요.</small>
       </section>
       <section class="card clickable" onclick="go('seat')">
-        <div class="card-h">🪑 내 자리</div>
-        <div class="big">${seat ? esc(seat.label) : '-'}</div>
-        <small class="muted">${seat ? (seat.tenantId === u.id ? `임대 중 (집주인 ${esc(uname(seat.ownerId))})` : '내 소유') : '지정석이 없어요'}${owned.length ? ` · 보유 ${owned.length}곳` : ''}</small>
+        <div class="card-h">🏠 내 자리 · 사물함</div>
+        <div class="kv"><span>🪑 자리</span><b>${seat ? esc(seat.label) + (seat.tenantId === u.id ? ' <small class="muted">빌림</small>' : '') : '-'}</b></div>
+        <div class="kv"><span>🗄️ 사물함</span><b>${locker ? esc(locker.label) + (locker.tenantId === u.id ? ' <small class="muted">빌림</small>' : '') : '-'}</b></div>
+        <small class="muted">${owned.length ? `보유 부동산 ${owned.length}곳` : '보유한 부동산이 없어요'}</small>
       </section>
       <section class="card">
         <div class="card-h">📊 물가와 화폐 가치</div>
@@ -1076,15 +1216,12 @@ const SP = {
   },
 
   board() {
-    const D = S.d, boards = [...D.boards].sort((a, b) => a.order - b.order);
+    const D = S.d, boards = boardsOrd();
     let bid = S.sub.board; if (bid !== CK && !boards.find(b => b.id === bid)) bid = CK; S.sub.board = bid;
     const left = myTodo().length;
     const tabs = `<div class="tabs"><button class="tab ${bid === CK ? 'on' : ''}" onclick="S.sub.board=CK;render()">✅ 체크리스트${left ? `<b class="tab-n">${left}</b>` : ''}</button>${boards.map(x => `<button class="tab ${x.id === bid ? 'on' : ''}" onclick="S.sub.board='${x.id}';render()">${esc(x.icon)} ${esc(x.name)}</button>`).join('')}</div>`;
     if (bid === CK) return tabs + sChecklists();
-    const b = boards.find(x => x.id === bid), posts = D.posts.filter(p => p.boardId === bid).sort(postSort);
-    return `${tabs}
-      ${b.desc ? `<p class="muted" style="margin:0 0 12px">${esc(b.desc)}</p>` : ''}
-      <div class="bento">${posts.length ? posts.map(p => `<section class="card c2 post" onclick="viewPost('${p.id}')"><div class="post-h">${p.pinned ? '<span class="pill">📌 고정</span>' : ''}<h3>${esc(p.title)}</h3></div><p class="clamp">${esc(p.content)}</p><small class="muted">${dt(p.updatedAt || p.ts)}</small></section>`).join('') : card(empty('글이 없어요.'), 'c4')}</div>`;
+    return tabs + boardPosts(boards.find(x => x.id === bid), false);
   },
 
   // 기업: 영업 중인 기업별로 상품을 나눠 보여 줌. 산 돈은 그 기업 예산이 됨
@@ -1094,22 +1231,27 @@ const SP = {
     const cur = groups.some(g => g.c.id === S.sub.coF) ? S.sub.coF : '';
     const shown = cur ? groups.filter(g => g.c.id === cur) : groups;
     const prod = p => `<section class="card product ${p.stock === 0 ? 'soldout' : ''}"><div class="p-em">${esc(p.emoji)}</div><h3>${esc(p.name)}</h3><p class="muted">${esc(p.desc)}</p><div>${money(p.price)}</div><small class="muted">${p.stock < 0 ? '재고 넉넉' : p.stock === 0 ? '품절' : '남은 수량 ' + p.stock}</small><button class="btn" ${p.stock === 0 || frz || jl ? 'disabled' : ''} onclick="buyModal('${p.id}')">${jl ? '🔒 감옥 중' : frz ? '🚫 거래중지' : '구매하기'}</button></section>`;
-    return `<div class="shop-top" style="margin-bottom:16px"><div><b>🏢 ${esc(st.className)} 기업</b><small>체크카드 결제 · 산 돈은 그 기업의 예산이 돼요</small></div><div class="big">${fmt(u.bank)} <small style="color:#ffe066">${esc(st.currencyName)}</small></div></div>
+    return `<div class="shop-top" style="margin-bottom:16px"><div><b>🏢 ${esc(st.className)} 기업</b><small>체크카드 결제 · 산 돈은 그 기업의 예산이 돼요</small></div><div class="big">${fmt(u.bank)} <small style="color:var(--y)">${esc(st.currencyName)}</small></div></div>
       ${groups.length > 1 ? `<div class="tabs"><button class="tab ${cur ? '' : 'on'}" onclick="S.sub.coF='';render()">전체</button>${groups.map(g => `<button class="tab ${cur === g.c.id ? 'on' : ''}" onclick="S.sub.coF='${g.c.id}';render()">${esc(g.c.emoji)} ${esc(g.c.name)}</button>`).join('')}</div>` : ''}
       ${shown.length ? shown.map(g => `<div class="co-h"><b>${esc(g.c.emoji)} ${esc(g.c.name)}</b>${g.c.desc ? `<small class="muted">${esc(g.c.desc)}</small>` : ''}</div><div class="pgrid">${g.ps.map(prod).join('')}</div>`).join('') : card(empty('아직 파는 상품이 없어요.'))}
       ${card(`<div class="card-h">🧾 나의 구매 내역</div>${txList(D.tx.filter(t => t.type === '상점'))}`)}`;
   },
 
   seat() {
-    const D = S.d, u = D.me, owned = D.seats.filter(s => s.ownerId === u.id), seat = mySeat(u.id);
-    return `${seatMap(false)}${seatLegend()}
+    const D = S.d, u = D.me, seat = mySeat(u.id), locker = mySeat(u.id, 'locker');
+    const owned = D.seats.filter(s => s.ownerId === u.id).sort((a, b) => kindOf(a).localeCompare(kindOf(b)) || a.row - b.row || a.col - b.col);
+    const rented = D.seats.filter(s => s.tenantId === u.id);
+    const use = (s, K) => s ? `${esc(s.label)}${s.tenantId === u.id ? ` <small class="muted">(빌림 · 주인 ${esc(uname(s.ownerId))})</small>` : ''}` : '없음';
+    return `${kindTabs()}${seatMap(false)}${seatLegend()}
       <div class="bento">
         <section class="card c2"><div class="card-h">🏠 나의 부동산</div>
-          <div class="kv"><span>내가 앉는 자리</span><b>${seat ? esc(seat.label) : '없음'}</b></div>
-          ${owned.length ? `<ul class="list">${owned.map(s => `<li><div><b>${esc(s.label)}</b><small>공시가 ${fmt(s.price)}${s.tenantId ? ` · 임차인 ${esc(uname(s.tenantId))}(${fmt(s.rent)}/급여일)` : ''}</small></div><button class="btn sm ghost" onclick="seatView('${s.id}')">관리</button></li>`).join('')}</ul>` : empty('소유한 자리가 없어요.')}
+          <div class="kv"><span>🪑 내가 쓰는 자리</span><b>${use(seat)}</b></div>
+          <div class="kv"><span>🗄️ 내가 쓰는 사물함</span><b>${use(locker)}</b></div>
+          ${owned.length ? `<ul class="list">${owned.map(s => `<li><div><b>${reName(s)}</b><small>공시가 ${fmt(s.price)}${s.tenantId ? ` · 임차인 ${esc(uname(s.tenantId))}(${fmt(s.rent)}/급여일)` : ''}</small></div><button class="btn sm ghost" onclick="seatView('${s.id}')">관리</button></li>`).join('')}</ul>` : empty('소유한 부동산이 없어요.')}
+          ${rented.length ? `<small class="muted">빌려 쓰는 곳: ${rented.map(reName).join(', ')}</small>` : ''}
         </section>
         <section class="card c2"><div class="card-h">📘 부동산 규칙</div>
-          <ul class="list compact"><li>국가 소유 자리는 공시 가격에 바로 살 수 있어요.</li><li>친구 자리를 사거나 빌릴 때는 선생님 승인이 필요해요.</li><li>임대료는 급여일마다 자동으로 집주인에게 보내져요.</li><li>물가가 오르면 자리 공시 가격도 올라요.</li></ul>
+          <ul class="list compact"><li>자리와 사물함 모두 부동산이에요. 똑같이 사고팔고 빌릴 수 있어요.</li><li>국가 소유는 공시 가격에 바로 살 수 있어요.</li><li>친구 것을 사거나 빌릴 때는 선생님 승인이 필요해요.</li><li>임대료는 급여일마다 자동으로 주인에게 보내져요.</li><li>물가가 오르면 공시 가격도 올라요.</li></ul>
         </section>
       </div>`;
   },
@@ -1214,9 +1356,9 @@ function seatView(id) {
   const s = S.d.seats.find(x => x.id === id), me = S.d.me.id;
   let body = `<div class="kv"><span>소유자</span><b>${esc(s.ownerId ? uname(s.ownerId) : '국가')}</b></div><div class="kv"><span>공시 가격</span><b>${fmt(s.price)}</b></div>
     ${s.tenantId ? `<div class="kv"><span>임차인</span><b>${esc(uname(s.tenantId))}</b></div>` : ''}${s.rent ? `<div class="kv"><span>임대료(급여일마다)</span><b>${fmt(s.rent)}</b></div>` : ''}`;
-  const btns = [{ label: '닫기', cls: 'ghost' }];
-  if (S.d.myJail) { // 감옥: 자리 사기·빌리기·팔기·임대 모두 금지
-    modal(`🪑 ${esc(s.label)} 자리`, body + '<div class="note bad">🔒 감옥에 있는 동안은 자리를 사고팔거나 빌릴 수 없어요.</div>', btns);
+  const btns = [{ label: '닫기', cls: 'ghost' }], K = KINDS[kindOf(s)];
+  if (S.d.myJail) { // 감옥: 부동산 사기·빌리기·팔기·임대 모두 금지
+    modal(reName(s), body + '<div class="note bad">🔒 감옥에 있는 동안은 부동산(자리·사물함)을 사고팔거나 빌릴 수 없어요.</div>', btns);
     return;
   }
   if (s.ownerId === me) {
@@ -1227,7 +1369,7 @@ function seatView(id) {
   } else {
     if (s.tenantId === me) btns.push({ label: '임대 종료', cls: 'danger', onClick: () => act('sSeatEndRent', { seatId: id }) });
     if (S.d.myFreeze && (s.forSale || (s.forRent && !s.tenantId && s.ownerId))) {
-      body += '<div class="note bad">🚫 거래중지 중이라 자리를 사거나 빌릴 수 없어요.</div>';
+      body += `<div class="note bad">🚫 거래중지 중이라 ${K.name}${K.obj} 사거나 빌릴 수 없어요.</div>`;
     } else if (s.forSale) {
       const price = s.ownerId ? s.salePrice : s.price;
       body += `<div class="note">💰 판매 중: <b>${fmt(price)}</b> ${s.ownerId ? '(친구 소유 → 선생님 승인 후 거래)' : '(국가 소유 → 바로 구매)'}</div>`;
@@ -1238,7 +1380,7 @@ function seatView(id) {
       btns.push({ label: '임대 신청', cls: 'ghost', onClick: () => act('sSeatRent', { seatId: id }) });
     }
   }
-  modal(`🪑 ${esc(s.label)} 자리`, body, btns);
+  modal(reName(s), body, btns);
 }
 
 /* =====================================================
@@ -1367,16 +1509,20 @@ const TP = {
   },
 
   board() {
-    const D = S.d, boards = [...D.boards].sort((a, b) => a.order - b.order);
+    const D = S.d, boards = boardsOrd();
     let bid = S.sub.board; if (bid !== CK && !boards.find(b => b.id === bid)) bid = CK; S.sub.board = bid;
     const openN = D.checklists.filter(c => ckStats(c).left > 0).length;
-    const tabs = `<div class="tabs"><button class="tab ${bid === CK ? 'on' : ''}" onclick="S.sub.board=CK;render()">✅ 체크리스트${openN ? `<b class="tab-n">${openN}</b>` : ''}</button>${boards.map(x => `<button class="tab ${x.id === bid ? 'on' : ''}" onclick="S.sub.board='${x.id}';render()">${esc(x.icon)} ${esc(x.name)}${x.visible ? '' : ' 🔒'}</button>`).join('')}</div>`;
-    if (bid === CK) return `<div class="toolbar"><button class="btn" onclick="checklistModal()">＋ 체크리스트 만들기</button><button class="btn ghost" onclick="boardModal()">＋ 게시판 만들기</button></div>${tabs}${tChecklists()}`;
-    const b = boards.find(x => x.id === bid), posts = D.posts.filter(p => p.boardId === bid).sort(postSort);
-    return `<div class="toolbar"><button class="btn" onclick="boardModal()">＋ 게시판 만들기</button>${b ? `<button class="btn ghost" onclick="postModal()">✏️ 글쓰기</button>` : ''}</div>
+    const lock = x => x.visible || x.parentVisible ? '' : ' 🔒';
+    const tabs = `<div class="tabs"><button class="tab ${bid === CK ? 'on' : ''}" onclick="S.sub.board=CK;render()">✅ 체크리스트${openN ? `<b class="tab-n">${openN}</b>` : ''}</button>${boards.map(x => `<button class="tab ${x.id === bid ? 'on' : ''}" onclick="S.sub.board='${x.id}';render()">${esc(x.icon)} ${esc(x.name)}${lock(x)}</button>`).join('')}</div>`;
+    const tools = `<button class="btn ghost" onclick="boardModal()">＋ 게시판 만들기</button>${boards.length > 1 ? '<button class="btn ghost" onclick="boardOrderModal()">↕️ 게시판 순서</button>' : ''}`;
+    if (bid === CK) return `<div class="toolbar"><button class="btn" onclick="checklistModal()">＋ 체크리스트 만들기</button>${tools}</div>${tabs}${tChecklists()}`;
+    const b = boards.find(x => x.id === bid), i = boards.indexOf(b);
+    return `<div class="toolbar">${b ? `<button class="btn" onclick="postModal()">✏️ 글쓰기</button>` : ''}${tools}</div>
       ${tabs}
-      ${b ? `<section class="card board-info"><div><b>${esc(b.icon)} ${esc(b.name)}</b> <span class="pill ${b.visible ? 'green' : 'gray'}">${b.visible ? '학생 공개' : '비공개'}</span><small>${esc(b.desc)}</small></div><div class="btn-row" style="margin:0"><button class="btn sm ghost" onclick="boardModal('${b.id}')">게시판 설정</button><button class="btn sm danger" onclick="delBoard('${b.id}')">게시판 삭제</button></div></section>
-      <div class="bento">${posts.length ? posts.map(p => `<section class="card c2 post"><div class="post-h">${p.pinned ? '<span class="pill">📌 고정</span>' : ''}${p.visible ? '' : '<span class="pill gray">🔒 비공개</span>'}<h3 onclick="viewPost('${p.id}')">${esc(p.title)}</h3></div><p class="clamp" onclick="viewPost('${p.id}')">${esc(p.content)}</p><div class="btn-row sm"><small class="muted" style="margin-right:auto">${dt(p.updatedAt || p.ts)}</small><button class="btn sm ghost" onclick="postModal('${p.id}')">수정</button><button class="btn sm danger" onclick="delPost('${p.id}')">삭제</button></div></section>`).join('') : card(empty('글이 없어요.'), 'c4')}</div>` : card(empty('게시판을 먼저 만들어 주세요.'))}`;
+      ${b ? `<section class="card board-info"><div><b>${esc(b.icon)} ${esc(b.name)}</b>${b.autoDate ? ' <span class="pill">📅 날짜 자동</span>' : ''}<small>${esc(b.desc)}</small>
+          <div class="btn-row sm">${boardCk(b, 'visible', '🧒 학생 열람')}${boardCk(b, 'parentVisible', '👪 학부모 열람')}</div></div>
+        <div class="btn-row" style="margin:0"><button class="btn sm ghost" title="앞으로" ${i > 0 ? '' : 'disabled'} onclick="run('tMoveBoard',{id:'${b.id}',dir:-1})">◀</button><button class="btn sm ghost" title="뒤로" ${i < boards.length - 1 ? '' : 'disabled'} onclick="run('tMoveBoard',{id:'${b.id}',dir:1})">▶</button><button class="btn sm ghost" onclick="boardModal('${b.id}')">게시판 설정</button><button class="btn sm danger" onclick="delBoard('${b.id}')">게시판 삭제</button></div></section>
+      ${boardPosts(b, true)}` : card(empty('게시판을 먼저 만들어 주세요.'))}`;
   },
 
   // 기업: 기업 목록 · 상품 · 기업 계좌(은행 통장처럼) · 기업 세금 (법위반 항목은 🚨 법위반 메뉴)
@@ -1506,13 +1652,14 @@ const TP = {
   },
 
   seat() {
-    const D = S.d, rows = Math.max(0, ...D.seats.map(s => s.row)), cols = Math.max(0, ...D.seats.map(s => s.col));
+    const D = S.d, k = curKind(), K = KINDS[k], mine = D.seats.filter(s => kindOf(s) === k);
+    const rows = Math.max(0, ...mine.map(s => s.row)), cols = Math.max(0, ...mine.map(s => s.col));
     const owners = D.users.map(u => ({ u, n: D.seats.filter(s => s.ownerId === u.id) })).filter(x => x.n.length);
-    return `<section class="card" style="margin-bottom:16px"><div class="card-h">🧱 자리 배치와 최초 거래 가격</div>
-        <div class="grid4">${fld('행(줄)', inp('sl-r', rows || 5, 'number', 'min="1" max="12"'))}${fld('열(칸)', inp('sl-c', cols || 6, 'number', 'min="1" max="12"'))}${fld('최초 거래 가격', inp('sl-p', D.seats[0] ? D.seats[0].price : 100, 'number'))}<div class="fld">${tog('sl-ap', false, '국가 소유 자리에 가격 적용')}</div></div>
-        <button class="btn" onclick="seatLayout()">배치 저장</button> <small class="muted">자리를 누르면 가격·소유자·판매·임대를 바꿀 수 있어요. 임대료는 급여일마다 자동으로 오가요.</small></section>
+    return `${kindTabs()}<section class="card" style="margin-bottom:14px"><div class="card-h">🧱 ${K.name} 배치와 최초 거래 가격</div>
+        <div class="grid4">${fld('행(줄)', inp('sl-r', rows || (k === 'locker' ? 3 : 5), 'number', 'min="1" max="12"'))}${fld('열(칸)', inp('sl-c', cols || 6, 'number', 'min="1" max="12"'))}${fld('최초 거래 가격', inp('sl-p', mine[0] ? mine[0].price : (k === 'locker' ? 50 : 100), 'number'))}<div class="fld">${tog('sl-ap', false, `국가 소유 ${K.name}에 가격 적용`)}</div></div>
+        <button class="btn" onclick="seatLayout('${k}')">${K.ic} ${K.name} 배치 저장</button> <small class="muted">${K.name}${K.obj} 누르면 가격·소유자·판매·임대를 바꿀 수 있어요. 임대료는 급여일마다 자동으로 오가요. ${k === 'locker' ? '자리 배치는 그대로 두고 사물함만 바뀌어요.' : '사물함 배치는 그대로 두고 자리만 바뀌어요.'}</small></section>
       ${seatMap(true)}${seatLegend()}
-      ${card(`<div class="card-h">🏠 소유 현황</div>${owners.length ? `<ul class="list">${owners.map(x => `<li><b>${esc(x.u.name)}</b><span>${x.n.map(s => esc(s.label)).join(', ')} · 합계 ${fmt(sum(x.n, s => s.price))}</span></li>`).join('')}</ul>` : empty('아직 개인 소유 자리가 없어요.')}`)}`;
+      ${card(`<div class="card-h">🏠 부동산 소유 현황 (자리·사물함)</div>${owners.length ? `<ul class="list">${owners.map(x => `<li><b>${esc(x.u.name)}</b><span>${x.n.map(reName).join(', ')} · 합계 ${fmt(sum(x.n, s => s.price))}</span></li>`).join('')}</ul>` : empty('아직 개인 소유 부동산이 없어요.')}`)}`;
   },
 
   settings() {
@@ -1643,7 +1790,8 @@ function dtab(btn, id) {
 }
 async function delUser(id) {
   const u = S.d.users.find(x => x.id === id);
-  if (await confirmBox(`<b>${esc(u.name)}</b> 계정을 삭제할까요? 거래 기록은 남지만 계정과 잔액은 사라져요.`, '삭제', true)) run('tDeleteUser', { id });
+  const pn = (S.d.parents || []).filter(p => (p.childIds || []).includes(id)).length;
+  if (await confirmBox(`<b>${esc(u.name)}</b> 계정을 삭제할까요? 거래 기록은 남지만 계정과 잔액, 선생님과 주고받은 쪽지는 사라져요.${pn ? `<br><small class="muted">연결된 학부모 계정 ${pn}개는 남지만 이 학생 정보는 더 이상 볼 수 없어요.</small>` : ''}`, '삭제', true)) run('tDeleteUser', { id });
 }
 function jobModal(id) {
   const j = id ? S.d.jobs.find(x => x.id === id) : { name: '', salary: 100, desc: '', employer: 'nation' };
@@ -1727,18 +1875,7 @@ async function closeAuction(id) {
   if (await confirmBox(msg, '낙찰 마감')) run('tAuctionClose', { id });
 }
 async function delAuction(id) { if (await confirmBox('이 경매를 삭제할까요?', '삭제', true)) run('tDeleteAuction', { id }); }
-function boardModal(id) {
-  const b = id ? S.d.boards.find(x => x.id === id) : { name: '', icon: '📋', desc: '', visible: true, order: S.d.boards.length + 1 };
-  modal(id ? '📋 게시판 설정' : '📋 게시판 만들기', `<div class="grid2">${fld('게시판 이름', inp('b-n', b.name))}${fld('아이콘', inp('b-i', b.icon))}</div>${fld('설명', inp('b-d', b.desc))}${fld('순서', inp('b-o', b.order, 'number'))}${tog('b-v', b.visible, '학생에게 공개')}`,
-    [{ label: '취소', cls: 'ghost' }, { label: '저장', onClick: () => act('tSaveBoard', { board: { id: id || '', name: val('b-n'), icon: val('b-i'), desc: val('b-d'), order: val('b-o'), visible: chk('b-v') } }) }]);
-}
-async function delBoard(id) { if (await confirmBox('게시판과 안의 글을 모두 삭제할까요?', '삭제', true)) run('tDeleteBoard', { id }); }
-function postModal(id) {
-  const p = id ? S.d.posts.find(x => x.id === id) : { boardId: S.sub.board, title: '', content: '', visible: true, pinned: false };
-  modal(id ? '✏️ 글 수정' : '✏️ 글쓰기', `${fld('게시판', sel('p-b', S.d.boards.map(b => [b.id, b.icon + ' ' + b.name]), p.boardId))}${fld('제목', inp('p-t', p.title))}${fld('내용', `<textarea class="in" id="p-c">${esc(p.content)}</textarea>`)}${tog('p-v', p.visible, '학생에게 공개')}${tog('p-p', p.pinned, '맨 위에 고정')}`,
-    [{ label: '취소', cls: 'ghost' }, { label: '저장', onClick: () => act('tSavePost', { post: { id: id || '', boardId: val('p-b'), title: val('p-t'), content: val('p-c'), visible: chk('p-v'), pinned: chk('p-p') } }) }], { wide: true });
-}
-async function delPost(id) { if (await confirmBox('이 글을 삭제할까요?', '삭제', true)) run('tDeletePost', { id }); }
+/* (게시판·글쓰기·첨부파일 화면은 아래 「게시판 v3」에 있어요) */
 
 /* ---------- 체크리스트(교사) ---------- */
 function ckTargets(c) { return S.d.users.filter(u => u.active && !c.excluded.includes(u.id)).sort(byNum); }
@@ -1954,10 +2091,10 @@ function apprCard(a) {
     <div class="btn-row"><button class="btn" onclick="run('tDecide',{id:'${a.id}',ok:true})">✅ 승인</button><button class="btn danger" onclick="run('tDecide',{id:'${a.id}',ok:false})">거절</button></div></section>`;
 }
 async function decideAll(ok) { if (await confirmBox(`대기 중인 결재를 모두 ${ok ? '승인' : '거절'}할까요?`, ok ? '모두 승인' : '모두 거절', !ok)) run('tDecideAll', { ok }); }
-function seatLayout() { run('tSeatLayout', { rows: val('sl-r'), cols: val('sl-c'), price: val('sl-p'), applyPrice: chk('sl-ap') }); }
+function seatLayout(kind) { run('tSeatLayout', { kind, rows: val('sl-r'), cols: val('sl-c'), price: val('sl-p'), applyPrice: chk('sl-ap') }); }
 function seatEdit(id) {
   const s = S.d.seats.find(x => x.id === id), us = [['', '없음 / 국가'], ...S.d.users.filter(u => u.active).sort(byNum).map(u => [u.id, u.name])];
-  modal(`🪑 ${esc(s.label)} 자리 관리`, `<div class="grid2">${fld('자리 이름', inp('se-l', s.label))}${fld('공시(국가) 가격', inp('se-p', s.price, 'number'))}${fld('소유자', sel('se-o', us, s.ownerId))}${fld('임차인', sel('se-t', us, s.tenantId))}${fld('판매 가격(개인 매물)', inp('se-sp', s.salePrice, 'number'))}${fld('임대료(급여일마다)', inp('se-r', s.rent, 'number'))}</div>${tog('se-fs', s.forSale, '판매 중')}${tog('se-fr', s.forRent, '임대 가능')}`,
+  modal(`${reName(s)} 관리`, `<div class="grid2">${fld(KINDS[kindOf(s)].name + ' 이름', inp('se-l', s.label))}${fld('공시(국가) 가격', inp('se-p', s.price, 'number'))}${fld('소유자', sel('se-o', us, s.ownerId))}${fld('임차인', sel('se-t', us, s.tenantId))}${fld('판매 가격(개인 매물)', inp('se-sp', s.salePrice, 'number'))}${fld('임대료(급여일마다)', inp('se-r', s.rent, 'number'))}</div>${tog('se-fs', s.forSale, '판매 중')}${tog('se-fr', s.forRent, '임대 가능')}`,
     [{ label: '취소', cls: 'ghost' }, { label: '저장', onClick: () => act('tSaveSeat', { seat: { id, label: val('se-l'), price: val('se-p'), ownerId: val('se-o'), tenantId: val('se-t'), salePrice: val('se-sp'), rent: val('se-r'), forSale: chk('se-fs'), forRent: chk('se-fr') } }) }], { wide: true });
 }
 function saveSet(build) { let o; try { o = build(); } catch (e) { return toast(e.message, 'err'); } run('tSaveSettings', { settings: o }); }
@@ -1974,9 +2111,9 @@ function backupNote(st) {
 }
 async function backupNow() { if (await confirmBox('지금 상태를 구글 드라이브에 스프레드시트 사본으로 백업할까요?', '백업')) run('tBackup', {}); }
 const RESET_INFO = {
-  year: ['🌱 새 학년도 시작', '학생 계정, 거래·세금 기록, 국가·기업 예산 계좌 기록(잔액이 0이 돼요), 신용점수 기록, 결재, 경매, 벌금 고지·감옥 기록, 자리 소유·임대, 체크리스트', '학급 이름·화폐·금리·세율·일정 같은 설정, 직업, 기업과 상품, 법위반 항목, 세금 규칙, 게시판, 자리 배치, 관리자 계정, 자동 실행'],
-  tx: ['🔄 거래·잔액만 초기화', '거래·세금 기록, 국가·기업 예산 계좌 기록(잔액이 0이 돼요), 잔액·투자, 신용점수(기준 점수로), 자리 소유·임대, 경매, 결재, 벌금 고지·감옥 기록', '학생 계정(아이디·비밀번호·직업·캐릭터), 직업, 기업과 상품, 법위반 항목, 세금 규칙, 게시판, 체크리스트, 자리 배치, 설정'],
-  all: ['🧨 전체 초기화', '학생 계정, 직업, 기업과 상품, 법위반 항목, 세금 규칙, 게시판, 자리 배치, 설정, 모든 기록', '관리자 계정, 자동 실행 (예시 데이터가 다시 들어가요)']
+  year: ['🌱 새 학년도 시작', '학생 계정, 학부모 계정, 쪽지, 국민청원, 거래·세금 기록, 국가·기업 예산 계좌 기록(잔액이 0이 돼요), 신용점수 기록, 결재, 경매, 벌금 고지·감옥 기록, 자리·사물함 소유·임대, 체크리스트', '학급 이름·화폐·금리·세율·일정 같은 설정, 직업, 기업과 상품, 법위반 항목, 세금 규칙, 게시판, 자리·사물함 배치, 관리자 계정, 자동 실행, 첨부파일(드라이브)'],
+  tx: ['🔄 거래·잔액만 초기화', '거래·세금 기록, 국가·기업 예산 계좌 기록(잔액이 0이 돼요), 잔액·투자, 신용점수(기준 점수로), 자리·사물함 소유·임대, 경매, 결재, 벌금 고지·감옥 기록', '학생·학부모 계정, 쪽지, 국민청원, 직업, 기업과 상품, 법위반 항목, 세금 규칙, 게시판, 체크리스트, 자리·사물함 배치, 설정'],
+  all: ['🧨 전체 초기화', '학생·학부모 계정, 쪽지, 국민청원, 직업, 기업과 상품, 법위반 항목, 세금 규칙, 게시판, 자리·사물함 배치, 설정, 모든 기록', '관리자 계정, 자동 실행, 첨부파일(드라이브) (예시 데이터가 다시 들어가요)']
 };
 function resetData(scope) {
   const [title, del, keep] = RESET_INFO[scope];
@@ -1986,6 +2123,519 @@ function resetData(scope) {
     ${scope === 'year' ? tog('rs-po', false, '게시글도 모두 지우기 (게시판은 남겨요)') : ''}
     ${fld('계속하려면 <b>초기화</b>라고 입력하세요', inp('rs-c', ''), '지운 내용은 되돌릴 수 없어요. 백업에서만 다시 볼 수 있어요.')}`,
     [{ label: '취소', cls: 'ghost' }, { label: scope === 'year' ? '새 학년도 시작' : '초기화', cls: 'danger', onClick: () => act('tReset', { scope, confirm: val('rs-c').trim(), backup: chk('rs-b'), restorePrices: chk('rs-p'), clearPosts: chk('rs-po') }) }], { wide: true });
+}
+
+/* =====================================================
+   게시판 v3: 순서 · 학생/학부모 열람 체크 · 알림장 날짜 자동 · 예약 발행 · 사진/PDF 첨부와 미리보기
+   ===================================================== */
+function boardsOrd() { return [...(S.d.boards || [])].sort((a, b) => (Number(a.order) || 0) - (Number(b.order) || 0)); }
+const ckbox = (id, on, label) => `<label class="ckb"><input type="checkbox" id="${id}" ${on ? 'checked' : ''}> ${label}</label>`;
+function boardCk(b, key, label) {
+  return `<label class="ckb"><input type="checkbox" ${b[key] ? 'checked' : ''} onchange="boardFlag('${b.id}','${key}',this.checked)"> ${label}</label>`;
+}
+function boardFlag(id, key, on) {
+  const b = S.d.boards.find(x => x.id === id); if (!b) return;
+  const o = { id, name: b.name, icon: b.icon, desc: b.desc, visible: !!b.visible, parentVisible: !!b.parentVisible, autoDate: !!b.autoDate };
+  o[key] = on;
+  run('tSaveBoard', { board: o });
+}
+const fsize = n => n >= 1048576 ? (n / 1048576).toFixed(1) + 'MB' : Math.max(1, Math.round((n || 0) / 1024)) + 'KB';
+const isPdf = f => f.type === 'application/pdf';
+function attSummary(p) {
+  const a = p.attachments || []; if (!a.length) return '';
+  const pdf = a.filter(isPdf).length, img = a.length - pdf;
+  return `<div class="att-chips">${img ? `<span class="pill">🖼️ 사진 ${img}</span>` : ''}${pdf ? `<span class="pill">📄 PDF ${pdf}</span>` : ''}</div>`;
+}
+function postCard(p, teacher) {
+  const tools = teacher ? `<button class="btn sm ghost" onclick="event.stopPropagation();postModal('${p.id}')">수정</button><button class="btn sm danger" onclick="event.stopPropagation();delPost('${p.id}')">삭제</button>` : '';
+  return `<section class="card c2 post" onclick="viewPost('${p.id}')"><div class="post-h">${p.pinned ? '<span class="pill">📌 고정</span>' : ''}${isSched(p) ? `<span class="pill black">⏰ ${dt(p.publishAt)} 발행 예약</span>` : ''}${teacher && !p.visible ? '<span class="pill gray">🔒 비공개</span>' : ''}<h3>${esc(p.title)}</h3></div>
+    ${p.content ? `<p class="clamp">${esc(p.content)}</p>` : ''}${attSummary(p)}
+    <div class="btn-row sm"><small class="muted" style="margin-right:auto">${dt(pubAt(p))}</small>${tools}</div></section>`;
+}
+function boardPosts(b, teacher) {
+  if (!b) return card(empty('게시판이 없어요.'));
+  const posts = S.d.posts.filter(p => p.boardId === b.id).sort(postSort);
+  return `${!teacher && b.desc ? `<p class="muted" style="margin:0 0 12px">${esc(b.desc)}</p>` : ''}
+    <div class="bento">${posts.length ? posts.map(p => postCard(p, teacher)).join('') : card(empty('글이 없어요.'), 'c4')}</div>`;
+}
+function autoTitle(d, name) { return `${d.getMonth() + 1}월 ${d.getDate()}일 ${DAYS[d.getDay()]}요일 ${name}`; }
+function boardModal(id) {
+  const b = id ? S.d.boards.find(x => x.id === id) : { name: '', icon: '📋', desc: '', visible: true, parentVisible: false, autoDate: false };
+  modal(id ? '📋 게시판 설정' : '📋 게시판 만들기', `<div class="grid2">${fld('게시판 이름', inp('b-n', b.name))}${fld('아이콘', inp('b-i', b.icon))}</div>${fld('설명', inp('b-d', b.desc))}
+    <div class="fld"><span>누가 볼 수 있나요?</span><div class="btn-row" style="margin:0">${ckbox('b-v', b.visible, '🧒 학생 열람')}${ckbox('b-pv', b.parentVisible, '👪 학부모 열람')}</div><em>둘 다 끄면 선생님만 볼 수 있어요.</em></div>
+    ${tog('b-ad', b.autoDate, '📅 글 제목에 날짜 자동 넣기 (알림장)')}<small class="muted">켜면 글쓰기 때 제목이 「${autoTitle(new Date(), esc(b.name || '알림장'))}」처럼 오늘 날짜(예약하면 발행하는 날)로 자동으로 들어가요.</small>`,
+    [{ label: '취소', cls: 'ghost' }, { label: '저장', onClick: () => act('tSaveBoard', { board: { id: id || '', name: val('b-n'), icon: val('b-i'), desc: val('b-d'), visible: chk('b-v'), parentVisible: chk('b-pv'), autoDate: chk('b-ad') } }) }]);
+}
+async function delBoard(id) { if (await confirmBox('게시판과 안의 글(첨부파일 포함)을 모두 삭제할까요?', '삭제', true)) run('tDeleteBoard', { id }); }
+async function delPost(id) { if (await confirmBox('이 글을 삭제할까요? 첨부파일도 함께 지워져요.', '삭제', true)) run('tDeletePost', { id }); }
+function ordList() {
+  const L = boardsOrd();
+  return L.map((b, i) => `<li><span>${esc(b.icon)} ${esc(b.name)}</span><small class="muted">${b.visible ? '🧒' : ''}${b.parentVisible ? '👪' : ''}</small><button class="btn sm ghost" ${i ? '' : 'disabled'} onclick="moveBoard('${b.id}',-1)" aria-label="위로">▲</button><button class="btn sm ghost" ${i < L.length - 1 ? '' : 'disabled'} onclick="moveBoard('${b.id}',1)" aria-label="아래로">▼</button></li>`).join('');
+}
+function boardOrderModal() {
+  modal('↕️ 게시판 순서', `<p class="muted" style="margin:0 0 10px">▲▼를 눌러 순서를 바꿔요. 학생·학부모 화면의 게시판 탭도 이 순서로 보여요.</p><ul class="ord-list" id="ord-list">${ordList()}</ul>`, [{ label: '닫기' }]);
+}
+async function moveBoard(id, dir) {
+  try { await act('tMoveBoard', { id, dir }, true); const el = $('#ord-list'); if (el) el.innerHTML = ordList(); }
+  catch (e) { toast(e.message, 'err'); }
+}
+
+/* 글쓰기: 예약 발행 · 날짜 자동 제목 · 첨부파일 */
+function localDT(iso) { const d = iso ? new Date(iso) : new Date(), z = n => String(n).padStart(2, '0'); return `${d.getFullYear()}-${z(d.getMonth() + 1)}-${z(d.getDate())}T${z(d.getHours())}:${z(d.getMinutes())}`; }
+const pmLater = () => !!document.querySelector('#p-when .tab.on[data-w="later"]');
+function postModal(id) {
+  const D = S.d, boards = boardsOrd();
+  if (!boards.length) return toast('게시판을 먼저 만들어 주세요.', 'warn');
+  const p = id ? D.posts.find(x => x.id === id) : { boardId: boards.some(b => b.id === S.sub.board) ? S.sub.board : boards[0].id, title: '', content: '', visible: true, pinned: false, publishAt: '', attachments: [] };
+  const sch = isSched(p), t8 = new Date(); t8.setDate(t8.getDate() + 1); t8.setHours(8, 0, 0, 0);
+  window._pm = { id, atts: (p.attachments || []).slice(), up: 0, auto: !id, oldPub: p.publishAt || '' };
+  modal(id ? '✏️ 글 수정' : '✏️ 글쓰기', `
+    ${fld('게시판', sel('p-b', boards.map(b => [b.id, b.icon + ' ' + b.name]), p.boardId, 'onchange="pmAuto()"'))}
+    <div class="fld"><span>발행</span><div class="tabs" style="padding:0" id="p-when"><button type="button" class="tab ${sch ? '' : 'on'}" data-w="now" onclick="pmWhen('now')">지금 발행</button><button type="button" class="tab ${sch ? 'on' : ''}" data-w="later" onclick="pmWhen('later')">⏰ 예약 발행</button></div>
+      <input class="in" type="datetime-local" id="p-at" value="${localDT(sch ? p.publishAt : t8.toISOString())}" ${sch ? '' : 'hidden'} oninput="pmAuto()"><em id="p-at-h">${sch ? '정한 시각이 되면 학생·학부모 화면에 나타나요.' : ''}</em></div>
+    ${fld('제목', inp('p-t', p.title, 'text', 'oninput="_pm.auto=false"'), '<span id="p-t-h"></span>')}
+    ${fld('내용', `<textarea class="in" id="p-c">${esc(p.content)}</textarea>`)}
+    <div class="fld"><span>📎 첨부파일 <small class="muted">(사진·PDF · 최대 10개 · 파일당 10MB)</small></span>
+      <ul class="att-edit" id="p-atts"></ul>
+      <label class="btn ghost file-btn">📎 사진·PDF 추가<input type="file" id="p-file" multiple accept="image/jpeg,image/png,image/gif,image/webp,application/pdf" onchange="pmFiles(this)"></label>
+      <em>사진은 올릴 때 알맞은 크기로 자동으로 줄여요. 첨부파일은 선생님 구글 드라이브에 공유 없이 저장되고, 이 앱 안에서만 볼 수 있어요.</em></div>
+    ${tog('p-v', p.visible, '공개 (끄면 선생님만 봐요)')}${tog('p-p', p.pinned, '맨 위에 고정')}`,
+    [{ label: '취소', cls: 'ghost' }, { label: '저장', onClick: () => savePost() }], { wide: true });
+  pmAtts(); pmAuto();
+}
+function pmWhen(w) {
+  document.querySelectorAll('#p-when .tab').forEach(b => b.classList.toggle('on', b.dataset.w === w));
+  $('#p-at').hidden = w !== 'later';
+  $('#p-at-h').textContent = w === 'later' ? '정한 시각이 되면 학생·학부모 화면에 나타나요. 그 전에는 선생님만 볼 수 있어요.' : '';
+  pmAuto();
+}
+function pmAuto() {
+  const b = S.d.boards.find(x => x.id === val('p-b')), h = $('#p-t-h'), t = $('#p-t'); if (!t) return;
+  if (!b || !b.autoDate) { if (_pm.auto) t.value = ''; if (h) h.textContent = ''; return; }
+  const later = pmLater(), d0 = later ? new Date(val('p-at')) : new Date(), d = isNaN(d0) ? new Date() : d0;
+  if (_pm.auto || !t.value.trim()) { t.value = autoTitle(d, b.name); _pm.auto = true; }
+  if (h) h.textContent = `📅 날짜 자동 게시판이에요. 제목에 ${later ? '발행하는 날' : '오늘'} 날짜가 들어가요. 고쳐 써도 돼요.`;
+}
+function pmAtts() {
+  const el = $('#p-atts'); if (!el) return;
+  el.innerHTML = _pm.atts.map((f, i) => `<li><b>${isPdf(f) ? '📄' : '🖼️'}</b><span>${esc(f.name)}</span><small class="muted">${fsize(f.size)}</small><button type="button" class="btn sm danger" onclick="_pm.atts.splice(${i},1);pmAtts()" aria-label="빼기">✕</button></li>`).join('')
+    + (_pm.up ? `<li class="up"><span>⏳ ${_pm.up}개 올리는 중…</span></li>` : '');
+}
+function fileB64(f) { return new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(String(r.result)); r.onerror = () => rej(new Error('파일을 읽지 못했어요.')); r.readAsDataURL(f); }); }
+async function shrinkImage(file) {
+  if (!/^image\/(jpeg|png|webp)$/.test(file.type)) return file; // GIF(움직이는 그림)·PDF는 그대로
+  try {
+    const url = URL.createObjectURL(file);
+    const img = await new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = url; });
+    const sc = Math.min(1, 1600 / Math.max(img.naturalWidth, img.naturalHeight));
+    if (sc === 1 && file.size < 900 * 1024) { URL.revokeObjectURL(url); return file; }
+    const c = document.createElement('canvas'); c.width = Math.round(img.naturalWidth * sc); c.height = Math.round(img.naturalHeight * sc);
+    const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.drawImage(img, 0, 0, c.width, c.height);
+    URL.revokeObjectURL(url);
+    const blob = await new Promise(r => c.toBlob(r, 'image/jpeg', 0.85));
+    if (!blob || blob.size >= file.size) return file;
+    return new File([blob], file.name.replace(/\.[^.]+$/, '') + '.jpg', { type: 'image/jpeg' });
+  } catch (e) { return file; }
+}
+async function pmFiles(input) {
+  const files = [...input.files]; input.value = '';
+  for (const f0 of files) {
+    if (_pm.atts.length + _pm.up >= 10) { toast('첨부파일은 글 하나에 10개까지 올릴 수 있어요.', 'warn'); break; }
+    if (!/^(image\/(jpeg|png|gif|webp)|application\/pdf)$/.test(f0.type)) { toast(`${f0.name}: 사진(JPG·PNG·GIF·WEBP)이나 PDF만 올릴 수 있어요.`, 'err', 4500); continue; }
+    _pm.up++; pmAtts();
+    try {
+      const f = await shrinkImage(f0);
+      if (f.size > 10 * 1048576) throw new Error('파일이 너무 커요. 10MB 이하만 올릴 수 있어요.');
+      _pm.atts.push(await api('tUpload', { name: f.name, type: f.type, data: await fileB64(f) }));
+    } catch (e) { toast(`${f0.name}: ${e.message}`, 'err', 6000); }
+    finally { _pm.up--; pmAtts(); }
+  }
+}
+function savePost() {
+  if (_pm.up) throw new Error('첨부파일을 올리는 중이에요. 다 올라간 뒤에 저장해 주세요.');
+  let publishAt = '';
+  if (pmLater()) {
+    const d = new Date(val('p-at'));
+    if (isNaN(d)) throw new Error('예약 발행 날짜와 시각을 고르세요.');
+    if (d.getTime() <= Date.now()) throw new Error('예약 시각은 지금보다 뒤여야 해요. 바로 올리려면 ‘지금 발행’을 고르세요.');
+    publishAt = d.toISOString();
+  } else if (_pm.oldPub) publishAt = Date.parse(_pm.oldPub) <= Date.now() ? _pm.oldPub : new Date().toISOString(); // 이미 발행된 예약 글은 원래 발행 시각 유지
+  return act('tSavePost', { post: { id: _pm.id || '', boardId: val('p-b'), title: val('p-t'), content: val('p-c'), visible: chk('p-v'), pinned: chk('p-p'), publishAt, attachments: _pm.atts } });
+}
+
+/* 글 보기 + 첨부파일 미리보기(사진은 그대로, PDF는 pdf.js로 쪽마다 그림) */
+const FILES = {}; // 한 번 받은 첨부파일은 다시 받지 않음
+function viewPost(id) {
+  const p = S.d.posts.find(x => x.id === id); if (!p) return;
+  const b = (S.d.boards || []).find(x => x.id === p.boardId), atts = p.attachments || [];
+  const btns = S.role === 'teacher' ? [{ label: '✏️ 수정', cls: 'ghost', onClick: () => { setTimeout(() => postModal(id), 0); } }, { label: '닫기' }] : [{ label: '닫기' }];
+  modal(esc(p.title), `<div class="post-meta">${b ? `<span class="pill">${esc(b.icon)} ${esc(b.name)}</span>` : ''}${isSched(p) ? `<span class="pill black">⏰ ${dt(p.publishAt)} 발행 예약</span>` : ''}<small class="muted">${dt(pubAt(p))}${p.updatedAt && dt(p.updatedAt) !== dt(pubAt(p)) ? ` · 수정 ${dt(p.updatedAt)}` : ''}</small></div>
+    ${p.content ? `<div class="post-body">${esc(p.content)}</div>` : ''}
+    ${atts.length ? `<div class="att-view">${atts.map(f => `<div class="att-box" id="att-${esc(f.id)}"><div class="att-h"><b>${isPdf(f) ? '📄' : '🖼️'}</b><span>${esc(f.name)}</span><small class="muted">${fsize(f.size)}</small><button class="btn sm ghost" onclick="attSave('${p.id}','${esc(f.id)}')">💾 저장</button></div><div class="att-b"><div class="att-load">⏳ 불러오는 중…</div></div></div>`).join('')}</div>` : ''}`, btns, { wide: true });
+  atts.forEach(f => attLoad(p.id, f));
+}
+async function attFile(postId, f) {
+  if (FILES[f.id]) return FILES[f.id];
+  const r = await api('fileGet', { postId, id: f.id });
+  const bin = atob(r.data), u8 = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
+  const type = r.type || f.type;
+  return (FILES[f.id] = { url: URL.createObjectURL(new Blob([u8], { type })), u8: type === 'application/pdf' ? u8 : null, type, name: r.name || f.name });
+}
+async function attLoad(postId, f) {
+  const box = () => { const el = document.getElementById('att-' + f.id); return el && el.querySelector('.att-b'); };
+  try {
+    const x = await attFile(postId, f), el = box(); if (!el) return;
+    if (x.type === 'application/pdf') await pdfShow(el, x);
+    else el.innerHTML = `<img src="${x.url}" alt="${esc(x.name)}" onclick="window.open(this.src,'_blank')">`;
+  } catch (e) { const el = box(); if (el) el.innerHTML = `<div class="att-load minus">⚠️ ${esc(e.message)}</div>`; }
+}
+async function attSave(postId, fid) {
+  const p = S.d.posts.find(x => x.id === postId), f = p && (p.attachments || []).find(a => a.id === fid); if (!f) return;
+  try { const x = await attFile(postId, f), a = document.createElement('a'); a.href = x.url; a.download = x.name; document.body.appendChild(a); a.click(); a.remove(); }
+  catch (e) { toast(e.message, 'err'); }
+}
+const PDFJS = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/';
+let pdfLib = null;
+function loadPdfJs() {
+  if (pdfLib) return pdfLib;
+  pdfLib = new Promise((res, rej) => {
+    const s = document.createElement('script');
+    s.src = PDFJS + 'pdf.min.js';
+    s.onload = () => { try { window.pdfjsLib.GlobalWorkerOptions.workerSrc = PDFJS + 'pdf.worker.min.js'; res(window.pdfjsLib); } catch (e) { pdfLib = null; rej(e); } };
+    s.onerror = () => { pdfLib = null; rej(new Error('PDF 미리보기 도구를 불러오지 못했어요.')); };
+    document.head.appendChild(s);
+  });
+  return pdfLib;
+}
+async function pdfShow(el, x) {
+  try {
+    const lib = await loadPdfJs(), doc = await lib.getDocument({ data: x.u8.slice() }).promise, max = Math.min(doc.numPages, 30);
+    el.innerHTML = `<div class="pdf-pages"></div>${doc.numPages > max ? `<div class="att-load">앞 ${max}쪽만 미리 보여요. 전체는 💾 저장해서 보세요.</div>` : ''}`;
+    const wrap = el.querySelector('.pdf-pages'), W = Math.min(1400, wrap.clientWidth || 700) * Math.min(2, window.devicePixelRatio || 1);
+    for (let i = 1; i <= max; i++) {
+      if (!document.body.contains(wrap)) return; // 창을 닫으면 그만 그림
+      const pg = await doc.getPage(i), v1 = pg.getViewport({ scale: 1 }), vp = pg.getViewport({ scale: Math.min(3, W / v1.width) });
+      const c = document.createElement('canvas'); c.width = Math.floor(vp.width); c.height = Math.floor(vp.height);
+      wrap.appendChild(c);
+      await pg.render({ canvasContext: c.getContext('2d'), viewport: vp }).promise;
+    }
+  } catch (e) {
+    el.innerHTML = `<div class="att-load">이 기기에서는 PDF 미리보기를 할 수 없어요. <a href="${x.url}" target="_blank" rel="noopener">새 창에서 열기</a></div>`;
+  }
+}
+
+/* =====================================================
+   쪽지: 선생님 ↔ 학생 · 선생님 ↔ 학부모 1:1 (학생·학부모끼리는 불가)
+   ===================================================== */
+function partyName(id) {
+  const u = (S.d.users || []).find(x => x.id === id); if (u) return u.name;
+  const p = (S.d.parents || []).find(x => x.id === id); return p ? `${p.name} (학부모)` : '(삭제된 계정)';
+}
+function contacts() { // 선생님의 대화 상대: 학생 + 학부모 (최근 대화 순)
+  const D = S.d, last = {}, un = {};
+  (D.messages || []).forEach(m => { last[m.party] = m; if (!m.fromTeacher && !m.readAt) un[m.party] = (un[m.party] || 0) + 1; });
+  const list = D.users.filter(u => u.active || last[u.id]).map(u => ({ id: u.id, kind: 'student', name: u.name, num: u.number, sub: `${u.number ? u.number + '번 ' : ''}학생`, u }))
+    .concat((D.parents || []).filter(p => p.active !== false || last[p.id]).map(p => ({ id: p.id, kind: 'parent', name: p.name, num: 999, sub: '학부모 · ' + ((p.childIds || []).map(uname).join(', ') || '자녀 없음') })));
+  list.forEach(c => { c.last = last[c.id]; c.un = un[c.id] || 0; });
+  return list.sort((a, b) => (b.last ? 1 : 0) - (a.last ? 1 : 0) || String(b.last ? b.last.ts : '').localeCompare(String(a.last ? a.last.ts : ''))
+    || (a.kind === b.kind ? (a.num || 999) - (b.num || 999) || String(a.name).localeCompare(String(b.name)) : a.kind === 'student' ? -1 : 1));
+}
+function hm(ts) { const d = new Date(ts); return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`; }
+function ago(ts) { const d = new Date(ts); if (isNaN(d)) return ''; return dayKey(ts) === dayKey(new Date().toISOString()) ? hm(ts) : `${d.getMonth() + 1}.${d.getDate()}`; }
+function fmtDay(ts) { const d = new Date(ts); return `${d.getFullYear()}년 ${d.getMonth() + 1}월 ${d.getDate()}일 ${DAYS[d.getDay()]}요일`; }
+function thrList() {
+  const f = S.sub.mf || 'all', q = String(S.sub.mq || '').trim().toLowerCase();
+  const L = contacts().filter(c => (f === 'all' || (f === 'unread' ? c.un : c.kind === f)) && (!q || (c.name + ' ' + c.sub).toLowerCase().includes(q)));
+  if (!L.length) return `<li>${empty(f === 'unread' ? '안 읽은 쪽지가 없어요.' : '대화 상대가 없어요.')}</li>`;
+  return L.map(c => `<li class="thr ${c.id === S.sub.thread ? 'on' : ''}" onclick="openThread('${c.id}')">${c.u ? avatar(c.u.character, 44) : '<div class="thr-ic">👪</div>'}<div><b>${esc(c.name)}${c.un ? ` <span class="badge">${c.un}</span>` : ''}</b><small>${c.last ? (c.last.fromTeacher ? '나: ' : '') + esc(String(c.last.body).slice(0, 40)) : esc(c.sub)}</small></div>${c.last ? `<span class="thr-t">${ago(c.last.ts)}</span>` : ''}</li>`).join('');
+}
+function chatMsgs(party) { const M = S.d.messages || []; return S.role === 'teacher' ? M.filter(m => m.party === party) : M; }
+function chatLog(party) {
+  const T = S.role === 'teacher', L = chatMsgs(party);
+  if (!L.length) return empty(T ? '아직 주고받은 쪽지가 없어요. 첫 쪽지를 보내 보세요.' : '선생님께 궁금한 것이나 하고 싶은 말을 보내 보세요.');
+  let day = '';
+  return L.map(m => {
+    const mine = T ? m.fromTeacher : !m.fromTeacher, k = dayKey(m.ts), sep = k !== day ? `<div class="day-sep">${fmtDay(m.ts)}</div>` : '';
+    day = k;
+    return `${sep}<div class="bub ${mine ? 'me' : 'them'}">${esc(m.body)}</div><div class="bub-t ${mine ? 'me' : 'them'}">${hm(m.ts)}${mine ? (m.readAt ? ' · 읽음' : ' · 안 읽음') : ''}${T ? `<button onclick="delMsg('${m.id}')">지우기</button>` : ''}</div>`;
+  }).join('');
+}
+function chatCard(party) {
+  const T = S.role === 'teacher';
+  let head;
+  if (T) {
+    const c = contacts().find(x => x.id === party) || { name: partyName(party), sub: '' };
+    head = `<button class="x thr-back" onclick="closeThread()" aria-label="목록으로">←</button>${c.u ? avatar(c.u.character, 40) : '<div class="thr-ic">👪</div>'}<div>${esc(c.name)}<small>${esc(c.sub)}</small></div>`;
+  } else head = `<div class="thr-ic">🧑‍🏫</div><div>선생님<small>선생님과 나만 보는 1:1 쪽지예요. ${S.role === 'parent' ? '다른 학부모' : '친구'}에게는 보낼 수 없어요.</small></div>`;
+  return `<section class="card chat-card"><div class="chat-h">${head}</div>
+    <div class="chat-log" id="chat-log">${chatLog(party)}</div>
+    <div class="chat-in"><textarea class="in" id="chat-in" maxlength="1000" rows="1" placeholder="쪽지를 입력하세요" oninput="autoGrow(this)" onkeydown="chatKey(event)"></textarea><button class="btn" id="chat-send" onclick="sendMsg()">보내기</button></div>
+    <div class="chat-note">${window.innerWidth >= 1024 ? 'Enter 보내기 · Shift+Enter 줄바꿈 · ' : ''}내 쪽지 아래 ‘읽음’은 상대가 읽었다는 뜻이에요.</div></section>`;
+}
+function msgPage() {
+  if (S.role !== 'teacher') return `<div class="msg-wrap open" style="grid-template-columns:minmax(0,1fr)">${chatCard(null)}</div>`;
+  const th = S.sub.thread && contacts().some(c => c.id === S.sub.thread) ? S.sub.thread : null; S.sub.thread = th;
+  const mf = S.sub.mf || 'all';
+  return `<div class="toolbar"><button class="btn" onclick="msgNewModal()">✏️ 여러 명에게 쪽지</button><span class="muted" style="font-size:13px">학생·학부모와 1:1로 주고받아요. 학생·학부모끼리는 서로 쪽지를 보낼 수 없어요.</span></div>
+    <div class="msg-wrap ${th ? 'open' : ''}"><section class="card thr-card">
+      <div class="tabs">${[['all', '전체'], ['unread', '안 읽음'], ['student', '학생'], ['parent', '학부모']].map(([k, l]) => `<button class="tab ${mf === k ? 'on' : ''}" data-mf="${k}" onclick="S.sub.mf='${k}';chatRefresh()">${l}</button>`).join('')}</div>
+      <input class="in sm search" style="width:100%;margin-bottom:8px" placeholder="🔍 이름 검색" value="${esc(S.sub.mq || '')}" oninput="S.sub.mq=this.value;chatRefresh()">
+      <ul class="thr-list" id="thr-list">${thrList()}</ul></section>
+      ${th ? chatCard(th) : `<section class="card chat-card"><div class="empty" style="padding:60px 10px">💬 왼쪽에서 대화할 학생이나 학부모를 골라요.</div></section>`}</div>`;
+}
+TP.msg = msgPage; SP.msg = msgPage;
+function openThread(id) { S.sub.thread = id; render(); const i = $('#chat-in'); if (i && window.innerWidth >= 1024) i.focus(); }
+function closeThread() { S.sub.thread = null; render(); }
+function autoGrow(el) { el.style.height = 'auto'; el.style.height = Math.min(160, el.scrollHeight + 4) + 'px'; }
+function chatKey(e) { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing && e.keyCode !== 229 && window.innerWidth >= 1024) { e.preventDefault(); sendMsg(); } }
+function chatRefresh() {
+  if (S.page !== 'msg' || !S.d) return;
+  const tl = $('#thr-list');
+  if (tl) { tl.innerHTML = thrList(); document.querySelectorAll('[data-mf]').forEach(b => b.classList.toggle('on', b.dataset.mf === (S.sub.mf || 'all'))); }
+  const log = $('#chat-log');
+  if (log) {
+    const near = log.scrollHeight - log.scrollTop - log.clientHeight < 80;
+    log.innerHTML = chatLog(S.role === 'teacher' ? S.sub.thread : null);
+    if (near) log.scrollTop = log.scrollHeight;
+  }
+  markRead();
+}
+function afterChat() { const log = $('#chat-log'); if (log) log.scrollTop = log.scrollHeight; markRead(); }
+async function chatAct(action, args) {
+  const r = await api(action, args);
+  if (r && r.data) S.d = r.data;
+  renderNav(); chatRefresh(); notifyMsgs(false);
+  return r;
+}
+let readBusy = false;
+async function markRead() { // 보고 있는 대화의 안 읽은 쪽지를 읽음으로
+  if (readBusy || document.hidden || S.page !== 'msg' || !S.d) return;
+  const T = S.role === 'teacher', party = T ? S.sub.thread : null;
+  if (T && !party) return;
+  const M = S.d.messages || [];
+  if (!(T ? M.some(m => m.party === party && !m.fromTeacher && !m.readAt) : M.some(m => m.fromTeacher && !m.readAt))) return;
+  readBusy = true;
+  try { await chatAct(T ? 'tMsgRead' : S.role === 'parent' ? 'pMsgRead' : 'sMsgRead', T ? { party } : {}); } catch (e) {} finally { readBusy = false; }
+}
+async function sendMsg() {
+  const el = $('#chat-in'), btn = $('#chat-send'); if (!el) return;
+  const body = el.value.trim(); if (!body) return el.focus();
+  btn.disabled = true;
+  try {
+    await chatAct(S.role === 'teacher' ? 'tMsgSend' : S.role === 'parent' ? 'pMsgSend' : 'sMsgSend', S.role === 'teacher' ? { party: S.sub.thread, body } : { body });
+    el.value = ''; autoGrow(el);
+    const log = $('#chat-log'); if (log) log.scrollTop = log.scrollHeight;
+  } catch (e) { toast(e.message, 'err', 4500); }
+  finally { btn.disabled = false; if (window.innerWidth >= 1024) el.focus(); }
+}
+async function delMsg(id) { if (await confirmBox('이 쪽지를 지울까요? 상대 화면에서도 사라져요.', '지우기', true)) { try { await chatAct('tMsgDelete', { id }); } catch (e) { toast(e.message, 'err'); } } }
+function msgNewModal() {
+  const ps = (S.d.parents || []).filter(p => p.active !== false);
+  modal('✏️ 여러 명에게 쪽지', `<div class="pick-sub">🧒 학생</div>${pickStudents('mn-s')}
+    <div class="pick-sub">👪 학부모</div>${ps.length ? `<div class="pick" id="mn-p"><label class="pick-all"><input type="checkbox" onchange="document.querySelectorAll('#mn-p input[data-u]').forEach(c=>c.checked=this.checked)"> 학부모 전체 선택</label><div class="pick-grid">${ps.map(p => `<label class="pick-i"><input type="checkbox" data-u="${p.id}"><span>${esc(p.name)}</span></label>`).join('')}</div></div>` : '<div class="note">학부모 계정이 없어요.</div>'}
+    ${fld('쪽지 내용', '<textarea class="in" id="mn-b" maxlength="1000" style="min-height:120px"></textarea>', '받는 사람마다 1:1 대화방으로 따로 보내져요. 받는 사람끼리는 서로 누가 받았는지 몰라요.')}`,
+    [{ label: '취소', cls: 'ghost' }, { label: '보내기', onClick: () => { const parties = picked('mn-s').concat(picked('mn-p')); if (!parties.length) throw new Error('받는 사람을 고르세요.'); return act('tMsgSend', { parties, body: val('mn-b') }); } }], { wide: true });
+}
+/* 새 쪽지 알림: 화면 위 알림(누르면 쪽지함) + 메뉴 숫자 + 앱 아이콘 숫자 + 탭 제목 */
+function appBadge(n) {
+  try { if ('setAppBadge' in navigator) (n ? navigator.setAppBadge(n) : navigator.clearAppBadge()).catch(() => {}); } catch (e) {}
+  const base = (S.d && S.d.settings && S.d.settings.className) || $('#lg-name').textContent || '학급 경제 나라';
+  document.title = (n ? `(${n}) ` : '') + base;
+}
+function msgToast(text, party) {
+  const el = document.createElement('div');
+  el.className = 't msg'; el.textContent = text;
+  el.onclick = () => { el.remove(); if (S.role === 'teacher' && party) S.sub.thread = party; go('msg'); };
+  $('#toast').appendChild(el);
+  setTimeout(() => el.remove(), 7000);
+}
+function notifyMsgs(first) {
+  if (!S.d || !S.d.messages) return;
+  const un = unreadMsgs(), was = S.seen;
+  S.seen = new Set(un.map(m => m.id));
+  if (first) { if (un.length) msgToast(`💬 안 읽은 쪽지가 ${un.length}개 있어요. 눌러서 확인하세요.`, S.role === 'teacher' ? un[un.length - 1].party : null); return; }
+  if (!was) return;
+  const fresh = un.filter(m => !was.has(m.id)); if (!fresh.length) return;
+  const m = fresh[fresh.length - 1];
+  if (S.page === 'msg' && (S.role !== 'teacher' || m.party === S.sub.thread)) return; // 지금 보고 있는 대화
+  msgToast(`💬 ${S.role === 'teacher' ? partyName(m.party) : '선생님'}: ${String(m.body).slice(0, 50)}${fresh.length > 1 ? ` (외 ${fresh.length - 1}개)` : ''}`, m.party);
+}
+
+/* =====================================================
+   국민청원: 국민(학생)이 원하는 법·규칙을 올리고 동의/반대 → 비율 확인
+   ===================================================== */
+const PET_ST = { pending: ['⏳ 확인 대기', 'orange'], open: ['🗳️ 진행 중', 'green'], closed: ['🏁 마감', ''], hidden: ['🙈 비공개', 'gray'] };
+function petBar(p) {
+  const n = p.agree + p.disagree, a = n ? Math.round(p.agree / n * 100) : 0, d = n ? 100 - a : 0;
+  return `<div class="pet-bar" title="동의 ${a}% · 반대 ${d}%">${n ? `<i class="ag" style="width:${a}%"></i><i class="dg" style="width:${d}%"></i>` : ''}</div>
+    <div class="pet-nums"><span class="ag">👍 동의 ${p.agree}명 · ${a}%</span><span>👎 반대 ${p.disagree}명 · ${d}%</span></div>`;
+}
+function petCard(p) {
+  const T = S.role === 'teacher', st = PET_ST[p.status] || [p.status, 'gray'];
+  const voters = p.agree + p.disagree, total = T ? S.d.users.filter(u => u.active).length : (S.d.classmates || []).length;
+  let foot = '';
+  if (T) {
+    foot = `<div class="btn-row sm">${p.status === 'open' ? `<button class="btn sm black" onclick="petSet('${p.id}','closed')">🏁 마감</button>` : `<button class="btn sm" onclick="petSet('${p.id}','open')">${p.status === 'pending' ? '✅ 승인·공개' : '▶ 다시 진행'}</button>`}${p.status !== 'hidden' ? `<button class="btn sm ghost" onclick="petSet('${p.id}','hidden')">🙈 비공개</button>` : ''}<button class="btn sm ghost" onclick="petAnswer('${p.id}')">💬 ${p.answer ? '답변 수정' : '답변 쓰기'}</button><button class="btn sm danger" onclick="petDel('${p.id}')">삭제</button></div>`;
+  } else if (p.status === 'open') {
+    foot = `<div class="vote-row"><button class="btn ghost ${p.myVote === 1 ? 'on-ag' : ''}" onclick="petVote('${p.id}',${p.myVote === 1 ? 0 : 1})">👍 동의${p.myVote === 1 ? ' ✓' : ''}</button><button class="btn ghost ${p.myVote === -1 ? 'on-dg' : ''}" onclick="petVote('${p.id}',${p.myVote === -1 ? 0 : -1})">👎 반대${p.myVote === -1 ? ' ✓' : ''}</button></div>${p.myVote ? '<small class="muted">같은 버튼을 한 번 더 누르면 취소, 다른 쪽을 누르면 바뀌어요.</small>' : ''}`;
+  }
+  if (!T && p.mine && ((p.status !== 'open' && p.status !== 'closed') || voters - (p.myVote ? 1 : 0) === 0)) foot += `<div class="btn-row sm"><button class="btn sm danger" onclick="petDel('${p.id}')">내 청원 지우기</button></div>`;
+  return `<section class="card c2 pet"><div class="pet-meta"><span class="pill ${st[1]}">${st[0]}</span>${p.mine ? '<span class="pill black">✍️ 내 청원</span>' : ''}<span>${p.author ? '✍️ ' + esc(p.author) : '✍️ 익명의 국민'}</span><span>· ${dt(p.ts)}</span></div>
+    <h3>${esc(p.title)}</h3>${p.content ? `<p class="pet-body">${esc(p.content)}</p>` : ''}
+    ${petBar(p)}<small class="muted">참여 ${voters}명${total ? ` / 국민 ${total}명 (참여율 ${Math.round(voters / total * 100)}%)` : ''}${p.status === 'closed' && p.closedAt ? ` · ${dt(p.closedAt)} 마감` : ''}</small>
+    ${p.answer ? `<div class="pet-ans"><b>🧑‍🏫 선생님 답변</b> <small class="muted">${dt(p.answeredAt)}</small><div style="white-space:pre-wrap;margin-top:4px">${esc(p.answer)}</div></div>` : ''}
+    ${foot}</section>`;
+}
+const byNew = (a, b) => String(b.ts).localeCompare(String(a.ts));
+SP.petition = function () {
+  const D = S.d, L = (D.petitions || []).slice().sort(byNew);
+  const tab = ['open', 'closed', 'mine'].includes(S.sub.pt) ? S.sub.pt : 'open';
+  const sets = { open: L.filter(p => p.status === 'open'), closed: L.filter(p => p.status === 'closed'), mine: L.filter(p => p.mine) };
+  const need = sets.open.filter(p => !p.mine && !p.myVote).length;
+  return `<div class="toolbar"><button class="btn" onclick="petitionModal()">✍️ 청원 올리기</button><span class="muted" style="font-size:13px">우리 반에 필요한 법·규칙을 올리고, 다른 국민의 청원에 동의·반대를 눌러요. 누가 어디에 투표했는지는 보이지 않아요.${(D.settings || {}).petitionApproval ? ' 새 청원은 선생님이 확인한 뒤 공개돼요.' : ''}</span></div>
+    <div class="tabs">${[['open', '🗳️ 진행 중'], ['closed', '🏁 마감'], ['mine', '✍️ 내 청원']].map(([k, l]) => `<button class="tab ${tab === k ? 'on' : ''}" onclick="S.sub.pt='${k}';render()">${l}${k === 'open' && need ? `<b class="tab-n">${need}</b>` : ` <small>${sets[k].length}</small>`}</button>`).join('')}</div>
+    <div class="bento">${sets[tab].length ? sets[tab].map(petCard).join('') : card(empty({ open: '진행 중인 청원이 없어요. 첫 청원을 올려 보세요!', closed: '마감된 청원이 없어요.', mine: '내가 올린 청원이 없어요.' }[tab]), 'c4')}</div>`;
+};
+TP.petition = function () {
+  const D = S.d, st = D.settings, L = (D.petitions || []).slice().sort(byNew), by = k => L.filter(p => p.status === k);
+  const tab = ['pending', 'open', 'closed', 'hidden'].includes(S.sub.pt) ? S.sub.pt : (by('pending').length ? 'pending' : 'open');
+  return `<section class="card" style="margin-bottom:14px"><div class="card-h">⚙️ 국민청원 설정</div>
+      <label class="tog"><input type="checkbox" ${st.petitionApproval ? 'checked' : ''} onchange="run('tSaveSettings',{settings:{petitionApproval:this.checked}})"><i></i><span>새 청원은 선생님이 확인(승인)한 뒤에 공개</span></label>
+      <label class="tog"><input type="checkbox" ${st.petitionShowName ? 'checked' : ''} onchange="run('tSaveSettings',{settings:{petitionShowName:this.checked}})"><i></i><span>청원을 올린 학생 이름을 국민에게 보여 주기 <small class="muted">(끄면 ‘익명의 국민’ · 선생님에게는 항상 보여요)</small></span></label>
+      <small class="muted">학생 한 명이 진행 중인 청원을 3개까지 올릴 수 있어요. 청원마다 동의나 반대를 한 번 누를 수 있고(바꿀 수 있어요), 앱에서는 누가 어디에 투표했는지 선생님에게도 보이지 않아요.</small></section>
+    <div class="tabs">${[['pending', '⏳ 확인 대기'], ['open', '🗳️ 진행 중'], ['closed', '🏁 마감'], ['hidden', '🙈 비공개']].map(([k, l]) => `<button class="tab ${tab === k ? 'on' : ''}" onclick="S.sub.pt='${k}';render()">${l}${k === 'pending' && by(k).length ? `<b class="tab-n">${by(k).length}</b>` : ` <small>${by(k).length}</small>`}</button>`).join('')}</div>
+    <div class="bento">${by(tab).length ? by(tab).map(petCard).join('') : card(empty('청원이 없어요.'), 'c4')}</div>`;
+};
+function petitionModal() {
+  modal('✍️ 국민청원 올리기', `${fld('청원 제목', inp('pt-t', '', 'text', 'maxlength="60" placeholder="예) 금요일 점심시간에 보드게임을 할 수 있게 해 주세요"'), '2~60자')}
+    ${fld('청원 내용 (왜 필요한가요?)', '<textarea class="in" id="pt-c" maxlength="1000" style="min-height:140px" placeholder="이 법·규칙이 필요한 까닭과 좋아지는 점을 써 주세요."></textarea>', '1000자까지')}
+    <div class="note">🗳️ 올리면 다른 국민들이 동의·반대를 누를 수 있어요. 친구를 놀리거나 마음을 다치게 하는 청원은 올리지 않아요.</div>`,
+    [{ label: '취소', cls: 'ghost' }, { label: '올리기', onClick: () => act('sPetition', { title: val('pt-t'), content: val('pt-c') }) }], { wide: true });
+}
+function petVote(id, v) { run('sVote', { id, v }); }
+function petSet(id, status) { run('tPetition', { id, status }); }
+function petAnswer(id) {
+  const p = S.d.petitions.find(x => x.id === id);
+  modal('💬 청원 답변', `<p style="margin:0 0 10px"><b>${esc(p.title)}</b></p>${fld('선생님 답변', `<textarea class="in" id="pa-t" maxlength="2000" style="min-height:140px">${esc(p.answer || '')}</textarea>`, '비우고 저장하면 답변이 지워져요.')}
+    ${p.status === 'open' ? tog('pa-c', false, '답변하면서 청원 마감하기') : ''}`,
+    [{ label: '취소', cls: 'ghost' }, { label: '저장', onClick: () => act('tPetition', Object.assign({ id, answer: val('pa-t') }, chk('pa-c') ? { status: 'closed' } : {})) }], { wide: true });
+}
+async function petDel(id) {
+  if (!(await confirmBox('이 청원을 지울까요? 투표 결과도 함께 사라져요.', '지우기', true))) return;
+  run(S.role === 'teacher' ? 'tDeletePetition' : 'sPetitionDelete', { id });
+}
+
+/* =====================================================
+   학부모 계정 관리(선생님)
+   ===================================================== */
+function pvOf(st) { const v = (st && st.parentView) || {}, o = {}; PV_ITEMS.forEach(([k]) => { o[k] = v[k] !== undefined ? !!v[k] : k !== 'rank'; }); return o; }
+TP.parents = function () {
+  const D = S.d, ps = (D.parents || []).slice();
+  const num = id => (D.users.find(u => u.id === id) || {}).number || 999;
+  const cnum = p => Math.min(999, ...(p.childIds || []).map(num));
+  ps.sort((a, b) => cnum(a) - cnum(b) || String(a.name).localeCompare(String(b.name)));
+  const pv = pvOf(D.settings), has = new Set([].concat(...ps.map(p => p.childIds || [])));
+  const none = D.users.filter(u => u.active && !has.has(u.id)).sort(byNum);
+  const kids = p => (p.childIds || []).map(id => { const u = D.users.find(x => x.id === id); return u ? `${u.number ? u.number + '. ' : ''}${esc(u.name)}` : '(삭제된 학생)'; }).join(', ') || '-';
+  const state = p => p.active === false ? '<span class="pill gray">사용 중지</span>' : p.pwChanged ? '<span class="pill green">비밀번호 바꿈</span>' : '<span class="pill orange">초기 비밀번호</span>';
+  return `<div class="toolbar"><button class="btn" onclick="parentModal()">＋ 학부모 추가</button><button class="btn ghost" onclick="bulkParentsModal()">📋 여러 명 한 번에 추가</button><span class="muted" style="font-size:13px">학부모는 자기 자녀 정보 보기, 학부모 열람 게시판 보기, 선생님과 쪽지만 할 수 있어요.</span></div>
+    <div class="bento">
+    <section class="card c4"><div class="card-h">👪 학부모 계정 <span class="pill">${ps.length}개</span></div>
+      ${ps.length ? `<div class="tbl-wrap"><table class="tbl"><thead><tr><th>자녀</th><th>학부모</th><th>아이디</th><th>초기 비밀번호</th><th>상태</th><th>최근 로그인</th><th></th></tr></thead><tbody>${ps.map(p => `<tr><td>${kids(p)}</td><td><b>${esc(p.name)}</b></td><td class="mono">${esc(p.loginId)}</td>
+        <td><span class="pw-mask" data-pw="${esc(p.initPw || '')}" title="눌러서 보기·숨기기" onclick="this.textContent=this.textContent==='••••'?(this.dataset.pw||'(없음)'):'••••'" style="cursor:pointer">••••</span></td><td>${state(p)}</td><td>${p.lastLogin ? dt(p.lastLogin) : '<small class="muted">아직 없음</small>'}</td>
+        <td style="white-space:nowrap"><button class="btn sm ghost" onclick="parentModal('${p.id}')">수정</button><button class="btn sm ghost" title="쪽지" onclick="S.sub.thread='${p.id}';go('msg')">💬</button><button class="btn sm ghost" onclick="parentGuide('${p.id}')">📋 안내문</button><button class="btn sm ghost" ${p.pwChanged ? '' : 'disabled title="지금 초기 비밀번호를 쓰고 있어요"'} onclick="resetParentPw('${p.id}')">🔑 초기화</button><button class="btn sm danger" onclick="delParent('${p.id}')">삭제</button></td></tr>`).join('')}</tbody></table></div>` : empty('학부모 계정이 없어요. ＋ 학부모 추가로 만들어 주세요.')}
+      ${none.length && ps.length ? `<small class="muted">학부모 계정이 없는 학생: ${none.map(u => esc(u.name)).join(', ')}</small>` : ''}
+      <div class="note">🔑 <b>비밀번호를 잊은 학부모</b>는 ‘🔑 초기화’를 누르면 선생님이 정한 <b>초기 비밀번호</b>로 돌아가요. 학부모는 로그인한 뒤 🔐 비밀번호 메뉴에서 직접 바꿀 수 있어요. 학부모가 바꾼 비밀번호는 선생님도 볼 수 없어요.</div></section>
+    <section class="card c4"><div class="card-h">👁️ 학부모가 볼 수 있는 자녀 정보</div>
+      <div class="pv-grid" id="pv-grid">${PV_ITEMS.map(([k, l]) => `<label class="tog"><input type="checkbox" data-pv="${k}" ${pv[k] ? 'checked' : ''}><i></i><span>${l}</span></label>`).join('')}</div>
+      <div class="btn-row"><button class="btn" onclick="savePV()">저장</button><small class="muted">끈 항목은 학부모 화면에 나오지 않아요. 학부모는 보기만 하고, 거래·투표·글쓰기는 할 수 없어요. 게시판은 게시판마다 ‘👪 학부모 열람’을 체크한 것만 보여요.</small></div></section>
+    </div>`;
+};
+function savePV() { saveSet(() => { const o = {}; document.querySelectorAll('#pv-grid [data-pv]').forEach(c => { o[c.dataset.pv] = c.checked; }); return { parentView: o }; }); }
+function parentModal(id) {
+  const p = id ? S.d.parents.find(x => x.id === id) : { name: '', loginId: '', initPw: '', childIds: [], active: true };
+  modal(id ? '✏️ 학부모 계정 수정' : '＋ 학부모 추가', `<div class="grid2">${fld('학부모 이름', inp('pa-n', p.name, 'text', 'placeholder="예) 김민수 어머니"'))}${fld('아이디', inp('pa-id', p.loginId, 'text', 'autocapitalize="off" spellcheck="false"'), '영문·숫자 2~20자 · 학생 아이디와 겹치면 안 돼요')}</div>
+    ${fld('초기 비밀번호', inp('pa-pw', p.initPw || '', 'text', 'autocomplete="off"'), id ? (p.pwChanged ? '학부모가 이미 비밀번호를 바꿨어요. 여기서 바꾸면 ‘🔑 초기화’ 때 돌아갈 비밀번호만 바뀌어요.' : '학부모가 아직 비밀번호를 바꾸지 않아서, 여기서 바꾸면 새 초기 비밀번호로 바로 로그인해요.') : '4자 이상 · 학부모에게 알려 주세요. 처음 로그인하면 직접 바꾸도록 안내돼요.')}
+    <div class="fld"><span>자녀 (형제자매면 모두 고르세요)</span></div>${pickStudents('pa-k', p.childIds || [])}
+    ${tog('pa-a', p.active !== false, '계정 사용 (로그인 허용)')}`,
+    [{ label: '취소', cls: 'ghost' }, { label: '저장', onClick: () => act('tSaveParent', { parent: { id: id || '', name: val('pa-n'), loginId: val('pa-id'), initPw: val('pa-pw'), childIds: picked('pa-k'), active: chk('pa-a') } }) }], { wide: true });
+}
+function bulkParentsModal() {
+  modal('📋 학부모 여러 명 한 번에 추가', `<div class="note">한 줄에 한 명씩 <b>자녀 번호(또는 이름), 학부모 이름, 아이디, 초기 비밀번호</b>를 쉼표로 나눠 써요.<br>자녀가 여럿이면 번호를 <b>/</b>로 나눠요. 엑셀에서 네 칸을 복사해 붙여 넣어도 돼요.</div>
+    <textarea class="in" id="bp-l" placeholder="1, 김민수 어머니, minsu_mom, 1234&#10;2/5, 이서연 아버지, seoyeon_dad, 5678"></textarea>`,
+    [{ label: '취소', cls: 'ghost' }, { label: '추가', onClick: () => act('tBulkParents', { lines: val('bp-l') }) }], { wide: true });
+}
+function parentGuide(id) {
+  const p = S.d.parents.find(x => x.id === id), url = location.href.split('#')[0].split('?')[0];
+  const txt = `[${S.d.settings.className}] 학부모 로그인 안내\n\n${(p.childIds || []).map(uname).join(', ')} 학생 학부모님, 안녕하세요.\n우리 반 경제 활동 앱에서 자녀의 활동과 알림장을 보실 수 있어요.\n\n1. 주소: ${url}\n2. 로그인 화면에서 ‘👪 학부모’를 누르세요.\n3. 아이디: ${p.loginId}\n4. 처음 비밀번호: ${p.initPw || '(선생님께 문의)'}\n\n처음 로그인하면 새 비밀번호로 바꿔 주세요.\n‘📲 앱으로 설치하기’를 누르면 휴대폰에 앱처럼 설치할 수 있어요.\n궁금한 점은 앱의 💬 쪽지로 선생님께 보내 주세요.`;
+  modal('📋 학부모 안내문', `<textarea class="in" id="pg-t" style="min-height:280px">${esc(txt)}</textarea><small class="muted">복사해서 알림장·문자로 보내 주세요.</small>`,
+    [{ label: '닫기', cls: 'ghost' }, { label: '📋 복사', onClick: async () => { try { await navigator.clipboard.writeText(val('pg-t')); toast('안내문을 복사했어요.', 'ok'); } catch (e) { $('#pg-t').select(); toast('복사하지 못했어요. 글을 길게 눌러 복사해 주세요.', 'warn'); } return false; } }], { wide: true });
+}
+async function resetParentPw(id) { const p = S.d.parents.find(x => x.id === id); if (await confirmBox(`<b>${esc(p.name)}</b>의 비밀번호를 초기 비밀번호(<b>${esc(p.initPw)}</b>)로 되돌릴까요?`, '초기화')) run('tResetParentPw', { id }); }
+async function delParent(id) { const p = S.d.parents.find(x => x.id === id); if (await confirmBox(`<b>${esc(p.name)}</b> 학부모 계정을 삭제할까요? 선생님과 주고받은 쪽지도 함께 지워져요.`, '삭제', true)) run('tDeleteParent', { id }); }
+
+/* =====================================================
+   학부모 화면: 자녀 정보(보기 전용) · 게시판 · 쪽지 · 비밀번호
+   ===================================================== */
+const PP = {
+  child() {
+    const D = S.d, kids = D.children || [], pv = D.parentView || {}, st = D.settings;
+    if (!kids.length) return card(empty('연결된 자녀 정보가 없어요. 선생님께 💬 쪽지로 문의해 주세요.'));
+    const c = kids.find(k => k.id === S.sub.child) || kids[0]; S.sub.child = c.id;
+    const cc = ch(c.character), cards = [], cur = esc(st.currencyName);
+    const tabs = kids.length > 1 ? `<div class="tabs">${kids.map(k => `<button class="tab ${k.id === c.id ? 'on' : ''}" onclick="S.sub.child='${k.id}';render()">🧒 ${esc(k.name)}</button>`).join('')}</div>` : '';
+    const stats = [pv.asset ? `<div><small>총자산</small><b>${fmt(c.asset)}</b></div>` : '', pv.rank && c.rank ? `<div><small>자산 순위</small><b>${c.rank.rank}위 / ${c.rank.of}명</b></div>` : ''].join('');
+    cards.push(`<section class="card hero c2">${avatar(cc, 104)}<h2>${esc(c.name)} ${cc.nick ? `<small>“${esc(cc.nick)}”</small>` : ''}</h2>
+      <div class="chips">${c.number ? `<span class="chip">${c.number}번</span>` : ''}${pv.job ? `<span class="chip">💼 ${esc(c.job ? c.job.name : '무직')}</span>` : ''}${c.jail ? '<span class="chip red">🔒 감옥</span>' : ''}${c.jobPaused ? '<span class="chip red">급여 정지 중</span>' : ''}</div>
+      ${pv.job && c.job ? `<small>급여 ${fmt(c.job.salary)} ${cur} · ${esc(c.job.employerName)} 채용${c.job.desc ? ' · ' + esc(c.job.desc) : ''}</small>` : ''}
+      ${stats ? `<div class="stats">${stats}</div>` : ''}</section>`);
+    if (pv.bank) cards.push(`<section class="card"><div class="card-h">🏦 은행 잔액</div><div class="big">${money(c.bank, c.bank < 0 ? 'minus' : '')}</div>${c.freeze ? '<span class="pill red">🚫 거래중지</span>' : ''}${c.rates ? `<div class="kv"><span>예금 이자</span><b class="plus">${c.rates.savings}%</b></div><div class="kv"><span>대출 이자</span><b class="minus">${c.rates.loan}%</b></div>` : ''}</section>`);
+    if (pv.credit) cards.push(`<section class="card"><div class="card-h">⭐ 신용점수</div><div class="credit"><b>${fmt(c.credit, 1)}</b><span>${grade(c.credit)}</span></div><div class="meter"><i style="width:${Math.max(0, Math.min(100, c.credit / (st.creditMax || 100) * 100))}%"></i></div>${(c.creditLog || []).length ? `<details><summary>최근 변동</summary><ul class="list compact">${c.creditLog.map(l => `<li><span>${esc(l.reason)}</span><small>${dt(l.ts)}</small><b class="${l.delta > 0 ? 'plus' : 'minus'}">${l.delta > 0 ? '+' : ''}${l.delta}</b></li>`).join('')}</ul></details>` : ''}</section>`);
+    if (pv.stock && c.market) {
+      const k = hold(c, 'kospi', c.market), s = hold(c, 'spx', c.market), row = (n, h) => `<div class="kv"><span>${n} ${fmt(h.units, 4)}주</span><b>${fmt(h.val)} <small class="${h.pl > 0 ? 'up' : h.pl < 0 ? 'down' : ''}">(${h.pl > 0 ? '+' : ''}${fmt(h.pl)})</small></b></div>`;
+      cards.push(`<section class="card c2"><div class="card-h">📈 증권</div><div class="kv"><span>예수금 (투자 가능한 돈)</span><b>${fmt(c.secCash)}</b></div>${row('🇰🇷 코스피', k)}${row('🇺🇸 S&amp;P500', s)}${(c.secTx || []).length ? `<details><summary>증권 거래 내역</summary>${txList(c.secTx, { mode: 'stock' })}</details>` : ''}</section>`);
+    }
+    if (pv.seat) cards.push(`<section class="card c2"><div class="card-h">🏠 부동산 (자리·사물함)</div>${(c.seats || []).length ? `<ul class="list compact">${c.seats.map(s => `<li><span>${reName(s)}</span><small>${s.own ? (s.hasTenant ? '소유 · 임대 줌' : '소유') : '빌려 씀'}</small><b>${s.own ? fmt(s.price) : fmt(s.rent) + '/급여일'}</b></li>`).join('')}</ul>` : empty('가진 자리·사물함이 없어요.')}</section>`);
+    if (pv.fines) {
+      const F = c.fines || [], un = F.filter(f => f.status === 'unpaid');
+      cards.push(`<section class="card c2"><div class="card-h">🚨 법위반 · 벌금 <span class="pill ${un.length ? 'red' : 'green'}">${un.length ? un.length + '건 미납' : '미납 없음'}</span></div>${c.jail ? `<div class="note bad">🔒 ${md(c.jail.until)}까지 감옥 · 사유: ${esc(c.jail.reason)}</div>` : ''}${F.length ? `<ul class="list compact">${F.slice(0, 10).map(f => `<li><span>${esc(f.reason)}</span><small>${dt(f.ts)} · ${{ unpaid: '미납', paid: '납부', cancelled: '취소' }[f.status] || esc(f.status)}</small><b>${fmt(f.amount)}</b></li>`).join('')}</ul>` : empty('벌금 기록이 없어요. 규칙을 잘 지키고 있어요!')}</section>`);
+    }
+    if (pv.tax) {
+      const L = c.taxLog || [], month = (D.today || '').slice(0, 7);
+      cards.push(`<section class="card c2"><div class="card-h">🏛️ 낸 세금</div><div class="kv"><span>이번 달</span><b>${fmt(sum(L.filter(t => dayKey(t.ts).startsWith(month)), t => t.amount))}</b></div><div class="kv"><span>지금까지</span><b>${fmt(sum(L, t => t.amount))}</b></div>${L.length ? `<details><summary>세금 기록</summary><ul class="list compact">${L.slice(0, 30).map(t => `<li><span>${esc(t.name)}</span><small>${dt(t.ts)}</small><b>${fmt(t.amount)}</b></li>`).join('')}</ul></details>` : ''}</section>`);
+    }
+    if (pv.checklist) {
+      const L = c.checklists || [], todo = L.filter(x => !x.done).sort(byDue), done = L.filter(x => x.done).sort((a, b) => String(b.doneAt).localeCompare(String(a.doneAt)));
+      cards.push(`<section class="card c4"><div class="card-h">✅ 체크리스트(과제) ${ckPills(todo)}</div><div class="meter"><i style="width:${L.length ? Math.round(done.length / L.length * 100) : 0}%"></i></div><small class="muted">${L.length}개 중 ${done.length}개 완료 · 선생님이 확인하면 체크돼요.</small>${todo.length ? ckList(todo) : ''}${done.length ? `<details><summary>끝낸 일 ${done.length}개</summary>${ckList(done)}</details>` : ''}</section>`);
+    }
+    if (pv.tx) cards.push(`<section class="card c4"><div class="card-h">📒 은행 거래 내역</div>${txList(c.tx || [])}</section>`);
+    return `${tabs}<div class="ro-note">👀 보기 전용이에요. 선생님이 허용한 정보만 보여요.</div><div class="bento">${cards.join('')}</div>`;
+  },
+  board() {
+    const boards = boardsOrd();
+    if (!boards.length) return card(empty('선생님이 학부모에게 공개한 게시판이 아직 없어요.'));
+    let bid = S.sub.board; if (!boards.some(b => b.id === bid)) bid = boards[0].id; S.sub.board = bid;
+    return `<div class="tabs">${boards.map(x => `<button class="tab ${x.id === bid ? 'on' : ''}" onclick="S.sub.board='${x.id}';render()">${esc(x.icon)} ${esc(x.name)}</button>`).join('')}</div>${boardPosts(boards.find(x => x.id === bid), false)}`;
+  },
+  msg: msgPage,
+  pw() {
+    const me = S.d.me;
+    return `<div class="bento"><section class="card c2"><div class="card-h">🔐 비밀번호 바꾸기</div>
+      ${me.pwChanged ? '' : '<div class="note bad">지금 선생님이 정해 준 <b>초기 비밀번호</b>를 쓰고 있어요. 나만 아는 새 비밀번호로 바꿔 주세요.</div>'}
+      ${fld('지금 비밀번호', inp('pp-old', '', 'password', 'autocomplete="current-password"'))}
+      <div class="grid2">${fld('새 비밀번호', inp('pp-new', '', 'password', 'autocomplete="new-password"'), '4~30자')}${fld('새 비밀번호 확인', inp('pp-new2', '', 'password', 'autocomplete="new-password"'))}</div>
+      <button class="btn" onclick="parentPw()">비밀번호 바꾸기</button>
+      <p class="muted" style="font-size:13px">비밀번호를 잊어버리면 선생님께 말씀해 주세요. 선생님이 초기 비밀번호로 되돌려 드려요.</p></section>
+      <section class="card c2"><div class="card-h">👪 내 계정</div><div class="kv"><span>이름</span><b>${esc(me.name)}</b></div><div class="kv"><span>아이디</span><b class="mono">${esc(me.loginId)}</b></div><div class="kv"><span>자녀</span><b>${esc((S.d.children || []).map(c => c.name).join(', ') || '-')}</b></div>
+      <div class="btn-row"><button class="btn ghost" onclick="logout()">🚪 로그아웃</button></div></section></div>`;
+  }
+};
+function parentPw() {
+  const oldPw = val('pp-old'), pw = val('pp-new');
+  if (!oldPw) { toast('지금 비밀번호를 입력하세요.', 'err'); return $('#pp-old').focus(); }
+  if (pw !== val('pp-new2')) { toast('새 비밀번호와 확인이 서로 달라요.', 'err'); return $('#pp-new2').focus(); }
+  run('pChangePw', { oldPw, pw }).then(r => { if (r) go(HOME.parent); });
 }
 
 /* =====================================================
@@ -2021,7 +2671,7 @@ function installGuide() {
     whale: `<ol><li>메뉴(⋯)를 눌러요.</li><li><b>홈 화면에 추가</b>를 골라요.</li></ol><small class="muted">안 되면 Chrome에서 열어 설치해 주세요.</small>`,
     chrome: `<ol><li>오른쪽 위 <b>⋮ 메뉴</b>를 눌러요. (PC는 주소창 오른쪽 <b>설치 아이콘</b>)</li><li><b>앱 설치</b> 또는 <b>홈 화면에 추가</b>를 눌러요.</li></ol><small class="muted">메뉴에 <b>“앱 열기”</b>만 보이면 이 기기에 <b>이미 설치</b>되어 있는 거예요. 홈 화면이나 앱 목록에서 「학급 경제 나라」를 찾아 보세요.</small>`
   }[k];
-  modal('📲 앱으로 설치하기', `<div style="line-height:1.85">${steps}</div><div class="kv"><span>주소</span><b class="mono" style="font-size:12px;overflow-wrap:anywhere">${url}</b></div><div class="note">교사·학생 모두 같은 앱이에요. 설치한 앱을 열고 <b>선생님(관리자)</b> 또는 <b>학생</b>을 골라 로그인하면 돼요.</div>`,
+  modal('📲 앱으로 설치하기', `<div style="line-height:1.85">${steps}</div><div class="kv"><span>주소</span><b class="mono" style="font-size:12px;overflow-wrap:anywhere">${url}</b></div><div class="note">선생님·학생·학부모 모두 같은 앱이에요. 설치한 앱을 열고 <b>학생</b>, <b>학부모</b>, <b>선생님</b> 중 하나를 골라 로그인하면 돼요.</div>`,
     [{ label: '주소 복사', cls: 'ghost', onClick: async () => { try { await navigator.clipboard.writeText(location.href.split('#')[0]); toast('주소를 복사했어요.', 'ok'); } catch (e) { toast('복사하지 못했어요. 주소를 길게 눌러 복사해 주세요.', 'warn'); } return false; } }, { label: '확인' }]);
 }
 function installUI() { showInstall(); if (S.d) renderNav(); }
@@ -2060,7 +2710,7 @@ window.addEventListener('resize', () => { if (window.innerWidth >= 1024) documen
   if (t && r) {
     S.token = t; S.role = r;
     loading(true);
-    try { S.d = await api(r === 'teacher' ? 'teacherData' : 'studentData'); enterApp(); }
+    try { S.d = await api(DATA_ACT[r] || 'studentData'); enterApp(); if (r === 'parent' && S.d.me && !S.d.me.pwChanged) go('pw'); }
     catch (e) { S.token = null; showLogin(); }
     finally { loading(false); }
   } else showLogin();
