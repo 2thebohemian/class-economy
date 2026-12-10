@@ -5,7 +5,7 @@
  *  - index.html은 "네트워크 먼저": 인터넷이 되면 언제나 새 버전, 안 되면 저장된 화면.
  *  - 아이콘·manifest를 바꿨다면 아래 CACHE 숫자를 올려 주세요(v1 → v2).
  */
-const CACHE = 'ce-v2';
+const CACHE = 'ce-v3';
 const SHELL = ['./', './index.html', './manifest.json', './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png'];
 
 self.addEventListener('install', e => {
