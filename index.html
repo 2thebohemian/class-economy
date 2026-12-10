@@ -1049,18 +1049,22 @@ function saveAdmin() {
   if (pw !== val('s-apw2')) { toast('새 비밀번호와 확인이 서로 달라요.', 'err'); $('#s-apw2').focus(); return; }
   run('tSetAdmin', { id: val('s-aid'), oldPw, pw });
 }
-/** 🏫 학급 대쉬보드로 이동하기: 서버가 서명한 열쇠가 붙은 주소를 받아 새 창으로 열어요.
-    선생님은 모든 기능, 학생·학부모는 보기 전용으로 열려요. */
+/** 🏫 학급 대쉬보드로 이동하기: 서버가 서명한 열쇠를 받아, 같은 앱(PWA) 창 안의 대쉬보드 화면(dashboard.html)으로 이동해요.
+    선생님은 모든 기능, 학생·학부모는 보기 전용으로 열려요. 지금 고른 디자인도 함께 넘겨서 대쉬보드가 똑같은 디자인으로 보여요.
+    대쉬보드 오른쪽 위의 ↩ 버튼으로 다시 돌아와요. */
+const DASH_PAGE = 'https://2thebohemian.github.io/class-economy/dashboard.html';
+const ON_GAS = /(^|\.)googleusercontent\.com$|(^|\.)script\.google\.com$/.test(location.hostname);   // 앱스크립트 주소로 열었을 때
 async function openDash() {
-  let w = null;   // 팝업 차단을 피하려고 누르자마자 빈 창부터 열어 두고, 주소는 받은 뒤 넣어요
-  try { w = window.open('', '_blank'); } catch (e) {}
-  if (w) { try { w.opener = null; w.document.title = '우리반 대쉬보드'; w.document.body.innerHTML = '<p style="font:20px sans-serif;text-align:center;margin-top:30vh">🏫 대쉬보드를 여는 중…</p>'; } catch (e) {} }
   loading(true);
   try {
     const r = await api('dashLink', {});
-    if (w && !w.closed) w.location.replace(r.url); else location.href = r.url;
+    let k = '';
+    try { k = new URL(r.url).searchParams.get('k') || ''; } catch (e) {}
+    const t = THEMES[document.documentElement.getAttribute('data-theme')] ? document.documentElement.getAttribute('data-theme') : 'flat';
+    const hash = '#k=' + encodeURIComponent(k) + '&t=' + t;
+    if (ON_GAS) window.open(DASH_PAGE + hash, '_top');   // 앱스크립트 화면에서는 GitHub 앱 주소로
+    else location.href = 'dashboard.html' + hash;          // 앱 안에서 그대로 이동 (새 창 없음)
   } catch (e) {
-    if (w) try { w.close(); } catch (x) {}
     toast(e.message, 'err', 4500);
   } finally { loading(false); }
 }

@@ -1,12 +1,12 @@
 /**
  * 학급 경제 나라 — 서비스 워커
- *  - 앱 화면(index.html·아이콘 등)을 기기에 저장해 두고 빠르게 열어요.
+ *  - 앱 화면(index.html·dashboard.html·아이콘 등)을 기기에 저장해 두고 빠르게 열어요.
  *  - 데이터(앱스크립트 API)는 절대 저장하지 않아요. 항상 서버에서 최신 정보를 받아요.
- *  - index.html은 "네트워크 먼저": 인터넷이 되면 언제나 새 버전, 안 되면 저장된 화면.
- *  - 아이콘·manifest를 바꿨다면 아래 CACHE 숫자를 올려 주세요(v1 → v2).
+ *  - 화면(index.html·dashboard.html)은 "네트워크 먼저": 인터넷이 되면 언제나 새 버전, 안 되면 저장된 화면.
+ *  - 아이콘·manifest를 바꿨다면 아래 CACHE 숫자를 올려 주세요(v4 → v5).
  */
-const CACHE = 'ce-v3';
-const SHELL = ['./', './index.html', './manifest.json', './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png'];
+const CACHE = 'ce-v4';
+const SHELL = ['./', './index.html', './dashboard.html', './manifest.json', './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
@@ -28,12 +28,14 @@ self.addEventListener('fetch', e => {
   // 앱스크립트(데이터)는 건드리지 않음 → 브라우저가 그대로 서버에 요청
   if (/script\.google(usercontent)?\.com$/.test(url.hostname)) return;
 
-  // 화면(페이지): 네트워크 먼저, 실패하면 저장본
+  // 화면(페이지): 네트워크 먼저(브라우저 저장본도 건너뛰고 새로 확인), 실패하면 기기에 저장해 둔 화면
+  //   학급 경제 나라 = index.html / 우리반 대쉬보드 = dashboard.html (같은 앱 창 안에서 오가요)
   if (req.mode === 'navigate') {
+    const page = /\/dashboard\.html$/.test(url.pathname) ? './dashboard.html' : './index.html';
     e.respondWith(
-      fetch(req)
-        .then(res => { const copy = res.clone(); caches.open(CACHE).then(c => c.put('./index.html', copy)); return res; })
-        .catch(() => caches.match('./index.html'))
+      fetch(req.url, { cache: 'no-cache', credentials: 'same-origin' })
+        .then(res => { if (res.ok) { const copy = res.clone(); caches.open(CACHE).then(c => c.put(page, copy)); } return res; })
+        .catch(() => caches.match(page))
     );
     return;
   }
