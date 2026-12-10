@@ -1,0 +1,2047 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>학급 경제 나라</title>
+<!-- [PWA] 앱 설치 정보 -->
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#fcc419">
+<meta name="description" content="우리 반 작은 나라의 은행 · 증권 · 기업 · 국가예산">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="학급 경제 나라">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --o9:#0d0d0d; --o8:#1a1a1a; --o7:#2b2b2b; --o6:#3d3a32; --o5:#f59f00; --o4:#fcc419; --o3:#ffe066; --o2:#ffec99; --o1:#fff9db;
+  --ink:#1f1d17; --muted:#6b6455; --line:rgba(60,45,0,.12);
+  --plus:#2b8a3e; --minus:#d64545; --up:#e03131; --down:#1c7ed6; --ok:#2b9a66; --gold:#e8b84a;
+  --r:24px; --r-sm:14px;
+  --sh:0 14px 30px -12px rgba(45,35,0,.35), 0 4px 10px -4px rgba(45,35,0,.18);
+  --sh-in:inset 0 2px 5px rgba(45,35,0,.12), inset 0 -1px 0 rgba(255,255,255,.9);
+  --bevel:inset 0 1px 0 rgba(255,255,255,.95), inset 0 -2px 0 rgba(60,45,0,.06);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{font-family:'Noto Serif KR',serif;color:var(--ink);background:linear-gradient(180deg,#fff9db 0%,#fff3bf 45%,#ffe8a3 100%) fixed;min-height:100vh;word-break:keep-all;overflow-wrap:break-word;line-height:1.55;font-size:15px}
+[hidden]{display:none!important}
+button,input,select,textarea{font:inherit;color:inherit}
+small{font-size:12.5px}
+.muted{color:var(--muted)}
+.mono{font-variant-numeric:tabular-nums;letter-spacing:.02em}
+.plus{color:var(--plus)} .minus{color:var(--minus)} .up{color:var(--up)} .down{color:var(--down)}
+hr{border:none;border-top:1px dashed var(--line);margin:14px 0}
+
+/* ---------- 상단바 · 사이드바 · 하단바 ---------- */
+#top{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:10px;padding:10px 16px;background:linear-gradient(180deg,rgba(255,255,255,.9),rgba(255,251,230,.88));backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,255,255,.7);box-shadow:0 6px 18px -12px rgba(45,35,0,.4)}
+#title{flex:1;min-width:0;font-weight:900;font-size:18px;color:var(--o8);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top-r{display:flex;gap:8px;align-items:center}
+.icon-btn{width:42px;height:42px;border-radius:14px;border:1px solid rgba(255,255,255,.9);background:linear-gradient(180deg,#fff,#fff1c2);box-shadow:var(--sh),var(--bevel);cursor:pointer;font-size:18px;display:grid;place-items:center;padding:0;color:var(--o8)}
+.icon-btn:active,.icon-btn.on{box-shadow:var(--sh-in);transform:translateY(1px)}
+.icon-btn.ava-btn{background:none;border:none;box-shadow:none}
+#side{position:fixed;top:0;left:0;bottom:0;width:260px;z-index:50;background:linear-gradient(180deg,var(--o8),var(--o9));color:#fff8dc;padding:18px 14px;display:flex;flex-direction:column;gap:10px;transform:translateX(-105%);transition:transform .28s ease;box-shadow:8px 0 30px rgba(45,35,0,.35);overflow-y:auto}
+body.side-open #side{transform:none}
+#scrim{position:fixed;inset:0;background:rgba(45,35,0,.4);z-index:40;opacity:0;pointer-events:none;transition:.25s}
+body.side-open #scrim{opacity:1;pointer-events:auto}
+.brand{display:flex;gap:12px;align-items:center;padding:6px 6px 14px;border-bottom:1px solid rgba(255,255,255,.12)}
+.brand .logo{width:48px;height:48px;border-radius:16px;display:grid;place-items:center;font-size:26px;background:linear-gradient(160deg,#ffe066,#fab005);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 6px 14px rgba(0,0,0,.3)}
+.brand b{display:block;font-size:16px}.brand small{color:var(--o3)}
+.side-me{display:flex;gap:10px;align-items:center;padding:10px;border-radius:16px;background:rgba(255,255,255,.08);box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
+.side-me small{display:block;color:var(--o3)}
+.side-nav{display:flex;flex-direction:column;gap:4px}
+.sn{display:flex;align-items:center;gap:12px;width:100%;padding:11px 12px;border:none;border-radius:14px;background:transparent;color:#f8f1d8;cursor:pointer;text-align:left;font-weight:600;position:relative}
+.sn span{width:26px;text-align:center;font-size:18px}
+.sn:hover{background:rgba(255,255,255,.07)}
+.sn.on{background:linear-gradient(180deg,rgba(255,255,255,.18),rgba(255,255,255,.08));color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 4px 10px rgba(0,0,0,.2)}
+.sn.out{margin-top:auto;color:#ffc9c9}
+.badge{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 6px;border-radius:10px;background:#e03131;color:#fff;font-size:11px;font-weight:700;margin-left:auto;box-shadow:0 2px 6px rgba(224,49,49,.5)}
+.badge.dot{min-width:10px;height:10px;padding:0;font-size:0}
+#main{padding:16px 16px calc(100px + env(safe-area-inset-bottom))}
+.page{max-width:1240px;margin:0 auto;animation:fade .25s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+#bottom{position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;overflow-x:auto;gap:4px;padding:8px 8px calc(8px + env(safe-area-inset-bottom));background:linear-gradient(180deg,rgba(255,255,255,.95),#fff1c2);border-top:1px solid #fff;box-shadow:0 -8px 24px -12px rgba(45,35,0,.35);scrollbar-width:none}
+#bottom::-webkit-scrollbar{display:none}
+.bn{flex:1 0 54px;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 4px;border:none;border-radius:16px;background:transparent;cursor:pointer;color:var(--muted);font-weight:600}
+.bn .bi{font-size:21px;line-height:1.1;position:relative}
+.bn .bi .badge{position:absolute;top:-4px;right:-12px;margin:0;min-width:16px;height:16px;font-size:10px}
+.bn .bi .badge.dot{min-width:9px;width:9px;height:9px;top:-1px;right:-5px;font-size:0;border:2px solid #fff;box-sizing:content-box}
+.bn .bl{font-size:11.5px;white-space:nowrap}
+@media(max-width:480px){#bottom.many{gap:2px;padding-left:4px;padding-right:4px}#bottom.many .bn{flex:1 1 0;min-width:0;padding:6px 0}#bottom.many .bi{font-size:19px}#bottom.many .bl{font-size:10px;letter-spacing:-.6px}}
+.bn.on{color:var(--o7);background:linear-gradient(180deg,#fff,#ffeca8);box-shadow:inset 0 2px 4px rgba(45,35,0,.12)}
+@media(min-width:1024px){
+  #side{transform:none}
+  #scrim{display:none}
+  #top,#main{margin-left:260px}
+  #main{padding-bottom:40px}
+  #bottom{display:none}
+  body.side-closed #side{transform:translateX(-105%)}
+  body.side-closed #top,body.side-closed #main{margin-left:0}
+}
+
+/* ---------- 벤토 그리드 · 카드 ---------- */
+.bento{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;grid-auto-flow:dense;margin-bottom:16px}
+.c2{grid-column:span 2}.c3{grid-column:span 3}.c4{grid-column:1/-1}.r2{grid-row:span 2}
+@media(max-width:1023px){.bento{grid-template-columns:repeat(2,minmax(0,1fr))}.c3,.c4{grid-column:1/-1}}
+@media(max-width:620px){.bento{grid-template-columns:minmax(0,1fr);gap:12px}.c2,.c3,.c4{grid-column:auto}.r2{grid-row:auto}#main{padding-left:12px;padding-right:12px}}
+.card{position:relative;background:linear-gradient(180deg,#ffffff 0%,#fffcf0 100%);border:1px solid rgba(255,255,255,.95);border-radius:var(--r);padding:18px;box-shadow:var(--sh),var(--bevel);min-width:0}
+.card.flat{background:transparent;border:none;box-shadow:none;padding:0}
+.card.clickable{cursor:pointer;transition:transform .15s}
+.card.clickable:hover{transform:translateY(-2px)}
+.card-h{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-weight:700;color:var(--o8);margin-bottom:12px;font-size:15.5px}
+.card-h>.btn,.card-h>select{margin-left:auto}
+.card h2{margin:4px 0;font-size:22px}.card h3{margin:2px 0 6px;font-size:17px}
+.center{text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px}
+.hero{background:radial-gradient(circle at 80% 110%,rgba(255,212,59,.55),transparent 55%),linear-gradient(160deg,#2b2b2b,#0d0d0d);color:#fff;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;overflow:hidden;border-color:rgba(255,255,255,.35)}
+.hero::after{content:'';position:absolute;left:-10%;right:-10%;bottom:-30px;height:90px;background:radial-gradient(60px 22px at 25% 30px,rgba(255,255,255,.18),transparent 70%),radial-gradient(80px 26px at 70% 40px,rgba(255,255,255,.14),transparent 70%);pointer-events:none}
+.hero .muted,.hero small{color:#ffe066}
+.hero h2 small{font-size:14px;font-weight:400;opacity:.85}
+.hero .chip{background:rgba(255,255,255,.16);color:#fff;border-color:rgba(255,255,255,.3)}
+.hero .stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;width:100%;margin-top:8px}
+.hero .stats div{background:rgba(255,255,255,.12);border-radius:16px;padding:10px;box-shadow:inset 0 1px 0 rgba(255,255,255,.2)}
+.hero .stats b{display:block;font-size:20px}
+.big{font-size:26px;font-weight:900;color:var(--o8);margin:2px 0 8px}
+.big small{font-size:14px;font-weight:600;color:var(--muted)}
+.hero .big{color:#fff}
+.kv{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:6px 0;border-bottom:1px dashed var(--line)}
+.kv:last-of-type{border-bottom:none}
+.kv span{color:var(--muted);font-size:14px}
+.money{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.money small{font-weight:600;color:var(--muted)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+.chip,.pill{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:999px;font-size:12.5px;font-weight:700;background:var(--o1);color:var(--o7);border:1px solid rgba(60,45,0,.08)}
+.pill.red{background:#ffe3e3;color:#c92a2a}.pill.green{background:#d3f9d8;color:#2b8a3e}.pill.gray{background:#eef1f4;color:#6b7b8c}
+.note{margin:10px 0;padding:10px 14px;border-radius:14px;background:linear-gradient(180deg,#fffbe8,#fff4cc);box-shadow:var(--sh-in);font-size:13.5px;color:var(--o7)}
+.note.ok{background:#e6f8ee;color:#22764c}
+.note.bad{background:#fff0f0;color:#b42318}
+.frz-note{margin:0 0 14px;font-size:14.5px}.frz-note small{display:block;margin-top:4px;font-size:13px}
+.note a{color:inherit;font-weight:700;overflow-wrap:anywhere}
+.pill.orange{background:#fff1d6;color:#c46a00}
+.stats-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin-bottom:10px}
+.stats-row div{background:linear-gradient(180deg,#fffbea,#fff3cc);border-radius:14px;padding:8px 12px;box-shadow:var(--sh-in)}
+.stats-row small{display:block;color:var(--muted)}.stats-row b{font-size:17px}
+.tbl th.num,.tbl td.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.rank-tbl td.rk{white-space:nowrap;font-size:15px}
+.rank-tbl tr.top td{background:linear-gradient(90deg,#fff8e1,transparent 70%)}
+.rbar{height:6px;border-radius:6px;background:#f3e8c2;margin-top:4px;min-width:70px;overflow:hidden}
+.rbar i{display:block;height:100%;border-radius:6px;background:linear-gradient(90deg,var(--gold),#f59f00)}
+.rank-card{text-align:center}
+.rank-big{font-size:44px;font-weight:900;color:var(--o8);line-height:1.1;margin:4px 0}
+.rank-big small{font-size:17px;font-weight:700;color:var(--muted);margin-left:2px}
+.rank-card .rank-note{display:block;margin-top:8px;font-size:12px}
+.rank-mini li span{color:var(--ink)}
+.idx-sub{display:block;font-size:12px;color:var(--muted);font-weight:400}
+.tr-sum{margin:4px 0 10px;padding:8px 14px;border-radius:14px;background:linear-gradient(180deg,#fffbea,#fff3cc);box-shadow:var(--sh-in)}
+.tr-sum:empty{display:none}
+.tr-sum .kv{border-bottom:none}
+.tr-sum small{display:block}
+.tab-n{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 6px;margin-left:6px;border-radius:999px;background:#fa5252;color:#fff;font-size:12px;line-height:1}
+.ck-top{display:flex;justify-content:space-between;align-items:center;gap:4px 10px;flex-wrap:wrap}
+.ck-top .tabs{padding-bottom:10px}
+.ck-h{display:flex;justify-content:space-between;align-items:flex-start;gap:10px 16px;flex-wrap:wrap;margin-bottom:14px}
+.ck-t{flex:1 1 260px;min-width:0}
+.ck-t small{display:block;margin-top:6px}
+.ck-prog{flex:0 1 220px;min-width:150px;text-align:right}
+.ck-prog .meter{margin:6px 0 0}
+.ck-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:8px}
+.ck-i{display:flex;gap:8px;align-items:center;min-width:0;padding:9px 10px;border-radius:12px;background:#fff;box-shadow:0 1px 3px rgba(45,35,0,.14);cursor:pointer;font-size:14px;font-weight:600;user-select:none;transition:background .15s,color .15s}
+.ck-i input{width:19px;height:19px;flex:none;margin:0;accent-color:var(--ok)}
+.ck-i span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ck-i.on{background:#e3f8ea;color:#22764c}
+.ck-i.late{background:#fff0f0;color:#b42318;box-shadow:0 0 0 1.5px #ffc9c9}
+.ck-ex{display:block;margin-top:10px}
+.ck-list{list-style:none;margin:0;padding:0}
+.ck-list li{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px dashed var(--line)}
+.ck-list li:last-child{border-bottom:none}
+.ck-list li>div{flex:1;min-width:0}
+.ck-list li small{display:block;color:var(--muted);font-size:13px}
+.ck-list .pill{flex:none}
+.ck-list .ck-box{font-size:20px;flex:none}
+.ck-list li.done b{color:var(--muted);text-decoration:line-through}
+.ck-list li.late b{color:#c92a2a}
+.ck-home.alert{outline:2px solid #ffc9c9;outline-offset:-2px}
+@media(max-width:620px){.ck-list li{flex-wrap:wrap;row-gap:4px}.ck-list li>div{flex:1 1 calc(100% - 40px)}.ck-list li .pill{margin-left:30px}}
+.reset-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:12px}
+.reset-opts>div{display:flex;flex-direction:column;gap:6px;padding:14px;border-radius:18px;background:linear-gradient(180deg,#fff,#fffaf0);box-shadow:var(--sh-in)}
+.reset-opts small{color:var(--muted);line-height:1.55;flex:1}
+.reset-opts .btn{align-self:flex-start;margin-top:4px}
+.empty{padding:22px 10px;text-align:center;color:var(--muted)}
+.err{color:var(--minus);font-size:13.5px;min-height:20px;margin-bottom:6px}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.toolbar .search{flex:1 1 220px;width:auto}
+
+/* ---------- 버튼 · 입력 ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:none;border-radius:14px;padding:11px 18px;font-weight:700;cursor:pointer;color:#fff;background:linear-gradient(180deg,var(--o4),var(--o6));box-shadow:0 6px 14px -6px rgba(35,122,53,.7),inset 0 1px 0 rgba(255,255,255,.45),inset 0 -2px 0 rgba(0,0,0,.12);text-shadow:0 1px 0 rgba(0,0,0,.15);transition:transform .08s,box-shadow .15s;white-space:nowrap}
+.btn:active{transform:translateY(1px);box-shadow:inset 0 2px 6px rgba(0,0,0,.25)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.ghost{color:var(--o7);background:linear-gradient(180deg,#fff,#fff1c2);text-shadow:none;box-shadow:0 4px 10px -6px rgba(45,35,0,.4),inset 0 1px 0 #fff,inset 0 -2px 0 rgba(60,45,0,.08);border:1px solid rgba(60,45,0,.08)}
+.btn.danger{background:linear-gradient(180deg,#f07171,#c73b3b);box-shadow:0 6px 14px -6px rgba(199,59,59,.7),inset 0 1px 0 rgba(255,255,255,.4)}
+.btn.up-btn{background:linear-gradient(180deg,#f36b6b,#d02f2f)}
+.btn.down-btn{background:linear-gradient(180deg,#4c9cf0,#1864c4)}
+.btn.sm{padding:7px 12px;font-size:13px;border-radius:11px}
+.btn.block{width:100%}
+.btn-row{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap;align-items:center}
+.btn-row.sm{margin-top:10px}
+.in{width:100%;padding:11px 14px;border-radius:14px;border:1px solid rgba(60,45,0,.12);background:linear-gradient(180deg,#fff8e0,#fff);box-shadow:var(--sh-in);outline:none;font-size:15px;min-width:0}
+.in:focus{border-color:var(--o4);box-shadow:var(--sh-in),0 0 0 3px rgba(252,196,25,.25)}
+select.in{cursor:pointer}
+textarea.in{min-height:200px;resize:vertical;line-height:1.7}
+.in.sm{padding:7px 10px;font-size:13px;width:auto}
+.fld{display:flex;flex-direction:column;gap:6px;margin-bottom:12px;min-width:0}
+.fld>span{font-size:13px;font-weight:700;color:var(--o7)}
+.fld em{font-style:normal;font-size:12px;color:var(--muted)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:0 12px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:0 12px;align-items:end}
+@media(max-width:620px){.grid4,.grid3{grid-template-columns:1fr 1fr}}
+.tog{display:flex;align-items:center;gap:10px;margin:8px 0 12px;cursor:pointer;font-size:14px}
+.tog input{display:none}
+.tog i{width:46px;height:26px;border-radius:20px;background:#e9dfb8;box-shadow:var(--sh-in);position:relative;flex:none;transition:.2s}
+.tog i::after{content:'';position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:linear-gradient(180deg,#fff,#e6eef4);box-shadow:0 2px 4px rgba(0,0,0,.25);transition:.2s}
+.tog input:checked+i{background:linear-gradient(180deg,var(--o4),var(--o6))}
+.tog input:checked+i::after{left:23px}
+.sched{display:flex;gap:8px}
+.stepper{display:flex;gap:8px;align-items:center}.stepper .in{text-align:center}
+
+/* ---------- 목록 · 표 · 탭 ---------- */
+.list{list-style:none;margin:0;padding:0}
+.list li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px dashed var(--line)}
+.list li:last-child{border-bottom:none}
+.list li small{display:block;color:var(--muted)}
+.list.compact li{padding:6px 0;font-size:14px}
+.list.compact li small{display:inline;margin-left:auto}
+.row-r{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.txl{list-style:none;margin:0;padding:0;max-height:560px;overflow-y:auto}
+.txl li{display:flex;align-items:center;gap:12px;padding:10px 4px;border-bottom:1px solid var(--line)}
+.txl li:last-child{border-bottom:none}
+.tx-ic{width:40px;height:40px;border-radius:14px;display:grid;place-items:center;font-size:18px;background:linear-gradient(180deg,#fff,#fff1c2);box-shadow:var(--bevel),0 3px 8px -4px rgba(45,35,0,.3);flex:none}
+.tx-m{flex:1;min-width:0}.tx-m b{display:block;font-size:14.5px}.tx-m small{color:var(--muted)}
+.tx-a{text-align:right}.tx-a small{display:block;color:var(--muted)}
+.tbl-wrap{overflow-x:auto;margin:0 -4px}
+.tbl{width:100%;border-collapse:collapse;font-size:14px}
+.tbl th{font-size:12.5px;color:var(--muted);text-align:left;padding:8px;border-bottom:2px solid var(--line);white-space:nowrap}
+.tbl td{padding:9px 8px;border-bottom:1px dashed var(--line);vertical-align:middle}
+.tbl td .btn{margin:2px}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 12px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;border:1px solid rgba(60,45,0,.08);padding:9px 16px;border-radius:999px;background:linear-gradient(180deg,#fff,#fff1c2);color:var(--o7);font-weight:700;cursor:pointer;box-shadow:0 4px 10px -6px rgba(45,35,0,.4),inset 0 1px 0 #fff}
+.tab.on{background:linear-gradient(180deg,var(--o5),var(--o7));color:#fff;box-shadow:inset 0 2px 5px rgba(0,0,0,.25)}
+.meter{height:14px;border-radius:10px;background:#f3e8c2;box-shadow:var(--sh-in);overflow:hidden;margin:8px 0 10px}
+.meter i{display:block;height:100%;border-radius:10px;background:linear-gradient(90deg,#f59f00,#40c057 60%,var(--o5));box-shadow:inset 0 1px 0 rgba(255,255,255,.5)}
+.credit{display:flex;align-items:baseline;gap:10px}
+.credit b{font-size:42px;font-weight:900;color:var(--o7);line-height:1}
+.spark{width:100%;height:64px;color:var(--o5)}
+.bars .bar{display:grid;grid-template-columns:120px 1fr auto;gap:8px;align-items:center;font-size:13px;margin:6px 0}
+.bars .bar i{height:10px;border-radius:6px;background:linear-gradient(90deg,var(--o3),var(--o6));display:block}
+
+/* ---------- 은행 카드(스큐어모피즘) ---------- */
+.bankcard{position:relative;border-radius:26px;padding:22px;color:#fff;min-height:200px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;
+  background:radial-gradient(circle at 15% 0%,rgba(255,255,255,.35),transparent 45%),repeating-linear-gradient(115deg,rgba(255,255,255,.04) 0 12px,rgba(255,255,255,0) 12px 24px),linear-gradient(145deg,#3a3a3a,#161616 60%,#000);
+  box-shadow:0 22px 40px -16px rgba(45,35,0,.65),inset 0 1px 0 rgba(255,255,255,.5),inset 0 -3px 0 rgba(0,0,0,.2)}
+.bankcard.sec{background:radial-gradient(circle at 85% 0%,rgba(255,255,255,.3),transparent 45%),linear-gradient(145deg,#40c057,#2b8a3e 55%,#123d1c)}
+.bankcard.co{background:radial-gradient(circle at 85% 0%,rgba(255,255,255,.3),transparent 45%),linear-gradient(145deg,#f08c00,#b35c00 60%,#4a2600)}
+.bankcard.gov{background:radial-gradient(circle at 15% 0%,rgba(255,255,255,.3),transparent 45%),linear-gradient(145deg,#ffd43b,#f59f00 50%,#2b2b2b)}
+.bc-row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.bc-bank{font-weight:700;letter-spacing:.02em}
+.bc-chip{width:46px;height:34px;border-radius:8px;background:linear-gradient(135deg,#f8e08e,#c9a13b 60%,#f3d77a);box-shadow:inset 0 0 0 1px rgba(0,0,0,.2),inset 0 2px 3px rgba(255,255,255,.6)}
+.bc-label{font-size:13px;opacity:.8;margin-top:14px}
+.bc-bal{font-size:34px;font-weight:900;text-shadow:0 2px 6px rgba(0,0,0,.25);line-height:1.2;font-variant-numeric:tabular-nums}
+.bc-bal small{font-size:15px;font-weight:600;opacity:.85}
+.bc-no{font-family:ui-monospace,Menlo,monospace;letter-spacing:.12em;opacity:.9;font-size:14px}
+.bc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.bc-grid div{background:rgba(255,255,255,.12);border-radius:12px;padding:6px 10px}
+.bc-grid small{display:block;opacity:.8}.bc-grid b{font-size:15px}
+
+/* ---------- 아바타 ---------- */
+.ava{width:var(--s);height:var(--s);border-radius:50%;position:relative;display:grid;place-items:center;flex:none;border:3px solid #fff;
+  box-shadow:inset 0 -6px 12px rgba(0,0,0,.12),inset 0 4px 8px rgba(255,255,255,.7),0 6px 14px rgba(45,35,0,.22)}
+.ava>span{font-size:calc(var(--s)*.56);line-height:1}
+.ava-a{position:absolute;font-style:normal;top:-20%;left:50%;transform:translateX(-50%) rotate(-8deg);font-size:calc(var(--s)*.4);line-height:1;filter:drop-shadow(0 2px 2px rgba(0,0,0,.2))}
+.ava-a.mid{top:22%;transform:translateX(-50%);font-size:calc(var(--s)*.34)}
+.optgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:8px}
+.optgrid.sm{grid-template-columns:repeat(auto-fill,minmax(42px,1fr));gap:6px;margin-bottom:10px}
+.opt{aspect-ratio:1;border-radius:14px;border:2px solid transparent;background:linear-gradient(180deg,#fff,#fff3cc);box-shadow:var(--bevel),0 3px 8px -4px rgba(45,35,0,.3);font-size:24px;cursor:pointer;display:grid;place-items:center;padding:0}
+.optgrid.sm .opt{font-size:19px;border-radius:11px}
+.opt.on{border-color:var(--o5);box-shadow:var(--sh-in)}
+.opt.sw{border:3px solid #fff}
+.ce{display:flex;flex-direction:column;align-items:stretch;gap:6px}
+.ce-prev{display:flex;justify-content:center;padding:14px 0 6px}
+
+/* ---------- 경매 · 상점 · 자리 ---------- */
+.auction-live{display:flex;gap:18px;align-items:flex-start;border:2px solid rgba(224,49,49,.25);background:linear-gradient(180deg,#fff,#fff4f4)}
+.au-em{font-size:64px;line-height:1;filter:drop-shadow(0 6px 8px rgba(0,0,0,.15))}
+.au-body{flex:1;min-width:0}
+.au-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;margin:10px 0}
+.au-stats div{background:linear-gradient(180deg,#fffbea,#fff3cc);border-radius:14px;padding:8px 12px;box-shadow:var(--sh-in)}
+.au-stats small{display:block;color:var(--muted)}.au-stats b{font-size:18px}
+.bid-row{display:flex;gap:8px;flex-wrap:wrap}.bid-row .in{flex:1 1 120px;width:auto}
+@media(max-width:620px){.auction-live{flex-direction:column;align-items:center;text-align:center}}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:14px;margin-bottom:16px}
+@media(max-width:620px){.pgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
+.product{display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px}
+.product .p-em{font-size:46px;width:84px;height:84px;display:grid;place-items:center;border-radius:26px;background:linear-gradient(180deg,#fffbea,#fff0bd);box-shadow:var(--sh-in);margin-bottom:6px}
+.product h3{font-size:15.5px}
+.product p{font-size:12.5px;margin:0 0 4px;flex:1}
+.product .btn{margin-top:8px;width:100%}
+.product.soldout{opacity:.6}
+.product.off{opacity:.55}
+.shop-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;background:linear-gradient(160deg,#2b2b2b,#0d0d0d);color:#fff;padding:16px 20px;border-radius:var(--r);box-shadow:var(--sh)}
+.shop-top small{display:block;color:#ffe066}.shop-top .big{color:#fff;margin:0}
+.co-h{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:18px 2px 10px}.co-h b{font-size:17px;color:var(--o8)}.co-h .btn{margin-left:auto}
+.co-card.off{opacity:.7}
+.pick-co{font-size:13px;font-weight:700;color:var(--o7);margin:8px 2px 6px}
+.chip.red,.hero .chip.red{background:#ffe3e3;color:#c92a2a;border-color:#ffc9c9}
+.seat-wrap{overflow-x:auto;padding:4px 2px 10px}
+.board-front{margin:0 auto 14px;max-width:420px;text-align:center;padding:8px;border-radius:10px;color:#e8f5e9;font-weight:700;letter-spacing:.3em;background:linear-gradient(180deg,#2f5d50,#1e3f36);box-shadow:inset 0 2px 6px rgba(0,0,0,.4),0 4px 0 #8d6e63}
+.seatgrid{--seat-min:72px;display:grid;gap:10px;min-width:min-content}
+@media(max-width:620px){.seatgrid{--seat-min:44px;gap:6px}.seat{min-height:70px;padding:6px 2px;border-radius:12px}.seat b{font-size:12.5px}.seat small,.seat em{font-size:10.5px}}
+.seat{border:none;border-radius:16px;padding:8px 6px;min-height:84px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font-size:12px;
+  background:linear-gradient(180deg,#fdf6e9,#ead7b5);box-shadow:0 6px 0 #b08d5c,0 10px 14px -6px rgba(0,0,0,.35),inset 0 1px 0 #fff;color:#5b4326}
+.seat b{font-size:14px}.seat small{font-size:11.5px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.seat em{font-style:normal;font-size:11px;font-weight:700}
+.seat.owned{background:linear-gradient(180deg,#ebfbee,#b2f2bb);box-shadow:0 6px 0 #51a35f,0 10px 14px -6px rgba(0,0,0,.35),inset 0 1px 0 #fff;color:var(--o8)}
+.seat.mine{outline:3px solid var(--gold);outline-offset:2px}
+.seat.tenant{outline:3px dashed var(--ok);outline-offset:2px}
+.seat:active{transform:translateY(4px);box-shadow:0 2px 0 #b08d5c}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);margin:6px 0 16px}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:4px}
+
+/* ---------- 게시판 · 결재 ---------- */
+.post{cursor:pointer}
+.post .clamp{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;color:var(--muted);margin:4px 0 8px;white-space:pre-line}
+.post-h{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.post-body{white-space:pre-wrap;line-height:1.85;font-size:15.5px;padding:6px 2px 14px}
+.board-info{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.board-info small{display:block;color:var(--muted)}
+.appr-flow{display:flex;align-items:center;justify-content:space-around;gap:8px;margin:8px 0;text-align:center}
+.appr-flow>div{display:flex;flex-direction:column;align-items:center;gap:4px}
+.appr-flow .arrow{color:var(--o5);font-size:22px}.appr-flow .arrow b{font-size:17px;color:var(--o8)}
+.pick{border-radius:16px;padding:10px;background:linear-gradient(180deg,#fffbe8,#fffef8);box-shadow:var(--sh-in);margin-bottom:12px}
+.pick-all{display:flex;gap:8px;align-items:center;font-weight:700;font-size:13.5px;margin-bottom:8px;color:var(--o7)}
+.pick-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:6px;max-height:220px;overflow-y:auto}
+.pick-i{display:flex;gap:6px;align-items:center;font-size:13.5px;padding:6px 8px;border-radius:10px;background:#fff;box-shadow:0 1px 3px rgba(45,35,0,.12);cursor:pointer}
+.pick-i input,.pick-all input{width:17px;height:17px;accent-color:var(--o6)}
+.ucard.off{opacity:.55}
+.u-top{display:flex;gap:12px;align-items:center;margin-bottom:8px}
+.u-top small{display:block;color:var(--muted)}
+.rule-row{display:grid;grid-template-columns:1fr 90px 40px;gap:8px;margin-bottom:8px}
+.danger-zone{border:2px solid #ffc9c9}
+details summary{cursor:pointer;color:var(--o6);font-weight:700;font-size:13.5px;margin-top:10px}
+.detail-top{display:flex;gap:14px;align-items:center;margin-bottom:12px}
+.mini{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-bottom:12px}
+.mini div{background:linear-gradient(180deg,#fffbea,#fff3cc);border-radius:14px;padding:8px 12px;box-shadow:var(--sh-in)}
+.mini small{display:block;color:var(--muted)}.mini b{font-size:16px}
+
+/* ---------- 모달 · 토스트 · 로딩 ---------- */
+#modal{position:fixed;inset:0;z-index:80;background:rgba(45,35,0,.45);display:none;align-items:center;justify-content:center;padding:16px;backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+#modal.show{display:flex}
+.mbox{width:100%;max-width:480px;max-height:calc(100vh - 32px);display:flex;flex-direction:column;border-radius:26px;background:linear-gradient(180deg,#fff,#fffbe8);box-shadow:0 30px 60px -20px rgba(45,35,0,.6),inset 0 1px 0 #fff;animation:pop .2s ease}
+.mbox.wide{max-width:760px}
+@keyframes pop{from{transform:scale(.96);opacity:0}to{transform:none;opacity:1}}
+.mh{display:flex;align-items:center;gap:10px;padding:16px 20px 10px}
+.mh h3{flex:1;margin:0;font-size:18px;color:var(--o8)}
+.x{border:none;background:var(--o1);width:34px;height:34px;border-radius:12px;cursor:pointer;box-shadow:var(--bevel)}
+.mb{padding:4px 20px 8px;overflow-y:auto}
+.mf{display:flex;gap:8px;justify-content:flex-end;padding:12px 20px 18px;flex-wrap:wrap}
+@media(max-width:620px){#modal{align-items:flex-end;padding:0}.mbox,.mbox.wide{max-width:none;border-radius:26px 26px 0 0;max-height:92vh}.mf{padding-bottom:calc(18px + env(safe-area-inset-bottom))}.mf .btn{flex:1}}
+#toast{position:fixed;left:50%;top:16px;transform:translateX(-50%);z-index:100;display:flex;flex-direction:column;gap:8px;width:min(92vw,420px);pointer-events:none}
+.t{padding:12px 16px;border-radius:16px;color:#fff;font-weight:600;font-size:14px;background:linear-gradient(180deg,var(--o6),var(--o8));box-shadow:0 12px 24px -10px rgba(45,35,0,.6);animation:pop .2s ease}
+.t.err{background:linear-gradient(180deg,#e85d5d,#b52f2f)}.t.ok{background:linear-gradient(180deg,#35b37e,#1f7a55)}.t.warn{background:linear-gradient(180deg,#f0a43a,#c77a12)}
+#loading{position:fixed;inset:0;z-index:90;display:none;place-items:center;background:rgba(255,251,230,.35)}
+#loading.show{display:grid}
+.spinner{width:54px;height:54px;border-radius:50%;border:5px solid rgba(35,122,53,.2);border-top-color:var(--o5);animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ---------- 로그인 ---------- */
+#login{min-height:100vh;display:grid;place-items:center;padding:20px;position:relative;overflow:hidden;background:linear-gradient(180deg,#fff3bf,#ffd43b 55%,#f59f00)}
+#login::before,#login::after{content:'';position:absolute;left:-20%;right:-20%;height:220px;border-radius:50%;background:rgba(255,255,255,.12);bottom:-120px}
+#login::after{bottom:-160px;background:rgba(255,255,255,.1);left:-40%}
+.lg-card{position:relative;z-index:1;width:100%;max-width:400px;padding:30px 26px;border-radius:30px;background:linear-gradient(180deg,rgba(255,255,255,.97),rgba(255,251,235,.95));box-shadow:0 30px 60px -20px rgba(45,35,0,.6),inset 0 1px 0 #fff;text-align:center}
+.lg-card .fld{text-align:left}
+.lg-logo{width:84px;height:84px;margin:0 auto 10px;border-radius:28px;display:grid;place-items:center;font-size:44px;background:linear-gradient(160deg,#ffe066,#fab005);box-shadow:0 12px 24px -8px rgba(45,35,0,.6),inset 0 2px 0 rgba(255,255,255,.4)}
+.lg-card h1{margin:4px 0;font-size:26px;color:var(--o8)}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:5px;border-radius:16px;background:#f5e9bd;box-shadow:var(--sh-in);margin:18px 0 16px}
+.seg button{border:none;border-radius:12px;padding:10px 6px;background:transparent;font-weight:700;color:var(--muted);cursor:pointer}
+.seg button.on{background:linear-gradient(180deg,#fff,#fff6d6);color:var(--o7);box-shadow:0 4px 10px -4px rgba(45,35,0,.35)}
+
+/* ---------- 테마: 노랑(바탕) 70% · 검정(메뉴·강조) 15% · 초록(버튼·확인) 15% ---------- */
+#top{background:linear-gradient(180deg,#ffe066,#fcc419);border-bottom-color:rgba(255,255,255,.5)}
+.btn{background:linear-gradient(180deg,#40c057,#2b8a3e);box-shadow:0 6px 14px -6px rgba(35,122,53,.7),inset 0 1px 0 rgba(255,255,255,.45),inset 0 -2px 0 rgba(0,0,0,.12)}
+.tab.on{background:linear-gradient(180deg,#2b2b2b,#0d0d0d);color:#ffd43b}
+.bn.on{color:#1a1a1a;background:linear-gradient(180deg,#ffe066,#fcc419)}
+.sn.on{background:linear-gradient(180deg,#ffe066,#fcc419);color:#1a1a1a;box-shadow:0 4px 10px rgba(0,0,0,.35)}
+.tog input:checked+i{background:linear-gradient(180deg,#40c057,#2b8a3e)}
+.pick-i input,.pick-all input{accent-color:#2b8a3e}
+details summary{color:#2b8a3e}
+.bars .bar i{background:linear-gradient(90deg,#ffe066,#2b8a3e)}
+.hero h2,.hero .big,.shop-top .big{color:#ffd43b}
+.bankcard:not(.sec):not(.co):not(.gov) .bc-bal{color:#ffd43b}
+.lg-card h1{color:#1a1a1a}
+
+/* ---------- [PWA] 앱으로 설치했을 때 ---------- */
+/* 홈 화면 앱(전체 화면)에서 노치·상태 표시줄 영역을 피함. 일반 브라우저에서는 0이라 변화 없음 */
+#top{padding-top:calc(10px + env(safe-area-inset-top))}
+#side{padding-top:calc(18px + env(safe-area-inset-top))}
+#toast{top:calc(16px + env(safe-area-inset-top))}
+#login{padding-top:calc(20px + env(safe-area-inset-top))}
+body{overscroll-behavior-y:none}
+.install-box{margin-top:14px;display:flex;flex-direction:column;gap:6px;align-items:center}
+.install-box small{color:var(--muted);font-size:12.5px;line-height:1.5}
+#offline{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:95;padding:8px 16px;border-radius:999px;background:#1f1d17;color:#fff;font-size:13px;font-weight:700;white-space:nowrap;box-shadow:0 10px 24px -8px rgba(45,35,0,.6)}
+@media(min-width:1024px){#offline{bottom:20px}}
+</style>
+</head>
+<body>
+
+<div id="login" hidden>
+  <form class="lg-card" onsubmit="doLogin(event)">
+    <div class="lg-logo" id="lg-emo">🪙</div>
+    <h1 id="lg-name">학급 경제 나라</h1>
+    <div class="muted" id="lg-cur">우리 반 작은 나라의 은행</div>
+    <div class="seg">
+      <button type="button" class="on" data-r="student" onclick="setLoginRole('student')">🧒 학생</button>
+      <button type="button" data-r="teacher" onclick="setLoginRole('teacher')">🧑‍🏫 선생님(관리자)</button>
+    </div>
+    <label class="fld"><span>아이디</span><input class="in" id="lg-id" autocomplete="username" autocapitalize="off" spellcheck="false"></label>
+    <label class="fld"><span>비밀번호</span><input class="in" id="lg-pw" type="password" autocomplete="current-password"></label>
+    <div id="lg-err" class="err"></div>
+    <button class="btn block" type="submit">로그인</button>
+    <p class="muted" style="margin:14px 0 0;font-size:13px" id="lg-help">학생 계정은 선생님이 만들어 줘요.</p>
+    <!-- [PWA] 앱 설치 안내 (설치할 수 있을 때만 보임) -->
+    <div class="install-box" id="install-box" hidden>
+      <button type="button" class="btn ghost block" id="install-btn" onclick="installApp()">📲 앱으로 설치하기</button>
+      <small id="install-help"></small>
+    </div>
+  </form>
+</div>
+
+<div id="app" hidden>
+  <aside id="side"></aside>
+  <div id="scrim" onclick="toggleSide(false)"></div>
+  <header id="top">
+    <button class="icon-btn" onclick="toggleSide()" aria-label="메뉴">☰</button>
+    <div id="title"></div>
+    <div class="top-r" id="topR"></div>
+  </header>
+  <main id="main"></main>
+  <nav id="bottom"></nav>
+</div>
+
+<div id="modal" onclick="if(event.target===this)closeModal()"></div>
+<div id="toast"></div>
+<div id="loading"><div class="spinner"></div></div>
+<div id="offline" hidden>📡 인터넷 연결이 끊겼어요</div>
+
+<script>
+/* =====================================================
+   [PWA] ① 앱스크립트 웹앱 주소
+   배포 → 배포 관리에서 복사한 주소(/exec로 끝남)를 따옴표 안에 붙여 넣으세요.
+   ===================================================== */
+const API_URL = 'https://script.google.com/macros/s/여기에_배포_ID를_넣으세요/exec';
+
+/* =====================================================
+   공통
+   ===================================================== */
+const $ = s => document.querySelector(s);
+const S = { token: null, role: null, d: null, page: null, sub: {}, busy: false, stale: false, loginRole: 'student', onClose: null, ckq: {}, ckKeep: {}, ckMsg: '' };
+const store = {
+  get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+  set(k, v) { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch (e) {} }
+};
+const BASES = ['🐳','🐬','🐙','🦭','🐧','🐠','🐻','🐼','🐨','🐯','🦁','🐶','🐱','🐰','🦊','🐸','🐵','🦄','🐲','🐢','🦖','🐥','🧒','👧','👦','🧑‍🚀'];
+const ACCS = ['','👑','🎩','🧢','🎀','🎓','⛑️','🌸','⭐','🎧','👓','🕶️'];
+const BGS = ['#bfe3f0','#89c2d9','#a9def9','#caf0f8','#d0f4de','#b9fbc0','#fcf6bd','#ffd6a5','#ffc8dd','#ffadad','#e4c1f9','#cdb4db'];
+const EMOJI_CUR = ['🪙','💎','🐚','⭐','🌊','🍀','🌰','🫧','💠','🐳'];
+const DAYS = ['일','월','화','수','목','금','토'];
+const APPR = { transfer: '💸 친구 이체', seatSale: '🪑 자리 매매', seatRent: '🔑 자리 임대' };
+const STATUS = { approved: '승인', rejected: '거절', cancelled: '취소', pending: '대기', failed: '실패' };
+const IDX = { kospi: '코스피 (KOSPI)', spx: 'S&P500' };
+const KIND = { fixed: '정액(1인당 금액)', salaryPct: '급여의 %', balancePct: '은행 잔액의 %', propertyPct: '보유 자리 가격의 %' };
+const CO_KIND = { fixed: '정액(기업 1곳당 금액)', salesPct: '매출의 %', balancePct: '기업 예산 잔액의 %' }; // 기업 세금
+const kindText = r => (r.target === 'company' ? CO_KIND : KIND)[r.kind] || r.kind;
+const rateText = r => r.kind === 'fixed' ? fmt(r.rate) : r.rate + '%';
+const CO_EMO = ['🏢','🛒','🏪','🍞','📚','✏️','🎨','🧃','🧸','🌱','💡','🚚'];
+
+const NAV = {
+  student: {
+    bottom: [['me','👤','나의 정보'],['bank','🏦','은행'],['stock','📈','증권'],['auction','🔨','경매'],['board','📋','게시판'],['shop','🏢','기업']],
+    side: [['seat','🪑','부동산(자리)'],['avatar','🎨','캐릭터 꾸미기']]
+  },
+  teacher: {
+    bottom: [['accounts','👥','계정관리'],['bank','🏦','은행'],['invest','📈','투자'],['auction','🔨','경매'],['board','📋','게시판'],['shop','🏢','기업'],['tax','🏛️','국가예산'],['approve','✅','결재']],
+    side: [['dash','🏠','대시보드'],['rank','🏆','자산 순위'],['fine','🚨','법위반'],['credit','⭐','신용·직업'],['seat','🪑','부동산(자리)'],['settings','⚙️','설정']]
+  }
+};
+// 입력 폼이 있는 화면은 자동 동기화 때 다시 그리지 않음(입력 중인 내용 보호)
+const NO_AUTO = { teacher: ['settings','credit','seat'], student: ['avatar'] };
+
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const r2 = n => Math.round(Number(n) * 100) / 100;
+const fmt = (n, d = 0) => Number(n || 0).toLocaleString('ko-KR', { maximumFractionDigits: d });
+const sum = (arr, f) => arr.reduce((t, x) => t + (Number(f(x)) || 0), 0);
+const byNum = (a, b) => (a.number || 999) - (b.number || 999) || String(a.name).localeCompare(String(b.name));
+const postSort = (a, b) => (b.pinned - a.pinned) || String(b.ts).localeCompare(String(a.ts));
+function money(n, cls = '') { return `<span class="money ${cls}">${fmt(n)}<small> ${esc(S.d.settings.currencyName)}</small></span>`; }
+function signed(n, mode) {
+  const p = n > 0, m = n < 0;
+  const c = mode === 'stock' ? (p ? 'up' : m ? 'down' : '') : (p ? 'plus' : m ? 'minus' : '');
+  return `<span class="money ${c}">${p ? '+' : ''}${fmt(n)}</span>`;
+}
+function dt(iso) {
+  if (!iso) return '';
+  const d = new Date(iso); if (isNaN(d)) return esc(iso);
+  return `${d.getMonth() + 1}.${d.getDate()} ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+}
+function dayKey(iso) { const d = new Date(iso); if (isNaN(d)) return ''; return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; }
+function ch(c) {
+  const def = { base: '🐳', bg: '#bfe3f0', acc: '', nick: '' };
+  if (!c) return def;
+  if (typeof c === 'string') { try { return Object.assign(def, JSON.parse(c)); } catch (e) { return def; } }
+  return Object.assign(def, c);
+}
+function avatar(c, size = 48) {
+  c = ch(c);
+  const mid = ['👓','🕶️'].includes(c.acc);
+  return `<div class="ava" style="--s:${size}px;background:radial-gradient(circle at 35% 28%,rgba(255,255,255,.65),transparent 55%),${esc(c.bg)}"><span>${esc(c.base)}</span>${c.acc ? `<i class="ava-a ${mid ? 'mid' : ''}">${esc(c.acc)}</i>` : ''}</div>`;
+}
+function people() { return S.role === 'teacher' ? S.d.users : S.d.classmates; }
+function uname(id) {
+  if (!id || id === 'nation') return '국가';
+  const u = people().find(x => x.id === id); if (u) return u.name;
+  const c = (S.d.companies || []).find(x => x.id === id); // 기업 세금 기록은 userId 칸에 기업 id
+  return c ? c.name : '(삭제된 계정)';
+}
+/* 기업 · 예산 계좌(fund = 'nation' 또는 기업 id) */
+const pCo = p => p.companyId || 'shop';
+function coOf(id) { return (S.d.companies || []).find(c => c.id === id); }
+function fundLabel(f) { if (!f || f === 'nation') return '🏛️ 국가예산'; const c = coOf(f); return c ? `${c.emoji} ${c.name}` : '(없어진 기업)'; }
+function fundOf(f) { const z = { income: 0, expense: 0, balance: 0, byCat: {} }; return f === 'nation' ? S.d.funds.nation : ((S.d.funds.co || {})[f] || z); }
+function fundAcctNo(f) { return `${S.d.settings.accountPrefix}-${f === 'nation' ? 'GOV' : 'CO'}-${f === 'nation' ? '0001' : String(f).slice(0, 6).toUpperCase()}`; }
+function empOf(j) { const e = j && j.employer; return e && e !== 'nation' && coOf(e) ? e : 'nation'; } // Code.gs employerOf_와 같음
+function empLabel(j) { const e = empOf(j); return e === 'nation' ? '🏛️ 국가' : fundLabel(e); }
+function catBars(byCat) {
+  const cats = Object.entries(byCat || {}).sort((a, b) => b[1] - a[1]), maxC = Math.max(1, ...cats.map(c => c[1]));
+  return `<div class="bars">${cats.map(([k, v]) => `<div class="bar"><span>${esc(k)}</span><i style="width:${Math.max(4, v / maxC * 100)}%"></i><b>${fmt(v)}</b></div>`).join('') || empty('기록이 없어요.')}</div>`;
+}
+function ucopy(id) { return people().find(x => x.id === id); }
+function rates(c) {
+  const st = S.d.settings, d = Number(c) - Number(st.creditStart || 90);
+  return { s: Math.max(0, r2(Number(st.baseSavingsRate) + (d >= 0 ? d * 0.2 : d * 0.1))), l: Math.max(0, r2(Number(st.baseLoanRate) - d * 0.2)) };
+}
+function grade(c) { return c >= 95 ? '🏆 최우수' : c >= 90 ? '😊 우수' : c >= 80 ? '🙂 보통' : c >= 70 ? '⚠️ 주의' : '🚨 위험'; }
+function secValue(u, m) { return (u.kospiUnits || 0) * m.kospi + (u.spxUnits || 0) * m.spx; }
+/* 자산 = 은행 + 증권(예수금 + 주식 평가금액) + 소유한 자리 가격 — Code.gs assets_와 같은 계산 */
+function seatValues() { const sv = {}; S.d.seats.forEach(s => { if (s.ownerId) sv[s.ownerId] = (sv[s.ownerId] || 0) + (Number(s.price) || 0); }); return sv; }
+function assetOf(u, sv) {
+  const stock = secValue(u, S.d.market), seat = (sv || seatValues())[u.id] || 0;
+  return { bank: u.bank, cash: u.secCash, stock, seat, total: Math.round(u.bank + u.secCash + stock + seat) };
+}
+function assetRows() {
+  const sv = seatValues(), rows = S.d.users.filter(u => u.active).map(u => Object.assign({ u }, assetOf(u, sv)));
+  rows.sort((a, b) => b.total - a.total || byNum(a.u, b.u));
+  rows.forEach(r => { r.rank = 1 + rows.filter(x => x.total > r.total).length; r.tie = rows.filter(x => x.total === r.total).length > 1; });
+  return rows;
+}
+const medal = r => ['', '🥇', '🥈', '🥉'][r] || '';
+function hold(u, idx, m) { const units = u[idx + 'Units'] || 0, cost = u[idx + 'Cost'] || 0, price = m[idx], val = units * price; return { units, cost, price, val, pl: val - cost, pct: cost ? (val - cost) / cost * 100 : 0 }; }
+function acctNo(u) { return `${S.d.settings.accountPrefix}-${String(u.number || 0).padStart(2, '0')}-${String(u.id).slice(0, 6).toUpperCase()}`; }
+function schedParts(sc) { sc = String(sc || 'none'); const i = sc.indexOf(':'); return { f: i < 0 ? sc : sc.slice(0, i), v: i < 0 ? '' : sc.slice(i + 1) }; }
+function schedText(sc) {
+  const { f, v } = schedParts(sc);
+  return { none: '자동 안 함', manual: '수동(버튼)', payday: '급여일마다', daily: '평일 매일', weekly: `매주 ${DAYS[+v] || ''}요일`, monthly: `매월 ${v}일`, date: `${v} 하루` }[f] || sc;
+}
+function periodWord(sc) { return { weekly: '주', monthly: '월', daily: '일' }[schedParts(sc).f] || '회'; }
+function suggestInflation(st) { return Math.max(0, r2(2 - (Number(st.baseSavingsRate) - 1) * 0.5)); }
+function spark(hist) {
+  if (!hist || hist.length < 2) return '<small class="muted">기록이 2번 이상 쌓이면 그래프가 나타나요.</small>';
+  const vs = hist.map(h => h.v), mn = Math.min(...vs), mx = Math.max(...vs), w = 240, h = 60;
+  const pts = vs.map((v, i) => `${(i / (vs.length - 1) * w).toFixed(1)},${(h - ((v - mn) / (mx - mn || 1)) * (h - 10) - 5).toFixed(1)}`).join(' ');
+  return `<svg viewBox="0 0 ${w} ${h}" class="spark" preserveAspectRatio="none"><polyline points="${pts}" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>`;
+}
+const empty = m => `<div class="empty">🫧 ${m}</div>`;
+const card = (body, cls = '') => `<section class="card ${cls}">${body}</section>`;
+const fld = (label, inner, hint = '') => `<label class="fld"><span>${label}</span>${inner}${hint ? `<em>${hint}</em>` : ''}</label>`;
+const inp = (id, v = '', type = 'text', attrs = '') => `<input class="in" id="${id}" type="${type}" value="${esc(v)}" ${attrs}>`;
+const sel = (id, opts, cur, attrs = '') => `<select class="in" id="${id}" ${attrs}>${opts.map(([v, l]) => `<option value="${esc(v)}" ${String(v) === String(cur) ? 'selected' : ''}>${esc(l)}</option>`).join('')}</select>`;
+const tog = (id, on, label) => `<label class="tog"><input type="checkbox" id="${id}" ${on ? 'checked' : ''}><i></i><span>${label}</span></label>`;
+const val = id => { const el = document.getElementById(id); return el ? el.value : ''; };
+const chk = id => { const el = document.getElementById(id); return !!(el && el.checked); };
+
+function txIcon(t) {
+  const m = { '급여':'💼','세금':'🏛️','이자':'💹','상점':'🛒','벌금':'🚨','국가 지급':'🏛️','기업 지급':'🏢','경매':'🔨','이체':'💸','부동산':'🪑','임대료':'🏠','계좌 이동':'🔄','교사 조정':'🧑‍🏫','보유 조정':'🧑‍🏫' };
+  if (m[t]) return m[t];
+  if (/매수/.test(t)) return '📥'; if (/매도/.test(t)) return '📤';
+  return '🧾';
+}
+function txList(rows, o = {}) {
+  if (!rows.length) return empty('거래 내역이 없어요.');
+  return `<ul class="txl">${rows.map(t => `<li><div class="tx-ic">${txIcon(t.type)}</div><div class="tx-m"><b>${esc(t.type)}${o.user ? ` · ${esc(uname(t.userId))}` : ''}</b><small>${esc(t.memo)}${t.memo ? ' · ' : ''}${dt(t.ts)}</small></div><div class="tx-a">${signed(t.amount, o.mode)}<small>잔액 ${fmt(t.balance)}</small></div></li>`).join('')}</ul>`;
+}
+
+/* ---------- 서버 통신 ---------- */
+/* [PWA] 예전: google.script.run.api(token, action, args)
+         지금: 앱스크립트 웹앱 주소로 fetch POST (PWA.gs의 doPost가 같은 api()를 실행)
+   Content-Type을 text/plain으로 보내야 브라우저의 CORS 사전 확인 없이 바로 전달돼요. */
+const API_OK = /^https:\/\/script\.google\.com\/(a\/macros\/[^/]+|macros)\/s\/[\w-]+\/exec$/.test(API_URL);
+async function api(action, args) {
+  if (!API_OK) throw new Error('index.html 맨 아래 쪽 API_URL에 앱스크립트 웹앱 주소(/exec)를 넣어 주세요.');
+  if (!navigator.onLine) throw new Error('📡 인터넷에 연결되어 있지 않아요. 연결을 확인해 주세요.');
+  const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 60000);
+  let res;
+  try {
+    res = await fetch(API_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({ token: S.token, action, args: args || {} }),
+      redirect: 'follow',
+      signal: ctl.signal
+    });
+  } catch (e) {
+    throw new Error(e && e.name === 'AbortError' ? '서버 응답이 너무 늦어요. 잠시 후 다시 시도해 주세요.' : '서버에 연결하지 못했어요. 인터넷 연결을 확인해 주세요.');
+  } finally { clearTimeout(timer); }
+  if (!res.ok) throw new Error(`서버 오류가 났어요. (${res.status})`);
+  const txt = await res.text();
+  let r;
+  try { r = JSON.parse(txt); }
+  catch (e) { throw new Error('서버 응답을 읽지 못했어요. 앱스크립트에 PWA.gs를 넣고 “모든 사용자” 권한으로 새 버전을 배포했는지 확인해 주세요.'); }
+  if (r.error) { if (r.auth && S.token) logout(true); throw new Error(r.error); }
+  return r.data;
+}
+let loadN = 0;
+function loading(on) { loadN = Math.max(0, loadN + (on ? 1 : -1)); $('#loading').classList.toggle('show', loadN > 0); }
+async function act(action, args) {
+  loading(true);
+  try {
+    const r = await api(action, args);
+    if (r && r.data) S.d = r.data;
+    render();
+    if (r && r.msg) toast(r.msg, 'ok');
+    return r;
+  } finally { loading(false); }
+}
+async function run(action, args) { try { return await act(action, args); } catch (e) { toast(e.message, 'err', 4500); } }
+// 관리자 계정 변경: 현재 비밀번호 확인 + 새 비밀번호 두 번 입력
+function saveAdmin() {
+  const oldPw = val('s-aold'), pw = val('s-apw');
+  if (!oldPw) { toast('현재 비밀번호를 입력하세요.', 'err'); $('#s-aold').focus(); return; }
+  if (pw !== val('s-apw2')) { toast('새 비밀번호와 확인이 서로 달라요.', 'err'); $('#s-apw2').focus(); return; }
+  run('tSetAdmin', { id: val('s-aid'), oldPw, pw });
+}
+function toast(msg, type = '', ms = 3000) {
+  const el = document.createElement('div');
+  el.className = 't ' + type; el.textContent = msg;
+  $('#toast').appendChild(el);
+  setTimeout(() => el.remove(), ms);
+}
+function modal(title, body, btns = [], opts = {}) {
+  S.onClose = null;
+  const root = $('#modal');
+  root.innerHTML = `<div class="mbox ${opts.wide ? 'wide' : ''}"><div class="mh"><h3>${title}</h3><button class="x" onclick="closeModal()" aria-label="닫기">✕</button></div><div class="mb">${body}</div><div class="mf"></div></div>`;
+  const f = root.querySelector('.mf');
+  btns.forEach(b => {
+    const el = document.createElement('button');
+    el.className = 'btn ' + (b.cls || ''); el.type = 'button'; el.textContent = b.label;
+    el.onclick = async () => {
+      if (!b.onClick) { closeModal(); return; }
+      el.disabled = true;
+      try { const r = await b.onClick(); if (r !== false) closeModal(); }
+      catch (e) { toast(e.message, 'err', 4500); }
+      el.disabled = false;
+    };
+    f.appendChild(el);
+  });
+  root.classList.add('show');
+  const first = root.querySelector('.mb input:not([type=checkbox]),.mb textarea');
+  if (first && window.innerWidth > 620) setTimeout(() => first.focus(), 50);
+}
+function closeModal() {
+  $('#modal').classList.remove('show');
+  $('#modal').innerHTML = '';
+  const f = S.onClose; S.onClose = null; if (f) f();
+  if (S.stale) { S.stale = false; render(); }
+}
+function confirmBox(msg, okLabel = '확인', danger = false) {
+  return new Promise(res => {
+    modal('확인', `<p style="margin:4px 0 8px">${msg}</p>`, [
+      { label: '취소', cls: 'ghost', onClick: () => res(false) },
+      { label: okLabel, cls: danger ? 'danger' : '', onClick: () => res(true) }
+    ]);
+    S.onClose = () => res(false);
+  });
+}
+
+/* ---------- 로그인 · 화면 전환 ---------- */
+function setLoginRole(r) {
+  S.loginRole = r;
+  document.querySelectorAll('.seg button').forEach(b => b.classList.toggle('on', b.dataset.r === r));
+  $('#lg-help').textContent = r === 'teacher' ? '처음 아이디 teacher / 비밀번호 1234 (로그인 후 꼭 바꾸세요)' : '학생 계정은 선생님이 만들어 줘요.';
+  $('#lg-err').textContent = '';
+}
+async function doLogin(e) {
+  e.preventDefault();
+  $('#lg-err').textContent = '';
+  loading(true);
+  try {
+    const r = await api('login', { role: S.loginRole, id: val('lg-id'), pw: val('lg-pw') });
+    S.token = r.token; S.role = r.role;
+    store.set('ce_token', r.token); store.set('ce_role', r.role);
+    S.d = await api(r.role === 'teacher' ? 'teacherData' : 'studentData');
+    $('#lg-pw').value = '';
+    enterApp();
+    if (r.defaultPw) toast('초기 비밀번호를 사용 중이에요. 설정 ⚙️에서 꼭 바꿔 주세요!', 'warn', 6000);
+  } catch (err) { $('#lg-err').textContent = err.message; }
+  finally { loading(false); }
+}
+function showLogin() { $('#app').hidden = true; $('#login').hidden = false; showInstall(); }
+function enterApp() {
+  $('#login').hidden = true; $('#app').hidden = false;
+  S.page = S.role === 'teacher' ? 'dash' : 'me'; S.sub = {};
+  render();
+}
+async function logout(silent) {
+  if (!silent && !(await confirmBox('로그아웃할까요?', '로그아웃'))) return;
+  S.token = null; S.d = null; S.role = null;
+  store.set('ce_token', null); store.set('ce_role', null);
+  document.body.classList.remove('side-open');
+  closeModal(); showLogin();
+  if (silent) toast('다시 로그인해 주세요.', 'warn');
+}
+function go(p) {
+  if (p !== 'avatar') S.sub.char = null;
+  if (p !== S.page) S.ckKeep = {};
+  S.page = p; toggleSide(false); render(); window.scrollTo(0, 0);
+}
+function toggleSide(force) {
+  const desk = window.innerWidth >= 1024, b = document.body;
+  if (desk) { if (force === false) return; b.classList.toggle('side-closed'); }
+  else b.classList.toggle('side-open', force === undefined ? !b.classList.contains('side-open') : force);
+}
+function allNav() {
+  const n = NAV[S.role];
+  if (S.role !== 'teacher') return [...n.bottom, ...n.side];
+  // 교사 옆 메뉴: 대시보드·자산 순위를 맨 위에, 법위반은 기업 바로 다음에
+  const list = [...n.side.slice(0, 2), ...n.bottom, ...n.side.slice(2)];
+  const i = list.findIndex(x => x[0] === 'fine');
+  if (i >= 0) { const [f] = list.splice(i, 1); list.splice(list.findIndex(x => x[0] === 'shop') + 1, 0, f); }
+  return list;
+}
+
+function renderNav() {
+  const D = S.d, st = D.settings;
+  const badge = k => {
+    let c = 0;
+    if (S.role === 'teacher' && k === 'approve') c = D.approvals.filter(a => a.status === 'pending').length;
+    if (S.role === 'teacher' && k === 'fine') c = D.fines.filter(f => f.status === 'unpaid').length;
+    if (S.role === 'student' && k === 'me') c = D.fines.filter(f => f.status === 'unpaid').length;
+    if (S.role === 'student' && k === 'board') c = myTodo().length;
+    if (k === 'auction' && D.auctions.some(a => a.status === 'open')) return '<b class="badge dot">●</b>';
+    return c ? `<b class="badge">${c}</b>` : '';
+  };
+  const me = S.role === 'student' ? D.me : null;
+  $('#side').innerHTML = `<div class="brand"><div class="logo">${esc(st.currencyEmoji)}</div><div><b>${esc(st.className)}</b><small>${S.role === 'teacher' ? '🧑‍🏫 관리자 모드' : '🧒 국민(학생) 모드'}</small></div></div>
+    ${me ? `<div class="side-me">${avatar(me.character, 44)}<div><b>${esc(me.name)}</b><small>${D.myJail ? '🔒 감옥 · ' : ''}${esc(D.job ? D.job.name : '무직')} · ${fmt(me.bank)} ${esc(st.currencyName)}</small></div></div>` : ''}
+    <nav class="side-nav">${allNav().map(([k, ic, l]) => `<button class="sn ${S.page === k ? 'on' : ''}" onclick="go('${k}')"><span>${ic}</span>${l}${badge(k)}</button>`).join('')}</nav>
+    <button class="sn out" onclick="logout()"><span>🚪</span>로그아웃</button>`;
+  $('#bottom').className = NAV[S.role].bottom.length > 6 ? 'many' : '';
+  $('#bottom').innerHTML = NAV[S.role].bottom.map(([k, ic, l]) => `<button class="bn ${S.page === k ? 'on' : ''}" onclick="go('${k}')"><span class="bi">${ic}${badge(k)}</span><span class="bl">${l}</span></button>`).join('');
+  $('#topR').innerHTML = `<button class="icon-btn" title="새로고침" onclick="refresh(true)">⟳</button>` +
+    (S.role === 'teacher'
+      ? `<button class="icon-btn ${S.page === 'settings' ? 'on' : ''}" title="설정" onclick="go('settings')">⚙️</button>`
+      : `<button class="icon-btn ava-btn" title="캐릭터" onclick="go('avatar')">${avatar(me.character, 38)}</button>`);
+  const cur = allNav().find(x => x[0] === S.page);
+  $('#title').textContent = cur ? `${cur[1]} ${cur[2]}` : st.className;
+}
+function render() {
+  if (!S.d) return;
+  renderNav();
+  const pages = S.role === 'teacher' ? TP : SP;
+  if (!pages[S.page]) S.page = S.role === 'teacher' ? 'dash' : 'me';
+  const top = S.role === 'student' && FRZ_PAGES.includes(S.page) ? (jailNote() || freezeNote()) : ''; // 감옥 · 거래중지 안내
+  try { $('#main').innerHTML = `<div class="page">${top}${pages[S.page]()}</div>`; }
+  catch (e) { $('#main').innerHTML = card(`<b>화면을 그리는 중 오류가 났어요.</b><p class="muted">${esc(e.message)}</p>`); console.error(e); }
+  if (S.page === 'accounts' && S.sub.q) filterCards(S.sub.q);
+}
+function canRender() {
+  if ($('#modal').classList.contains('show')) return false;
+  if ((NO_AUTO[S.role] || []).includes(S.page)) return false;
+  const a = document.activeElement;
+  if (a && $('#main').contains(a) && /INPUT|TEXTAREA|SELECT/.test(a.tagName)) return false;
+  return true;
+}
+async function refresh(manual) {
+  if (S.busy || !S.token) return;
+  S.busy = true;
+  try {
+    const d = await api(S.role === 'teacher' ? 'teacherData' : 'studentData', manual ? {} : { v: S.d && S.d.v });
+    if (!d.same) {
+      S.d = d;
+      if (manual || canRender()) render();
+      else { renderNav(); S.stale = $('#modal').classList.contains('show'); }
+    }
+    if (manual) toast('최신 정보로 동기화했어요.', 'ok');
+  } catch (e) { if (manual) toast(e.message, 'err'); }
+  finally { S.busy = false; }
+}
+let tick = 0;
+setInterval(() => {
+  if (!S.token || !S.d || document.hidden || !navigator.onLine) return;
+  tick++;
+  const live = S.page === 'auction' && S.d.auctions.some(a => a.status === 'open');
+  // 평소 15초마다, 경매 진행 중에는 3초마다 변경 여부 확인(변경 없으면 서버가 시트를 읽지 않음)
+  if (live || tick % 5 === 0) refresh(false);
+}, 3000);
+
+/* 공통 위젯 */
+function pickStudents(id, selIds = []) {
+  const us = S.d.users.filter(u => u.active).sort(byNum);
+  if (!us.length) return empty('학생 계정이 없어요.');
+  return `<div class="pick" id="${id}"><label class="pick-all"><input type="checkbox" onchange="document.querySelectorAll('#${id} input[data-u]').forEach(c=>c.checked=this.checked)"> 전체 선택</label>
+    <div class="pick-grid">${us.map(u => `<label class="pick-i"><input type="checkbox" data-u="${u.id}" ${selIds.includes(u.id) ? 'checked' : ''}><span>${u.number ? u.number + '. ' : ''}${esc(u.name)}</span></label>`).join('')}</div></div>`;
+}
+function picked(id) { return [...document.querySelectorAll(`#${id} input[data-u]:checked`)].map(c => c.dataset.u); }
+
+/* 거래중지: 'auto' = 잔액 마이너스(0 이상이 되면 저절로 풀림) · 'teacher' = 선생님이 건 것(선생님이 풀 때까지) */
+function freezeOf(u) {
+  const D = S.d;
+  if (S.role !== 'teacher') return D.myFreeze || '';
+  return (D.frozen || {})[u.id] ? 'teacher' : (D.settings.autoFreeze && u.bank < 0 ? 'auto' : '');
+}
+function frzPill(u) { const f = freezeOf(u); return f ? ` <span class="pill red" title="${f === 'auto' ? '잔액 마이너스(자동)' : '선생님이 건 거래중지'}">🚫 거래중지</span>` : ''; }
+const FRZ_PAGES = ['me', 'bank', 'stock', 'auction', 'shop', 'seat'];
+/* 감옥: status 'active'이고 오늘이 start~until(마지막 날 포함) 사이인 기록. 학생 화면은 서버가 계산한 myJail */
+function md(ymd) { const p = String(ymd || '').split('-'); return p.length === 3 ? `${+p[1]}월 ${+p[2]}일` : esc(ymd); }
+function jailRows() { const t = S.d.today; return (S.d.jail || []).filter(j => j.status === 'active' && j.start <= t && j.until >= t); }
+function jailOf(u) {
+  if (S.role !== 'teacher') return S.d.myJail || null;
+  return jailRows().filter(j => j.userId === u.id).sort((a, b) => String(b.until).localeCompare(String(a.until)))[0] || null;
+}
+function jailPill(u) { const j = jailOf(u); return j ? ` <span class="pill red" title="${esc(j.reason)} · ${md(j.until)}까지">🔒 감옥</span>` : ''; }
+function daysLeft(until) { return Math.max(0, Math.round((Date.parse(until) - Date.parse(S.d.today)) / 864e5) + 1); }
+function jailNote() {
+  const j = S.d.myJail; if (!j) return '';
+  return `<div class="note bad frz-note"><b>🔒 감옥에 있어요 · ${md(j.until)}까지 (${daysLeft(j.until)}일 남음)</b> 사유: ${esc(j.reason)}<br>이 기간에는 직업이 정지되어 <b>급여가 들어오지 않고</b>, 상품 구매·이체·주식·경매·자리 거래·벌금 납부 같은 <b>모든 경제 활동</b>을 할 수 없어요.
+    <small>세금·임대료·이자는 원래대로 처리돼요. 기간이 끝나면 저절로 풀리고, 다음 급여부터 다시 받아요.</small></div>`;
+}
+function freezeNote() {
+  const f = S.d.myFreeze; if (!f) return '';
+  return `<div class="note bad frz-note"><b>🚫 거래중지 중이에요.</b> ${f === 'auto' ? `은행 잔액이 마이너스(${fmt(S.d.me.bank)})라서` : '선생님이 거래중지를 걸어서'} 상품 구매·경매 입찰·자리 사기/빌리기·친구 이체·주식 사기를 할 수 없어요.
+    <small>벌금은 지금도 낼 수 있고, 세금·임대료·자리세는 원래대로 빠져나가요. ${f === 'auto' ? '은행 잔액이 0 이상이 되면 저절로 풀려요.' : '선생님이 풀어 주시면 다시 이용할 수 있어요.'}</small></div>`;
+}
+function schedPicker(id, v, extra = []) {
+  const { f, v: x } = schedParts(v);
+  const freqs = [['none', '자동 안 함'], ['daily', '평일 매일'], ['weekly', '매주'], ['monthly', '매월'], ...extra];
+  return `<div class="sched" id="${id}">
+    <select class="in" data-f onchange="schedSync('${id}')">${freqs.map(([k, l]) => `<option value="${k}" ${k === f ? 'selected' : ''}>${l}</option>`).join('')}</select>
+    <select class="in" data-w ${f === 'weekly' ? '' : 'hidden'}>${[1, 2, 3, 4, 5, 6, 0].map(d => `<option value="${d}" ${f === 'weekly' && +x === d ? 'selected' : ''}>${DAYS[d]}요일</option>`).join('')}</select>
+    <select class="in" data-m ${f === 'monthly' ? '' : 'hidden'}>${Array.from({ length: 31 }, (_, k) => k + 1).map(d => `<option value="${d}" ${f === 'monthly' && +x === d ? 'selected' : ''}>${d}일</option>`).join('')}</select>
+    <input type="date" class="in" data-d value="${f === 'date' ? esc(x) : ''}" ${f === 'date' ? '' : 'hidden'}></div>`;
+}
+function schedSync(id) {
+  const el = document.getElementById(id), f = el.querySelector('[data-f]').value;
+  el.querySelector('[data-w]').hidden = f !== 'weekly';
+  el.querySelector('[data-m]').hidden = f !== 'monthly';
+  el.querySelector('[data-d]').hidden = f !== 'date';
+}
+function schedRead(id) {
+  const el = document.getElementById(id), f = el.querySelector('[data-f]').value;
+  if (f === 'weekly') return 'weekly:' + el.querySelector('[data-w]').value;
+  if (f === 'monthly') return 'monthly:' + el.querySelector('[data-m]').value;
+  if (f === 'date') { const d = el.querySelector('[data-d]').value; if (!d) throw new Error('날짜를 선택하세요.'); return 'date:' + d; }
+  return f;
+}
+function charEditor(c) {
+  c = ch(c); window._ce = Object.assign({}, c);
+  return `<div class="ce"><div class="ce-prev" id="ce-prev">${avatar(c, 110)}</div>
+    ${fld('별명', inp('ce-nick', c.nick || '', 'text', 'maxlength="20" placeholder="예) 저축왕"'))}
+    <div class="fld"><span>얼굴</span><div class="optgrid sm" data-ce="base">${BASES.map(b => `<button type="button" class="opt ${c.base === b ? 'on' : ''}" data-v="${b}" onclick="ceSet('base','${b}')">${b}</button>`).join('')}</div></div>
+    <div class="fld"><span>꾸미기</span><div class="optgrid sm" data-ce="acc">${ACCS.map(b => `<button type="button" class="opt ${c.acc === b ? 'on' : ''}" data-v="${b}" onclick="ceSet('acc','${b}')">${b || '✖'}</button>`).join('')}</div></div>
+    <div class="fld"><span>배경색</span><div class="optgrid sm" data-ce="bg">${BGS.map(b => `<button type="button" class="opt sw ${c.bg === b ? 'on' : ''}" data-v="${b}" style="background:${b}" onclick="ceSet('bg','${b}')"></button>`).join('')}</div></div></div>`;
+}
+function ceSet(k, v) {
+  window._ce[k] = v;
+  $('#ce-prev').innerHTML = avatar(window._ce, 110);
+  document.querySelectorAll(`[data-ce="${k}"] .opt`).forEach(b => b.classList.toggle('on', b.dataset.v === v));
+}
+function ceRead() { const c = Object.assign({}, window._ce); const n = document.getElementById('ce-nick'); if (n) c.nick = n.value; return c; }
+function seatLegend() {
+  return `<div class="legend"><span><i style="background:#ead7b5"></i>국가 소유</span><span><i style="background:#b2f2bb"></i>개인 소유</span>${S.role === 'student' ? '<span><i style="outline:3px solid var(--gold)"></i>내 자리</span><span><i style="outline:3px dashed var(--ok)"></i>내가 임대 중</span>' : ''}<span>💰 판매 중 · 🔑 임대 가능 · 🏠 임차인</span></div>`;
+}
+function seatMap(teacher) {
+  const seats = [...S.d.seats].sort((a, b) => a.row - b.row || a.col - b.col);
+  if (!seats.length) return card(empty(teacher ? '위에서 자리 배치를 만들어 주세요.' : '선생님이 아직 자리 배치를 만들지 않았어요.'));
+  const cols = Math.max(...seats.map(s => s.col));
+  const me = S.role === 'student' ? S.d.me.id : null;
+  return `<section class="card"><div class="seat-wrap"><div class="board-front">칠 판</div><div class="seatgrid" style="grid-template-columns:repeat(${cols},minmax(var(--seat-min),1fr))">${seats.map(s => {
+    const cls = [s.ownerId ? 'owned' : 'nation', me && s.ownerId === me ? 'mine' : '', me && s.tenantId === me ? 'tenant' : ''].join(' ');
+    const tag = s.forSale ? '💰' + fmt(s.ownerId ? s.salePrice : s.price) : s.forRent ? '🔑' + fmt(s.rent) : '';
+    return `<button class="seat ${cls}" style="grid-row:${s.row};grid-column:${s.col}" onclick="${teacher ? 'seatEdit' : 'seatView'}('${s.id}')"><b>${esc(s.label)}</b><small>${s.ownerId ? esc(uname(s.ownerId)) : '국가'}</small>${s.tenantId ? `<small>🏠 ${esc(uname(s.tenantId))}</small>` : ''}<em>${tag}</em></button>`;
+  }).join('')}</div></div></section>`;
+}
+function viewPost(id) {
+  const p = S.d.posts.find(x => x.id === id); if (!p) return;
+  modal(esc(p.title), `<div class="post-body">${esc(p.content)}</div><small class="muted">최종 수정 ${dt(p.updatedAt || p.ts)}</small>`, [{ label: '닫기' }], { wide: true });
+}
+/* 체크리스트 공통 */
+const CK = '__ck'; // 게시판 화면의 ‘체크리스트’ 탭
+function addDays(ymd, n) { const d = new Date(ymd + 'T00:00:00'); d.setDate(d.getDate() + n); return dayKey(d); }
+function dueInfo(due, done) {
+  if (!due) return { n: Infinity, cls: 'gray', t: '기한 없음' };
+  const dd = new Date(due + 'T00:00:00'), n = Math.round((dd - new Date(S.d.today + 'T00:00:00')) / 864e5);
+  const md = `${dd.getMonth() + 1}/${dd.getDate()}(${DAYS[dd.getDay()]})`;
+  if (done) return { n, cls: 'gray', t: `${md}까지` };
+  if (n < 0) return { n, cls: 'red', t: `⏰ 기한 지남 · ${md}` };
+  if (n === 0) return { n, cls: 'orange', t: '🔥 오늘까지' };
+  return { n, cls: n <= 2 ? 'orange' : '', t: `D-${n} · ${md}` };
+}
+const byDue = (a, b) => String(a.due || '9999').localeCompare(String(b.due || '9999')) || String(b.ts).localeCompare(String(a.ts));
+function ckList(arr) {
+  return `<ul class="ck-list">${arr.map(c => {
+    const di = dueInfo(c.due, c.done);
+    return `<li class="${c.done ? 'done' : di.n < 0 ? 'late' : ''}"><span class="ck-box">${c.done ? '✅' : '⬜'}</span><div><b>${esc(c.title)}</b>${c.desc ? `<small>${esc(c.desc)}</small>` : ''}</div><span class="pill ${c.done ? 'green' : di.cls}">${c.done ? '완료 ' + dt(c.doneAt).split(' ')[0] : di.t}</span></li>`;
+  }).join('')}</ul>`;
+}
+function myTodo() { return (S.d.checklists || []).filter(c => !c.done).sort(byDue); }
+// m.kospi·m.spx = 1주 가격(학급 화폐), m.kospiIdx·m.spxIdx = 실제 지수
+function marketCard(m) {
+  const cur = esc(S.d.settings.currencyName);
+  const row = (flag, name, idx) => `<div class="kv"><span>${flag} ${name}<small class="idx-sub">실제 지수 ${fmt(m[idx + 'Idx'], 2)}</small></span><b>1주 ${fmt(m[idx], 2)} <small>${cur}</small></b></div>`;
+  return `<div class="card-h">🌐 오늘의 주식 가격</div>
+    ${row('🇰🇷', '코스피', 'kospi')}${row('🇺🇸', 'S&amp;P500', 'spx')}
+    <small class="muted">1주 가격 = 실제 지수 ÷ ${m.div || 100} · ${dt(m.ts)} 기준 · 출처 ${esc(m.src)}<br>🔴 상승 · 🔵 하락 (우리나라 증권 앱 색깔)</small>`;
+}
+
+/* =====================================================
+   학생 화면
+   ===================================================== */
+function mySeat(uid) { return S.d.seats.find(s => s.tenantId === uid) || S.d.seats.find(s => s.ownerId === uid && !s.tenantId); }
+function ckPills(todo) {
+  const late = todo.filter(c => c.due && c.due < S.d.today).length, soon = todo.length - late;
+  if (!todo.length) return '<span class="pill green">모두 완료</span>';
+  return `${late ? `<span class="pill red">기한 지남 ${late}개</span>` : ''}${soon ? `<span class="pill orange">남은 일 ${soon}개</span>` : ''}`;
+}
+function sChecklists() {
+  const L = S.d.checklists || [], todo = myTodo();
+  const done = L.filter(c => c.done).sort((a, b) => String(b.doneAt).localeCompare(String(a.doneAt)));
+  const pct = L.length ? Math.round(done.length / L.length * 100) : 0;
+  return `<div class="bento">
+    <section class="card c4"><div class="card-h">📊 나의 진행 상황 ${ckPills(todo)}</div>
+      <div class="meter"><i style="width:${pct}%"></i></div><small class="muted">${L.length}개 중 ${done.length}개 완료 · 선생님이 확인하면 체크돼요.</small></section>
+    <section class="card c2"><div class="card-h">📝 해야 할 일</div>${todo.length ? ckList(todo) : empty(L.length ? '모두 끝냈어요! 🎉' : '아직 체크리스트가 없어요.')}</section>
+    <section class="card c2"><div class="card-h">✅ 끝낸 일</div>${done.length ? ckList(done.slice(0, 20)) + (done.length > 20 ? `<details><summary>이전 ${done.length - 20}개 더 보기</summary>${ckList(done.slice(20))}</details>` : '') : empty('아직 없어요.')}</section>
+  </div>`;
+}
+const SP = {
+  me() {
+    const D = S.d, u = D.me, st = D.settings, r = D.rates, c = ch(u.character);
+    const a = assetOf(u), total = a.total, pi = Number(st.priceIndex) || 100, rk = D.myRank;
+    const unpaid = D.fines.filter(f => f.status === 'unpaid'), paid = D.fines.filter(f => f.status === 'paid').slice(0, 3);
+    const month = (D.today || '').slice(0, 7);
+    const taxMonth = sum(D.taxLog.filter(t => dayKey(t.ts).startsWith(month)), t => t.amount), taxAll = sum(D.taxLog, t => t.amount);
+    const seat = mySeat(u.id), owned = D.seats.filter(s => s.ownerId === u.id);
+    const todo = myTodo(), lateN = todo.filter(x => x.due && x.due < D.today).length, jl = D.myJail;
+    return `<div class="bento">
+      <section class="card c2 ck-home ${lateN ? 'alert' : ''}">
+        <div class="card-h">✅ 나의 체크리스트 ${ckPills(todo)}<button class="btn sm ghost" onclick="S.sub.board=CK;go('board')">전체 보기</button></div>
+        ${todo.length ? ckList(todo.slice(0, 4)) + (todo.length > 4 ? `<small class="muted">외 ${todo.length - 4}개가 더 있어요.</small>` : '') : empty((D.checklists || []).length ? '해야 할 일을 모두 끝냈어요! 🎉' : '아직 체크리스트가 없어요.')}
+      </section>
+      <section class="card hero c2 r2">
+        ${avatar(c, 132)}
+        <h2>${esc(u.name)} ${c.nick ? `<small>“${esc(c.nick)}”</small>` : ''}</h2>
+        <div class="chips">${jl ? '<span class="chip red">🔒 감옥 중 · 직업 정지</span>' : ''}<span class="chip">💼 ${esc(D.job ? D.job.name : '무직')}</span>${D.job ? `<span class="chip">${D.job.employer === 'nation' ? '🏛️ 국가' : '🏢 ' + esc(D.job.employerName)} 채용</span>` : ''}<span class="chip">🧾 급여 ${fmt(D.job ? D.job.salary : 0)}</span>${u.number ? `<span class="chip">${u.number}번</span>` : ''}</div>
+        ${D.job && D.job.desc ? `<p class="muted" style="margin:0">${esc(D.job.desc)}</p>` : ''}
+        ${jl ? `<small>🔒 ${md(jl.until)}까지 급여가 들어오지 않아요.</small>` : ''}
+        <small>급여일: ${schedText(st.paySchedule)} · 소득세 ${st.incomeTaxRate}%</small>
+        <button class="btn ghost" onclick="go('avatar')">🎨 캐릭터 꾸미기</button>
+      </section>
+      <section class="card">
+        <div class="card-h">⭐ 나의 신용점수</div>
+        <div class="credit"><b>${fmt(u.credit, 1)}</b><span>${grade(u.credit)}</span></div>
+        <div class="meter"><i style="width:${Math.max(0, Math.min(100, u.credit / (st.creditMax || 100) * 100))}%"></i></div>
+        <div class="kv"><span>예금 이자율</span><b class="plus">${r.savings}%</b></div>
+        <div class="kv"><span>대출 이자율</span><b class="minus">${r.loan}%</b></div>
+        <small class="muted">과제를 기한 안에 내면 점수가 올라 이자를 더 받아요.</small>
+      </section>
+      <section class="card">
+        <div class="card-h">💰 나의 총자산</div>
+        <div class="big">${money(total)}</div>
+        <div class="kv"><span>🏦 은행</span><b class="${u.bank < 0 ? 'minus' : ''}">${fmt(u.bank)}</b></div>
+        <div class="kv"><span>📈 증권 (예수금+주식)</span><b>${fmt(a.cash + a.stock)}</b></div>
+        <div class="kv"><span>🪑 부동산 (자리)</span><b>${fmt(a.seat)}</b></div>
+        <div class="kv"><span>실질 가치</span><b>${fmt(total * 100 / pi)}</b></div>
+        <small class="muted">물가지수 ${pi} 기준으로 처음 물가로 환산한 값</small>
+      </section>
+      <section class="card rank-card">
+        <div class="card-h">🏆 나의 자산 순위</div>
+        ${rk ? `<div class="rank-big">${medal(rk.rank)}${rk.tie ? '<small>공동</small> ' : ''}${rk.rank}<small>위</small></div>
+          <small class="muted">우리 반 ${rk.of}명 중 · 상위 ${Math.max(1, Math.round(rk.rank / rk.of * 100))}%</small>` : empty('아직 순위가 없어요.')}
+        <small class="muted rank-note">은행 + 증권 + 부동산을 모두 더한 자산으로 매겨요. 친구들의 순위와 자산은 보이지 않아요.</small>
+      </section>
+      <section class="card c2">
+        <div class="card-h">🚨 법위반 · 벌금 고지서 <span class="pill ${unpaid.length ? 'red' : 'green'}">${unpaid.length ? unpaid.length + '건 미납' : '미납 없음'}</span></div>
+        ${unpaid.length ? `<ul class="list">${unpaid.map(f => `<li><div><b>${esc(f.reason)}</b><small>${dt(f.ts)} 고지</small></div><div class="row-r">${money(f.amount, 'minus')}<button class="btn sm danger" ${jl ? 'disabled title="감옥에 있는 동안은 낼 수 없어요"' : ''} onclick="payFine('${f.id}')">납부</button></div></li>`).join('')}</ul>${jl ? '<small class="muted">🔒 감옥에서 나오면 납부할 수 있어요.</small>' : ''}` : empty(jl ? '미납 벌금은 없어요.' : '규칙을 잘 지키고 있어요. 멋져요!')}
+        ${paid.length ? `<details><summary>최근 납부한 벌금</summary><ul class="list compact">${paid.map(f => `<li><span>${esc(f.reason)}</span><small>${dt(f.paidAt)}</small><b>${fmt(f.amount)}</b></li>`).join('')}</ul></details>` : ''}
+      </section>
+      <section class="card c2">
+        <div class="card-h">🏛️ 세금 부과 현황</div>
+        <div class="kv"><span>이번 달 낸 세금</span><b>${fmt(taxMonth)}</b></div>
+        <div class="kv"><span>지금까지 낸 세금</span><b>${fmt(taxAll)}</b></div>
+        ${D.taxLog.length ? `<ul class="list compact">${D.taxLog.slice(0, 6).map(t => `<li><span>${esc(t.name)}</span><small>${dt(t.ts)}</small><b class="minus">-${fmt(t.amount)}</b></li>`).join('')}</ul>` : empty('아직 낸 세금이 없어요.')}
+        <small class="muted">세금은 국가예산이 되어 우리 반 모두를 위해 쓰여요.</small>
+      </section>
+      <section class="card clickable" onclick="go('seat')">
+        <div class="card-h">🪑 내 자리</div>
+        <div class="big">${seat ? esc(seat.label) : '-'}</div>
+        <small class="muted">${seat ? (seat.tenantId === u.id ? `임대 중 (집주인 ${esc(uname(seat.ownerId))})` : '내 소유') : '지정석이 없어요'}${owned.length ? ` · 보유 ${owned.length}곳` : ''}</small>
+      </section>
+      <section class="card">
+        <div class="card-h">📊 물가와 화폐 가치</div>
+        <div class="kv"><span>물가지수</span><b>${pi}</b></div>
+        <div class="kv"><span>화폐 가치</span><b>${fmt(10000 / pi, 1)}</b></div>
+        ${spark(st.priceHistory)}
+      </section>
+      <section class="card c4">
+        <div class="card-h">🕘 신용점수 변동 기록</div>
+        ${D.creditLog.length ? `<ul class="list compact">${D.creditLog.map(l => `<li><span>${esc(l.reason)}</span><small>${dt(l.ts)}</small><b class="${l.delta > 0 ? 'plus' : 'minus'}">${l.delta > 0 ? '+' : ''}${l.delta} → ${fmt(l.after, 1)}</b></li>`).join('')}</ul>` : empty('아직 변동이 없어요.')}
+      </section>
+    </div>`;
+  },
+
+  bank() {
+    const D = S.d, u = D.me, st = D.settings, f = S.sub.txf || 'all';
+    let rows = D.tx.filter(t => t.account === 'bank');
+    const month = (D.today || '').slice(0, 7), mrows = rows.filter(t => dayKey(t.ts).startsWith(month));
+    if (f === 'in') rows = rows.filter(t => t.amount > 0);
+    if (f === 'out') rows = rows.filter(t => t.amount < 0);
+    const pend = D.approvals.filter(a => a.status === 'pending');
+    const r = D.rates;
+    return `<div class="bento">
+      <section class="card c2 flat">
+        <div class="bankcard"><div class="bc-row"><span class="bc-bank">🏦 ${esc(st.className)} 은행</span><span class="bc-chip"></span></div>
+          <div><div class="bc-label">입출금 통장 · 체크카드</div><div class="bc-bal">${fmt(u.bank)} <small>${esc(st.currencyName)}</small></div></div>
+          <div class="bc-row"><span class="bc-no">${acctNo(u)}</span><span>${esc(u.name)}</span></div></div>
+        <div class="btn-row"><button class="btn" ${D.myJail ? 'disabled title="감옥 중"' : ''} onclick="transferModal()">💸 이체하기</button><button class="btn ghost" ${D.myFreeze || D.myJail ? 'disabled' : ''} onclick="moveModal('toSec')">📈 증권계좌로 보내기</button></div>
+      </section>
+      <section class="card">
+        <div class="card-h">💹 나의 금리</div>
+        <div class="kv"><span>예금(저축) 이자</span><b class="plus">${r.savings}%</b></div>
+        <div class="kv"><span>대출(마이너스) 이자</span><b class="minus">${r.loan}%</b></div>
+        <small class="muted">${schedText(st.interestSchedule)} 잔액에 이자가 붙어요. ${u.bank < 0 ? '<b class="minus">지금 잔액이 마이너스라 대출 이자가 나가요!</b>' : ''}</small>
+      </section>
+      <section class="card">
+        <div class="card-h">🗓️ 이번 달</div>
+        <div class="kv"><span>들어온 돈</span><b class="plus">+${fmt(sum(mrows.filter(t => t.amount > 0), t => t.amount))}</b></div>
+        <div class="kv"><span>나간 돈</span><b class="minus">${fmt(sum(mrows.filter(t => t.amount < 0), t => t.amount))}</b></div>
+      </section>
+      ${pend.length ? `<section class="card c4"><div class="card-h">⏳ 선생님 결재 대기 중</div><ul class="list">${pend.map(a => `<li><div><b>${APPR[a.type] || a.type}</b><small>${a.fromId === u.id ? esc(uname(a.toId)) + '에게' : esc(uname(a.fromId)) + '이(가) 나에게'} · ${dt(a.ts)} ${a.memo ? '· ' + esc(a.memo) : ''}</small></div><div class="row-r">${money(a.amount)}${a.fromId === u.id ? `<button class="btn sm ghost" onclick="cancelAppr('${a.id}')">취소</button>` : ''}</div></li>`).join('')}</ul></section>` : ''}
+      <section class="card c4">
+        <div class="card-h">📒 거래 내역</div>
+        <div class="tabs">${[['all', '전체'], ['in', '입금'], ['out', '출금']].map(([k, l]) => `<button class="tab ${f === k ? 'on' : ''}" onclick="S.sub.txf='${k}';render()">${l}</button>`).join('')}</div>
+        ${txList(rows)}
+      </section>
+    </div>`;
+  },
+
+  stock() {
+    const D = S.d, u = D.me, m = D.market, k = hold(u, 'kospi', m), s = hold(u, 'spx', m);
+    const cost = k.cost + s.cost, v = k.val + s.val, pl = v - cost, pct = cost ? pl / cost * 100 : 0;
+    return `<div class="bento">
+      <section class="card c2 flat">
+        <div class="bankcard sec"><div class="bc-row"><span class="bc-bank">📈 ${esc(D.settings.className)} 증권</span><span class="bc-chip"></span></div>
+          <div><div class="bc-label">증권계좌 예수금 (투자 가능한 돈)</div><div class="bc-bal">${fmt(u.secCash)} <small>${esc(D.settings.currencyName)}</small></div></div>
+          <div class="bc-grid"><div><small>투자 원금</small><b>${fmt(cost)}</b></div><div><small>평가 금액</small><b>${fmt(v)}</b></div><div><small>투자 손익</small><b>${pl >= 0 ? '+' : ''}${fmt(pl)} (${fmt(pct, 1)}%)</b></div></div></div>
+        <div class="btn-row"><button class="btn" ${D.myJail ? 'disabled title="감옥 중"' : ''} onclick="moveModal('toBank')">🏦 은행으로 이체</button><button class="btn ghost" ${D.myFreeze || D.myJail ? 'disabled' : ''} onclick="moveModal('toSec')">은행에서 가져오기</button></div>
+      </section>
+      <section class="card c2">${marketCard(m)}<div class="note">1주 가격은 실제 지수를 ${m.div || 100}으로 나눈 값이에요. 지수가 1% 오르면 내 주식도 1% 오르고, 1% 내리면 1% 내려요. 오래 기다리는 것도 투자 전략이에요.</div></section>
+      ${idxCard('kospi', k, '🇰🇷')}
+      ${idxCard('spx', s, '🇺🇸')}
+      <section class="card c4"><div class="card-h">📒 증권 거래 내역</div>${txList(D.tx.filter(t => t.account === 'sec'), { mode: 'stock' })}</section>
+    </div>`;
+  },
+
+  auction() {
+    const D = S.d;
+    const open = D.auctions.filter(a => a.status === 'open'), ready = D.auctions.filter(a => a.status === 'ready');
+    const done = D.auctions.filter(a => a.status === 'closed' || a.status === 'unsold');
+    return `<div class="bento">
+      ${open.length ? open.map(auctionLive).join('') : card(empty('지금 진행 중인 경매가 없어요. 선생님이 경매를 열면 여기에 나타나요!'), 'c4')}
+      <section class="card c2"><div class="card-h">⏳ 곧 열릴 경매</div>${ready.length ? `<ul class="list">${ready.map(a => `<li><div><b>${esc(a.emoji)} ${esc(a.title)}</b><small>${esc(a.desc)}</small></div><span>시작가 ${fmt(a.startPrice)}</span></li>`).join('')}</ul>` : empty('예정된 경매가 없어요.')}</section>
+      <section class="card c2"><div class="card-h">🏁 지난 경매 결과</div>${done.length ? `<ul class="list">${done.map(a => `<li><div><b>${esc(a.emoji)} ${esc(a.title)}</b><small>${dt(a.closedAt)}</small></div><span>${a.status === 'closed' ? `${esc(uname(a.winnerId))} · ${fmt(a.finalPrice)}` : '유찰'}</span></li>`).join('')}</ul>` : empty('아직 없어요.')}</section>
+    </div>`;
+  },
+
+  board() {
+    const D = S.d, boards = [...D.boards].sort((a, b) => a.order - b.order);
+    let bid = S.sub.board; if (bid !== CK && !boards.find(b => b.id === bid)) bid = CK; S.sub.board = bid;
+    const left = myTodo().length;
+    const tabs = `<div class="tabs"><button class="tab ${bid === CK ? 'on' : ''}" onclick="S.sub.board=CK;render()">✅ 체크리스트${left ? `<b class="tab-n">${left}</b>` : ''}</button>${boards.map(x => `<button class="tab ${x.id === bid ? 'on' : ''}" onclick="S.sub.board='${x.id}';render()">${esc(x.icon)} ${esc(x.name)}</button>`).join('')}</div>`;
+    if (bid === CK) return tabs + sChecklists();
+    const b = boards.find(x => x.id === bid), posts = D.posts.filter(p => p.boardId === bid).sort(postSort);
+    return `${tabs}
+      ${b.desc ? `<p class="muted" style="margin:0 0 12px">${esc(b.desc)}</p>` : ''}
+      <div class="bento">${posts.length ? posts.map(p => `<section class="card c2 post" onclick="viewPost('${p.id}')"><div class="post-h">${p.pinned ? '<span class="pill">📌 고정</span>' : ''}<h3>${esc(p.title)}</h3></div><p class="clamp">${esc(p.content)}</p><small class="muted">${dt(p.updatedAt || p.ts)}</small></section>`).join('') : card(empty('글이 없어요.'), 'c4')}</div>`;
+  },
+
+  // 기업: 영업 중인 기업별로 상품을 나눠 보여 줌. 산 돈은 그 기업 예산이 됨
+  shop() {
+    const D = S.d, u = D.me, st = D.settings, frz = !!D.myFreeze, jl = !!D.myJail;
+    const groups = (D.companies || []).map(c => ({ c, ps: D.products.filter(p => p.companyId === c.id) })).filter(g => g.ps.length);
+    const cur = groups.some(g => g.c.id === S.sub.coF) ? S.sub.coF : '';
+    const shown = cur ? groups.filter(g => g.c.id === cur) : groups;
+    const prod = p => `<section class="card product ${p.stock === 0 ? 'soldout' : ''}"><div class="p-em">${esc(p.emoji)}</div><h3>${esc(p.name)}</h3><p class="muted">${esc(p.desc)}</p><div>${money(p.price)}</div><small class="muted">${p.stock < 0 ? '재고 넉넉' : p.stock === 0 ? '품절' : '남은 수량 ' + p.stock}</small><button class="btn" ${p.stock === 0 || frz || jl ? 'disabled' : ''} onclick="buyModal('${p.id}')">${jl ? '🔒 감옥 중' : frz ? '🚫 거래중지' : '구매하기'}</button></section>`;
+    return `<div class="shop-top" style="margin-bottom:16px"><div><b>🏢 ${esc(st.className)} 기업</b><small>체크카드 결제 · 산 돈은 그 기업의 예산이 돼요</small></div><div class="big">${fmt(u.bank)} <small style="color:#ffe066">${esc(st.currencyName)}</small></div></div>
+      ${groups.length > 1 ? `<div class="tabs"><button class="tab ${cur ? '' : 'on'}" onclick="S.sub.coF='';render()">전체</button>${groups.map(g => `<button class="tab ${cur === g.c.id ? 'on' : ''}" onclick="S.sub.coF='${g.c.id}';render()">${esc(g.c.emoji)} ${esc(g.c.name)}</button>`).join('')}</div>` : ''}
+      ${shown.length ? shown.map(g => `<div class="co-h"><b>${esc(g.c.emoji)} ${esc(g.c.name)}</b>${g.c.desc ? `<small class="muted">${esc(g.c.desc)}</small>` : ''}</div><div class="pgrid">${g.ps.map(prod).join('')}</div>`).join('') : card(empty('아직 파는 상품이 없어요.'))}
+      ${card(`<div class="card-h">🧾 나의 구매 내역</div>${txList(D.tx.filter(t => t.type === '상점'))}`)}`;
+  },
+
+  seat() {
+    const D = S.d, u = D.me, owned = D.seats.filter(s => s.ownerId === u.id), seat = mySeat(u.id);
+    return `${seatMap(false)}${seatLegend()}
+      <div class="bento">
+        <section class="card c2"><div class="card-h">🏠 나의 부동산</div>
+          <div class="kv"><span>내가 앉는 자리</span><b>${seat ? esc(seat.label) : '없음'}</b></div>
+          ${owned.length ? `<ul class="list">${owned.map(s => `<li><div><b>${esc(s.label)}</b><small>공시가 ${fmt(s.price)}${s.tenantId ? ` · 임차인 ${esc(uname(s.tenantId))}(${fmt(s.rent)}/급여일)` : ''}</small></div><button class="btn sm ghost" onclick="seatView('${s.id}')">관리</button></li>`).join('')}</ul>` : empty('소유한 자리가 없어요.')}
+        </section>
+        <section class="card c2"><div class="card-h">📘 부동산 규칙</div>
+          <ul class="list compact"><li>국가 소유 자리는 공시 가격에 바로 살 수 있어요.</li><li>친구 자리를 사거나 빌릴 때는 선생님 승인이 필요해요.</li><li>임대료는 급여일마다 자동으로 집주인에게 보내져요.</li><li>물가가 오르면 자리 공시 가격도 올라요.</li></ul>
+        </section>
+      </div>`;
+  },
+
+  avatar() {
+    const c = S.sub.char || ch(S.d.me.character);
+    return `<div class="bento"><section class="card c4">${charEditor(c)}<div class="btn-row"><button class="btn" onclick="saveChar()">💾 저장하기</button><button class="btn ghost" onclick="go('me')">취소</button></div></section></div>`;
+  }
+};
+function idxCard(idx, h, flag) {
+  const c = h.pl > 0 ? 'up' : h.pl < 0 ? 'down' : '';
+  return `<section class="card c2"><div class="card-h">${flag} ${IDX[idx]}<span class="pill">1주 ${fmt(h.price, 2)} ${esc(S.d.settings.currencyName)}</span></div>
+    <div class="big ${c}">${fmt(h.val)} <small>평가금액</small></div>
+    <div class="kv"><span>보유 주식</span><b>${fmt(h.units, 4)}주</b></div>
+    <div class="kv"><span>투자 원금</span><b>${fmt(h.cost)}</b></div>
+    <div class="kv"><span>손익</span><b class="${c}">${h.pl > 0 ? '+' : ''}${fmt(h.pl)} (${fmt(h.pct, 2)}%)</b></div>
+    <div class="btn-row"><button class="btn up-btn" ${S.d.myJail ? 'disabled title="감옥 중"' : S.d.myFreeze ? 'disabled title="거래중지 중"' : ''} onclick="tradeModal('${idx}',true)">매수</button><button class="btn down-btn" ${h.units > 0 && !S.d.myJail ? '' : 'disabled'} onclick="tradeModal('${idx}',false)">매도</button></div></section>`;
+}
+function auctionLive(a) {
+  const me = S.d.me, min = minBid(a), lead = a.leaderId === me.id;
+  return `<section class="card c4 auction-live"><div class="au-em">${esc(a.emoji)}</div><div class="au-body">
+    <div class="card-h">${esc(a.title)} <span class="pill red">🔴 진행 중</span></div><p class="muted" style="margin:0">${esc(a.desc)}</p>
+    <div class="au-stats"><div><small>현재 최고가</small><b>${a.leaderId ? fmt(a.currentPrice) : '-'}</b></div><div><small>최고 입찰자</small><b>${a.leaderId ? esc(uname(a.leaderId)) + (lead ? ' (나)' : '') : '없음'}</b></div><div><small>선생님 호가</small><b>${fmt(a.askPrice)}</b></div><div><small>최소 입찰가</small><b>${fmt(min)}</b></div></div>
+    ${lead ? `<div class="note ok">🎉 지금 내가 최고 입찰자예요! 선생님이 마감하면 낙찰돼요.</div>` : S.d.myJail ? `<div class="note bad">🔒 감옥에 있어서 입찰할 수 없어요.</div>` : S.d.myFreeze ? `<div class="note bad">🚫 거래중지 중이라 입찰할 수 없어요.</div>` : `<div class="bid-row"><input class="in" id="bid-${a.id}" type="number" min="${min}" value="${min}" inputmode="numeric"><button class="btn" onclick="bid('${a.id}')">🔨 입찰</button></div><small class="muted">내 잔액 ${fmt(me.bank)} · 잔액보다 높게 입찰할 수 없어요.</small>`}
+  </div></section>`;
+}
+function minBid(a) { return a.leaderId ? Math.max(a.askPrice, a.currentPrice + a.increment) : Math.max(a.askPrice, a.startPrice); }
+function bid(id) { run('sBid', { auctionId: id, amount: val('bid-' + id) }); }
+async function payFine(id) {
+  const f = S.d.fines.find(x => x.id === id), bank = S.d.me.bank, after = bank - f.amount;
+  // 벌금은 잔액이 모자라거나 거래중지 중이어도 낼 수 있음(모자라면 잔액이 마이너스가 됨)
+  const warn = after < 0 ? `<br><small class="minus">지금 잔액 ${fmt(bank)}에서 납부하면 은행 잔액이 <b>${fmt(after)}</b>(마이너스)가 돼요. 그래도 벌금은 낼 수 있어요.</small>` : '';
+  if (await confirmBox(`벌금 “${esc(f.reason)}” ${fmt(f.amount)} ${esc(S.d.settings.currencyName)}을 납부할까요?${warn}`, '납부')) run('sPayFine', { id });
+}
+async function cancelAppr(id) { if (await confirmBox('이 신청을 취소할까요?', '신청 취소')) run('sCancelApproval', { id }); }
+function saveChar() { const c = ceRead(); S.sub.char = c; run('sSaveCharacter', { character: c }).then(r => { if (r) S.sub.char = null; }); }
+function transferModal() {
+  const D = S.d, st = D.settings, opts = [['nation', '🏛️ 국가(선생님)']], frz = !!D.myFreeze;
+  if (D.myJail) return toast('🔒 감옥에 있는 동안은 이체할 수 없어요.', 'err');
+  if (!frz) (D.companies || []).forEach(c => opts.push(['co:' + c.id, `${c.emoji} ${c.name} (기업)`]));
+  if (st.allowStudentTransfer && !frz) D.classmates.filter(c => c.id !== D.me.id).sort(byNum).forEach(c => opts.push([c.id, `${c.number ? c.number + '. ' : ''}${c.name}`]));
+  modal('💸 이체하기', `${fld('받는 사람', sel('tr-to', opts, 'nation'))}${fld('보낼 금액', inp('tr-amt', '', 'number', 'min="1" inputmode="numeric"'), '내 잔액: ' + fmt(D.me.bank))}${fld('메모', inp('tr-memo', '', 'text', 'maxlength="60" placeholder="예) 빌린 돈 갚기"'))}
+    ${frz ? '<div class="note bad">🚫 거래중지 중이라 친구나 기업에는 보낼 수 없어요. 국가(선생님)에게는 보낼 수 있어요.</div>' : '<div class="note">👀 친구에게 보내는 돈은 <b>선생님 승인 후</b> 보내져요. 국가·기업으로 보내는 돈은 바로 보내져요.</div>'}`,
+    [{ label: '취소', cls: 'ghost' }, { label: '보내기', onClick: () => act('sTransfer', { to: val('tr-to'), amount: val('tr-amt'), memo: val('tr-memo') }) }]);
+}
+function moveModal(dir) {
+  const u = S.d.me, toSec = dir === 'toSec', max = Math.floor(toSec ? u.bank : u.secCash);
+  modal(toSec ? '🏦 → 📈 증권계좌로 보내기' : '📈 → 🏦 은행으로 보내기',
+    `${fld('금액', `<div class="stepper">${inp('mv-amt', '', 'number', 'min="1" inputmode="numeric"')}<button type="button" class="btn sm ghost" onclick="document.getElementById('mv-amt').value=${Math.max(0, max)}">전액</button></div>`, (toSec ? '은행 잔액 ' : '증권 예수금 ') + fmt(max))}<div class="note">내 계좌끼리는 승인 없이 바로 옮겨져요.</div>`,
+    [{ label: '취소', cls: 'ghost' }, { label: '보내기', onClick: () => act('sMove', { dir, amount: val('mv-amt') }) }]);
+}
+// 주식 수(정수)로 사고팔기. 금액 = 주식 수 × 1주 가격(소수점 반올림)
+function tradeModal(idx, buy) {
+  const u = S.d.me, m = S.d.market, h = hold(u, idx, m), price = m[idx], cur = esc(S.d.settings.currencyName);
+  const max = buy ? Math.max(0, Math.floor(u.secCash / price)) : Math.floor(h.units + 1e-9);
+  window._tr = { buy, price, units: h.units, cost: h.cost, cash: u.secCash, max, cur };
+  modal(`${buy ? '📥 사기' : '📤 팔기'} · ${IDX[idx]}`,
+    `<div class="kv"><span>1주 가격</span><b>${fmt(price, 2)} ${cur}</b></div>
+     <div class="kv"><span>${buy ? '증권 예수금' : '가진 주식'}</span><b>${buy ? `${fmt(u.secCash)} ${cur}` : `${fmt(h.units, 4)}주 (평가 ${fmt(h.val)})`}</b></div>
+     ${fld(buy ? '살 주식 수' : '팔 주식 수', `<div class="stepper"><button type="button" class="btn sm ghost" onclick="trStep(-1)" aria-label="1주 빼기">−</button>${inp('tr-q', max >= 1 ? 1 : '', 'number', 'min="1" step="1" inputmode="numeric" oninput="trCalc()"')}<button type="button" class="btn sm ghost" onclick="trStep(1)" aria-label="1주 더하기">＋</button><button type="button" class="btn sm ghost" onclick="trStep(0)">최대</button></div>`, buy ? (max >= 1 ? `지금 예수금으로 최대 ${max}주까지 살 수 있어요.` : '예수금이 1주 가격보다 적어요. 은행에서 먼저 옮겨 주세요.') : `최대 ${max}주`)}
+     ${buy ? '' : `<label class="tog"><input type="checkbox" id="tr-all" onchange="trCalc()"><i></i><span>전부 팔기 (${fmt(h.units, 4)}주)</span></label>`}
+     <div class="tr-sum" id="tr-sum"></div>
+     <div class="note">${buy ? '증권계좌 예수금으로 삽니다. 예수금이 부족하면 먼저 은행에서 옮겨 주세요.' : '판 돈은 증권계좌 예수금으로 들어가요. 은행으로 옮겨야 기업 상품을 살 수 있어요.'}</div>`,
+    [{ label: '취소', cls: 'ghost' }, { label: buy ? '사기' : '팔기', cls: buy ? 'up-btn' : 'down-btn', onClick: () => {
+      const all = !buy && chk('tr-all'), q = Number(val('tr-q'));
+      if (!all && !(q >= 1 && Number.isInteger(q))) throw new Error(`${buy ? '살' : '팔'} 주식 수를 1주 이상으로 입력하세요.`);
+      return buy ? act('sBuyIndex', { idx, qty: q }) : act('sSellIndex', { idx, qty: all ? '' : q, all });
+    } }]);
+  trCalc();
+}
+function trStep(d) {
+  const t = window._tr, el = document.getElementById('tr-q'); if (!el) return;
+  const all = document.getElementById('tr-all'); if (all) all.checked = false;
+  el.value = d === 0 ? t.max : Math.max(1, (Math.floor(Number(el.value)) || 0) + d);
+  trCalc();
+}
+function trCalc() {
+  const t = window._tr, box = document.getElementById('tr-sum'), el = document.getElementById('tr-q'); if (!box || !el) return;
+  const all = !t.buy && chk('tr-all');
+  el.disabled = all;
+  const q = all ? t.units : Math.floor(Number(el.value)) || 0;
+  if (!q) { box.innerHTML = ''; return; }
+  const amt = Math.round(q * t.price), qs = `${fmt(q, 4)}주 × ${fmt(t.price, 2)}`;
+  if (t.buy) {
+    const over = amt > t.cash;
+    box.innerHTML = `<div class="kv"><span>${qs}</span><b class="${over ? 'minus' : ''}">${fmt(amt)} ${t.cur}</b></div>${over ? `<small class="minus">예수금이 ${fmt(amt - t.cash)} 부족해요.</small>` : `<small class="muted">사고 나면 예수금 ${fmt(t.cash - amt)} ${t.cur}</small>`}`;
+  } else {
+    const over = q > t.units + 1e-9, pl = amt - (t.units ? t.cost * Math.min(q, t.units) / t.units : 0);
+    box.innerHTML = `<div class="kv"><span>${qs}</span><b>${fmt(amt)} ${t.cur} 받기</b></div>${over ? `<small class="minus">가진 주식(${fmt(t.units, 4)}주)보다 많아요.</small>` : `<small class="${pl >= 0 ? 'up' : 'down'}">예상 손익 ${pl >= 0 ? '+' : ''}${fmt(pl)} ${t.cur}</small>`}`;
+  }
+}
+function buyModal(id) {
+  const p = S.d.products.find(x => x.id === id), u = S.d.me;
+  modal(`${esc(p.emoji)} ${esc(p.name)}`,
+    `${fld('수량', `<div class="stepper"><button class="btn sm ghost" type="button" onclick="step('by-q',-1)">−</button>${inp('by-q', '1', 'number', 'min="1" max="99"')}<button class="btn sm ghost" type="button" onclick="step('by-q',1)">＋</button></div>`)}
+     <div class="kv"><span>가격</span><b>${fmt(p.price)}</b></div><div class="kv"><span>내 잔액</span><b>${fmt(u.bank)}</b></div>
+     <div class="note">💳 결제하면 바로 계좌에서 빠져나가요.</div>`,
+    [{ label: '취소', cls: 'ghost' }, { label: '💳 결제하기', onClick: () => act('sBuy', { productId: id, qty: val('by-q') }) }]);
+}
+function step(id, d) { const el = document.getElementById(id); el.value = Math.max(1, Math.min(99, (+el.value || 1) + d)); }
+function seatView(id) {
+  const s = S.d.seats.find(x => x.id === id), me = S.d.me.id;
+  let body = `<div class="kv"><span>소유자</span><b>${esc(s.ownerId ? uname(s.ownerId) : '국가')}</b></div><div class="kv"><span>공시 가격</span><b>${fmt(s.price)}</b></div>
+    ${s.tenantId ? `<div class="kv"><span>임차인</span><b>${esc(uname(s.tenantId))}</b></div>` : ''}${s.rent ? `<div class="kv"><span>임대료(급여일마다)</span><b>${fmt(s.rent)}</b></div>` : ''}`;
+  const btns = [{ label: '닫기', cls: 'ghost' }];
+  if (S.d.myJail) { // 감옥: 자리 사기·빌리기·팔기·임대 모두 금지
+    modal(`🪑 ${esc(s.label)} 자리`, body + '<div class="note bad">🔒 감옥에 있는 동안은 자리를 사고팔거나 빌릴 수 없어요.</div>', btns);
+    return;
+  }
+  if (s.ownerId === me) {
+    body += `<hr>${tog('st-sale', s.forSale, '팔려고 내놓기')}${fld('판매 가격', inp('st-sp', s.salePrice || s.price, 'number'))}
+      ${s.tenantId ? '<div class="note">임차인이 있어 새로 임대를 내놓을 수 없어요.</div>' : tog('st-rent', s.forRent, '임대 내놓기') + fld('임대료(급여일마다)', inp('st-rp', s.rent || '', 'number'))}`;
+    if (s.tenantId) btns.push({ label: '임대 종료', cls: 'danger', onClick: () => act('sSeatEndRent', { seatId: id }) });
+    btns.push({ label: '저장', onClick: () => act('sSeatSet', { seatId: id, forSale: chk('st-sale'), salePrice: val('st-sp'), forRent: chk('st-rent'), rent: val('st-rp') || s.rent }) });
+  } else {
+    if (s.tenantId === me) btns.push({ label: '임대 종료', cls: 'danger', onClick: () => act('sSeatEndRent', { seatId: id }) });
+    if (S.d.myFreeze && (s.forSale || (s.forRent && !s.tenantId && s.ownerId))) {
+      body += '<div class="note bad">🚫 거래중지 중이라 자리를 사거나 빌릴 수 없어요.</div>';
+    } else if (s.forSale) {
+      const price = s.ownerId ? s.salePrice : s.price;
+      body += `<div class="note">💰 판매 중: <b>${fmt(price)}</b> ${s.ownerId ? '(친구 소유 → 선생님 승인 후 거래)' : '(국가 소유 → 바로 구매)'}</div>`;
+      btns.push({ label: s.ownerId ? '구매 신청' : '바로 구매', onClick: () => act('sSeatBuy', { seatId: id }) });
+    }
+    if (!S.d.myFreeze && s.forRent && !s.tenantId && s.ownerId) {
+      body += `<div class="note">🔑 임대 가능: 급여일마다 ${fmt(s.rent)}</div>`;
+      btns.push({ label: '임대 신청', cls: 'ghost', onClick: () => act('sSeatRent', { seatId: id }) });
+    }
+  }
+  modal(`🪑 ${esc(s.label)} 자리`, body, btns);
+}
+
+/* =====================================================
+   교사(관리자) 화면
+   ===================================================== */
+function jobOf(u) { return S.d.jobs.find(j => j.id === u.jobId); }
+const TP = {
+  dash() {
+    const D = S.d, st = D.settings, us = D.users.filter(u => u.active), m = D.market;
+    const dep = sum(us, u => Math.max(0, u.bank)), loan = sum(us, u => Math.max(0, -u.bank)), sec = sum(us, u => u.secCash + secValue(u, m));
+    const pend = D.approvals.filter(a => a.status === 'pending').length, unpaid = D.fines.filter(f => f.status === 'unpaid');
+    const la = st.lastAuto || {};
+    const ckOpen = D.checklists.map(c => ({ c, s: ckStats(c) })).filter(x => x.s.left > 0);
+    const ckLate = sum(ckOpen.filter(x => x.c.due && x.c.due < D.today), x => x.s.left);
+    const top = assetRows().slice(0, 3);
+    const coBal = sum(D.companies, c => fundOf(c.id).balance), coSales = sum(D.companies, c => fundOf(c.id).byCat['수입: 판매']);
+    const coNeg = D.companies.filter(c => fundOf(c.id).balance < 0).length, jailN = us.filter(u => jailOf(u)).length;
+    return `<div class="bento">
+      <section class="card hero c2 r2">
+        <div class="lg-logo" style="margin:0">${esc(st.currencyEmoji)}</div>
+        <h2>${esc(st.className)}</h2><small>화폐: ${esc(st.currencyName)} · 물가지수 ${st.priceIndex}</small>
+        <div class="stats"><div><small>국민(학생)</small><b>${us.length}명</b></div><div><small>은행 예금 합계</small><b>${fmt(dep)}</b></div><div><small>증권 평가 합계</small><b>${fmt(sec)}</b></div><div><small>마이너스 통장</small><b>${us.filter(u => u.bank < 0).length}명 · ${fmt(loan)}</b></div><div class="clickable" onclick="go('bank')"><small>🚫 거래중지</small><b class="${us.some(u => freezeOf(u)) ? 'minus' : ''}">${us.filter(u => freezeOf(u)).length}명</b></div><div class="clickable" onclick="S.sub.fineTab='jail';go('fine')"><small>🔒 감옥</small><b class="${jailN ? 'minus' : ''}">${jailN}명</b></div></div>
+      </section>
+      <section class="card clickable" onclick="go('tax')"><div class="card-h">🏛️ 국가예산</div><div class="big">${money(D.funds.nation.balance, D.funds.nation.balance < 0 ? 'minus' : '')}</div><small class="muted">수입 ${fmt(D.funds.nation.income)} · 지출 ${fmt(D.funds.nation.expense)}</small></section>
+      <section class="card clickable" onclick="S.sub.shopTab='list';go('shop')"><div class="card-h">🏢 기업 예산</div><div class="big">${money(coBal)}</div><small class="muted">기업 ${D.companies.length}곳 · 총 매출 ${fmt(coSales)}${coNeg ? ` · <b class="minus">적자 ${coNeg}곳</b>` : ''}</small></section>
+      <section class="card clickable" onclick="go('approve')"><div class="card-h">✅ 결재 대기</div><div class="big ${pend ? 'minus' : ''}">${pend}<small> 건</small></div><small class="muted">친구 이체 · 자리 매매/임대</small></section>
+      <section class="card clickable" onclick="S.sub.fineTab='notice';go('fine')"><div class="card-h">🚨 미납 벌금</div><div class="big">${unpaid.length}<small> 건</small></div><small class="muted">합계 ${fmt(sum(unpaid, f => f.amount))}</small></section>
+      <section class="card clickable" onclick="S.sub.board=CK;go('board')"><div class="card-h">✅ 체크리스트</div><div class="big">${ckOpen.length}<small> 개 진행 중</small></div><small class="muted">${ckLate ? `기한 지났는데 안 한 학생 ${ckLate}명` : '기한 지난 미완료 없음'}</small></section>
+      <section class="card clickable" onclick="go('rank')"><div class="card-h">🏆 자산 순위</div>${top.length ? `<ul class="list compact rank-mini">${top.map(r => `<li><span>${medal(r.rank) || r.rank + '위'} ${esc(r.u.name)}</span><b>${fmt(r.total)}</b></li>`).join('')}</ul>` : empty('학생이 없어요.')}</section>
+      <section class="card c2"><div class="card-h">📅 정기 일정 <span class="pill ${D.trigger ? 'green' : 'red'}">자동 실행 ${D.trigger ? '켜짐' : '꺼짐'}</span></div>
+        <div class="kv"><span>💼 급여</span><b>${schedText(st.paySchedule)}</b></div>
+        <div class="kv"><span>💹 이자</span><b>${schedText(st.interestSchedule)}</b></div>
+        <div class="kv"><span>📊 물가 반영 (${st.inflationRate}%)</span><b>${schedText(st.inflationSchedule)}</b></div>
+        <div class="kv"><span>🏛️ 세금 규칙</span><b>${D.taxRules.filter(r => r.active).length}개</b></div>
+        ${la.date ? `<div class="note">최근 자동 처리(${esc(la.date)}): ${esc((la.log || []).join(' / '))}</div>` : ''}
+        ${D.trigger ? '' : '<div class="note">⚙️ 설정 → 자동 실행에서 켜면 정해진 날 자동으로 처리돼요.</div>'}
+      </section>
+      <section class="card c2"><div class="card-h">⚡ 빠른 실행</div>
+        <div class="btn-row wrap"><button class="btn" onclick="payrollModal()">💼 급여 지급</button><button class="btn ghost" onclick="quick('tInterest','이자 계산·지급')">💹 이자 지급</button><button class="btn ghost" onclick="quick('tInflation','물가 반영(' + ${Number(st.inflationRate)} + '%)')">📊 물가 반영</button><button class="btn ghost" onclick="quick('tRunNow','오늘 일정 즉시 실행')">📅 오늘 일정 실행</button><button class="btn ghost" onclick="adjustModal()">💰 지급/차감</button></div>
+      </section>
+      <section class="card c2">${marketCard(m)}<div class="btn-row"><button class="btn sm ghost" onclick="run('tRefreshMarket')">시세 새로고침</button></div></section>
+      <section class="card c2"><div class="card-h">📊 물가지수 변화</div><div class="big">${st.priceIndex}</div>${spark(st.priceHistory)}</section>
+      <section class="card c4"><div class="card-h">💳 최근 거래</div>${txList(D.tx.slice(0, 15), { user: true })}</section>
+    </div>`;
+  },
+
+  rank() {
+    const D = S.d, rows = assetRows(), n = rows.length;
+    if (!n) return card(empty('학생 계정을 추가하면 자산 순위가 나타나요.'));
+    const tot = sum(rows, r => r.total), max = Math.max(1, ...rows.map(r => r.total));
+    const mid = n % 2 ? rows[(n - 1) / 2].total : Math.round((rows[n / 2 - 1].total + rows[n / 2].total) / 2);
+    const cell = (v, cls = '') => `<td class="num ${cls}">${fmt(v)}</td>`;
+    return `<div class="bento">
+      <section class="card c4"><div class="card-h">🏆 학생 자산 순위 <span class="pill">교사만 볼 수 있어요</span></div>
+        <div class="stats-row"><div><small>학생 수</small><b>${n}명</b></div><div><small>자산 합계</small><b>${fmt(tot)}</b></div><div><small>평균</small><b>${fmt(tot / n)}</b></div><div><small>중간값</small><b>${fmt(mid)}</b></div><div><small>1위와 꼴찌 차이</small><b>${fmt(rows[0].total - rows[n - 1].total)}</b></div></div>
+        <small class="muted">자산 = 🏦 은행 잔액 + 📈 증권계좌(예수금 + 주식 평가금액) + 🪑 가진 자리 가격(현재 기준가). 주식은 지금 시세로 계산해요. 학생은 자기 순위만 볼 수 있어요.</small></section>
+      <section class="card c4"><div class="tbl-wrap"><table class="tbl rank-tbl"><thead><tr><th>순위</th><th>학생</th><th class="num">🏦 은행</th><th class="num">📈 예수금</th><th class="num">📈 주식 평가</th><th class="num">🪑 부동산</th><th class="num">💰 총자산</th><th></th></tr></thead><tbody>
+        ${rows.map(r => `<tr class="${r.rank <= 3 ? 'top' : ''}"><td class="rk">${medal(r.rank) || ''}<b>${r.tie ? '공동 ' : ''}${r.rank}</b></td><td><b>${r.u.number ? r.u.number + '. ' : ''}${esc(r.u.name)}</b></td>${cell(r.bank, r.bank < 0 ? 'minus' : '')}${cell(r.cash)}${cell(r.stock)}${cell(r.seat)}<td class="num"><b>${fmt(r.total)}</b><div class="rbar"><i style="width:${Math.max(0, r.total) / max * 100}%"></i></div></td><td><button class="btn sm ghost" onclick="userDetail('${r.u.id}')">상세</button></td></tr>`).join('')}
+      </tbody></table></div></section>
+    </div>`;
+  },
+
+  accounts() {
+    const D = S.d, us = [...D.users].sort(byNum);
+    return `<div class="toolbar"><input class="in search" placeholder="🔍 이름·아이디 검색" value="${esc(S.sub.q || '')}" oninput="S.sub.q=this.value;filterCards(this.value)"><button class="btn" onclick="userModal()">＋ 학생 추가</button><button class="btn ghost" onclick="bulkModal()">📋 여러 명 추가</button></div>
+      <div class="bento" id="ucards">${us.length ? us.map(userCard).join('') : card(empty('학생 계정을 추가해 주세요.'), 'c4')}</div>`;
+  },
+
+  credit() {
+    const D = S.d, st = D.settings, us = D.users.filter(u => u.active).sort(byNum);
+    return `<div class="bento">
+      <section class="card c2 r2"><div class="card-h">⭐ 신용점수 주기·깎기</div>
+        ${pickStudents('cr-pick')}
+        <div class="btn-row wrap">${(st.creditRules || []).map((r, i) => `<button class="btn sm ${r.delta > 0 ? '' : 'danger'}" onclick="creditRule(${i})">${esc(r.label)} (${r.delta > 0 ? '+' : ''}${r.delta})</button>`).join('')}</div>
+        <hr><div class="grid2">${fld('직접 점수', inp('cr-d', '', 'number', 'step="0.5" placeholder="예) 1 또는 -2"'))}${fld('사유', inp('cr-r', '', 'text', 'placeholder="예) 독서 과제 제출"'))}</div>
+        <button class="btn" onclick="creditCustom()">적용</button>
+        <p class="muted" style="font-size:13px">규칙 버튼은 설정 ⚙️에서 바꿀 수 있어요. 기준 ${st.creditStart}점보다 1점 높을 때마다 예금 +0.2%p·대출 −0.2%p, 1점 낮을 때마다 예금 −0.1%p·대출 +0.2%p.</p>
+      </section>
+      <section class="card c2"><div class="card-h">📋 신용점수 현황</div><div class="tbl-wrap"><table class="tbl"><thead><tr><th>학생</th><th>점수</th><th>등급</th><th>예금</th><th>대출</th></tr></thead><tbody>${us.map(u => { const r = rates(u.credit); return `<tr><td>${esc(u.name)}</td><td><b>${fmt(u.credit, 1)}</b></td><td>${grade(u.credit)}</td><td class="plus">${r.s}%</td><td class="minus">${r.l}%</td></tr>`; }).join('')}</tbody></table></div></section>
+      <section class="card c2"><div class="card-h">💼 직업과 급여 <button class="btn sm" onclick="jobModal()">＋ 직업</button></div>
+        ${D.jobs.length ? `<ul class="list">${[...D.jobs].sort((a, b) => (empOf(a) === 'nation' ? 0 : 1) - (empOf(b) === 'nation' ? 0 : 1)).map(j => `<li><div><b>${esc(j.name)}</b> <span class="pill ${empOf(j) === 'nation' ? '' : 'orange'}">${esc(empLabel(j))} 채용</span><small>${esc(j.desc)} · ${D.users.filter(u => u.jobId === j.id).length}명</small></div><div class="row-r">${money(j.salary)}<button class="btn sm ghost" onclick="jobModal('${j.id}')">수정</button><button class="btn sm danger" onclick="delJob('${j.id}')">삭제</button></div></li>`).join('')}</ul>` : empty('직업을 추가해 주세요.')}
+        <small class="muted">🏛️ 국가 채용 직업의 급여는 <b>국가예산</b>에서, 🏢 기업 채용 직업의 급여는 <b>그 기업의 예산</b>에서 빠져나가요. 🔒 감옥에 있는 학생은 급여가 없어요.</small>
+      </section>
+      <section class="card c2"><div class="card-h">🧑‍💼 학생별 직업 배정</div><div class="tbl-wrap"><table class="tbl"><tbody>${us.map(u => `<tr><td>${esc(u.name)}${jailPill(u)}</td><td>${sel('job-' + u.id, [['', '(무직)'], ...D.jobs.map(j => [j.id, `${j.name} · ${fmt(j.salary)} (${empLabel(j)})`])], u.jobId, `onchange="assignJob('${u.id}',this.value)"`)}</td></tr>`).join('')}</tbody></table></div></section>
+      <section class="card c2"><div class="card-h">🕘 신용 변동 기록</div>${D.creditLog.length ? `<ul class="list compact">${D.creditLog.slice(0, 80).map(l => `<li><span>${esc(uname(l.userId))} · ${esc(l.reason)}</span><small>${dt(l.ts)}</small><b class="${l.delta > 0 ? 'plus' : 'minus'}">${l.delta > 0 ? '+' : ''}${l.delta} → ${fmt(l.after, 1)}</b></li>`).join('')}</ul>` : empty('기록이 없어요.')}</section>
+    </div>`;
+  },
+
+  bank() {
+    const D = S.d, st = D.settings, us = [...D.users].sort(byNum), f = S.sub.bu || '';
+    const rows = D.tx.filter(t => t.account === 'bank' && (!f || t.userId === f));
+    const dep = sum(us, u => Math.max(0, u.bank)), loan = sum(us, u => Math.max(0, -u.bank));
+    return `<div class="bento">
+      <section class="card"><div class="card-h">🏦 총 예금</div><div class="big">${money(dep)}</div></section>
+      <section class="card"><div class="card-h">🔻 총 대출(마이너스)</div><div class="big minus">${fmt(loan)}</div><small class="muted">${us.filter(u => u.bank < 0).length}명</small></section>
+      <section class="card c2"><div class="card-h">⚡ 은행 업무</div>
+        <div class="btn-row wrap"><button class="btn" onclick="adjustModal()">💰 지급·차감·설정</button><button class="btn ghost" onclick="payrollModal()">💼 급여 지급</button><button class="btn ghost" onclick="quick('tInterest','이자 계산·지급')">💹 이자 지급</button></div>
+        <small class="muted">급여 ${schedText(st.paySchedule)} · 이자 ${schedText(st.interestSchedule)} · 기본금리 예금 ${st.baseSavingsRate}% / 대출 ${st.baseLoanRate}% · 🏢 기업 계좌 예금 ${st.coSavingsRate}% / 대출 ${st.coLoanRate}% (💹 이자 지급 때 함께)</small></section>
+      ${freezeCard()}
+      <section class="card c4"><div class="card-h">👥 학생별 계좌</div><div class="tbl-wrap"><table class="tbl"><thead><tr><th>학생</th><th>계좌번호</th><th>잔액</th><th>예금/대출 금리</th><th></th></tr></thead><tbody>
+        ${us.map(u => { const r = rates(u.credit); return `<tr><td>${u.number ? u.number + '. ' : ''}${esc(u.name)}${frzPill(u)}${jailPill(u)}</td><td class="mono">${acctNo(u)}</td><td><b class="${u.bank < 0 ? 'minus' : ''}">${fmt(u.bank)}</b></td><td>${r.s}% / ${r.l}%</td><td><button class="btn sm ghost" onclick="adjustModal(['${u.id}'])">조정</button><button class="btn sm ghost" onclick="S.sub.bu='${u.id}';render()">내역</button><button class="btn sm ghost" onclick="userDetail('${u.id}')">상세</button></td></tr>`; }).join('')}
+      </tbody></table></div></section>
+      <section class="card c4"><div class="card-h">📒 은행 거래 기록 ${sel('bu-f', [['', '전체 학생'], ...us.map(u => [u.id, u.name])], f, `onchange="S.sub.bu=this.value;render()" style="width:auto"`)}</div>${txList(rows.slice(0, 300), { user: true })}</section>
+    </div>`;
+  },
+
+  invest() {
+    const D = S.d, m = D.market, us = [...D.users].sort(byNum);
+    const tc = sum(us, u => u.kospiCost + u.spxCost), tv = sum(us, u => secValue(u, m)), cash = sum(us, u => u.secCash);
+    return `<div class="bento">
+      <section class="card c2">${marketCard(m)}<div class="btn-row"><button class="btn sm" onclick="run('tRefreshMarket')">⟳ 시세 새로고침</button><button class="btn sm ghost" onclick="overrideModal()">✍️ 수동 시세</button></div></section>
+      <section class="card c2"><div class="card-h">📊 학급 투자 요약</div>
+        <div class="kv"><span>증권 예수금 합계</span><b>${fmt(cash)}</b></div><div class="kv"><span>투자 원금 합계</span><b>${fmt(tc)}</b></div>
+        <div class="kv"><span>평가 금액 합계</span><b>${fmt(tv)}</b></div><div class="kv"><span>전체 손익</span><b class="${tv - tc >= 0 ? 'up' : 'down'}">${tv - tc >= 0 ? '+' : ''}${fmt(tv - tc)}</b></div></section>
+      <section class="card c4"><div class="card-h">👥 학생별 투자 현황</div><div class="tbl-wrap"><table class="tbl"><thead><tr><th>학생</th><th>예수금</th><th>코스피 주식 수 / 원금 / 평가</th><th>S&amp;P 주식 수 / 원금 / 평가</th><th>손익</th><th></th></tr></thead><tbody>
+        ${us.map(u => { const k = hold(u, 'kospi', m), s = hold(u, 'spx', m), pl = k.pl + s.pl; return `<tr><td>${esc(u.name)}</td><td>${fmt(u.secCash)}</td><td>${fmt(k.units, 4)}주 / ${fmt(k.cost)} / <b>${fmt(k.val)}</b></td><td>${fmt(s.units, 4)}주 / ${fmt(s.cost)} / <b>${fmt(s.val)}</b></td><td class="${pl >= 0 ? 'up' : 'down'}">${pl >= 0 ? '+' : ''}${fmt(pl)}</td><td><button class="btn sm ghost" onclick="secAdjModal('${u.id}')">조정</button></td></tr>`; }).join('')}
+      </tbody></table></div></section>
+      <section class="card c4"><div class="card-h">📒 증권 거래 기록</div>${txList(D.tx.filter(t => t.account === 'sec').slice(0, 300), { user: true, mode: 'stock' })}</section>
+    </div>`;
+  },
+
+  auction() {
+    const D = S.d;
+    return `<div class="toolbar"><button class="btn" onclick="auctionModal()">＋ 경매 물건 등록</button><span class="muted" style="font-size:13px">학생은 앱에서 입찰하고, 교실에서 손을 든 학생은 ✋ 버튼으로 직접 지정할 수 있어요.</span></div>
+      <div class="bento">${D.auctions.length ? D.auctions.map(auctionAdminCard).join('') : card(empty('등록된 경매가 없어요.'), 'c4')}</div>`;
+  },
+
+  board() {
+    const D = S.d, boards = [...D.boards].sort((a, b) => a.order - b.order);
+    let bid = S.sub.board; if (bid !== CK && !boards.find(b => b.id === bid)) bid = CK; S.sub.board = bid;
+    const openN = D.checklists.filter(c => ckStats(c).left > 0).length;
+    const tabs = `<div class="tabs"><button class="tab ${bid === CK ? 'on' : ''}" onclick="S.sub.board=CK;render()">✅ 체크리스트${openN ? `<b class="tab-n">${openN}</b>` : ''}</button>${boards.map(x => `<button class="tab ${x.id === bid ? 'on' : ''}" onclick="S.sub.board='${x.id}';render()">${esc(x.icon)} ${esc(x.name)}${x.visible ? '' : ' 🔒'}</button>`).join('')}</div>`;
+    if (bid === CK) return `<div class="toolbar"><button class="btn" onclick="checklistModal()">＋ 체크리스트 만들기</button><button class="btn ghost" onclick="boardModal()">＋ 게시판 만들기</button></div>${tabs}${tChecklists()}`;
+    const b = boards.find(x => x.id === bid), posts = D.posts.filter(p => p.boardId === bid).sort(postSort);
+    return `<div class="toolbar"><button class="btn" onclick="boardModal()">＋ 게시판 만들기</button>${b ? `<button class="btn ghost" onclick="postModal()">✏️ 글쓰기</button>` : ''}</div>
+      ${tabs}
+      ${b ? `<section class="card board-info"><div><b>${esc(b.icon)} ${esc(b.name)}</b> <span class="pill ${b.visible ? 'green' : 'gray'}">${b.visible ? '학생 공개' : '비공개'}</span><small>${esc(b.desc)}</small></div><div class="btn-row" style="margin:0"><button class="btn sm ghost" onclick="boardModal('${b.id}')">게시판 설정</button><button class="btn sm danger" onclick="delBoard('${b.id}')">게시판 삭제</button></div></section>
+      <div class="bento">${posts.length ? posts.map(p => `<section class="card c2 post"><div class="post-h">${p.pinned ? '<span class="pill">📌 고정</span>' : ''}${p.visible ? '' : '<span class="pill gray">🔒 비공개</span>'}<h3 onclick="viewPost('${p.id}')">${esc(p.title)}</h3></div><p class="clamp" onclick="viewPost('${p.id}')">${esc(p.content)}</p><div class="btn-row sm"><small class="muted" style="margin-right:auto">${dt(p.updatedAt || p.ts)}</small><button class="btn sm ghost" onclick="postModal('${p.id}')">수정</button><button class="btn sm danger" onclick="delPost('${p.id}')">삭제</button></div></section>`).join('') : card(empty('글이 없어요.'), 'c4')}</div>` : card(empty('게시판을 먼저 만들어 주세요.'))}`;
+  },
+
+  // 기업: 기업 목록 · 상품 · 기업 계좌(은행 통장처럼) · 기업 세금 (법위반 항목은 🚨 법위반 메뉴)
+  shop() {
+    const D = S.d, cos = D.companies, cur = esc(D.settings.currencyName);
+    const tab = ['list', 'items', 'acct', 'tax'].includes(S.sub.shopTab) ? S.sub.shopTab : 'list';
+    const tabs = [['list', '🏢 기업 목록'], ['items', '🎁 상품'], ['acct', '💳 기업 계좌'], ['tax', '🧾 기업 세금']];
+    const prods = D.products.filter(p => p.category === '상품');
+    const coJobs = id => D.jobs.filter(j => empOf(j) === id);
+    const staff = id => D.users.filter(u => u.active && coJobs(id).some(j => j.id === u.jobId));
+    let body = '';
+    if (tab === 'list') {
+      body = `<div class="toolbar"><button class="btn" onclick="companyModal()">＋ 기업 만들기</button><span class="muted" style="font-size:13px">기업마다 예산 계좌가 있어요. 상품이 팔리면 그 기업 예산이 늘고, 기업이 채용한 직업의 급여는 그 기업 예산에서 나가요.</span></div>
+        <div class="bento">${cos.length ? cos.map(c => {
+          const f = fundOf(c.id), st = staff(c.id), js = coJobs(c.id), ps = prods.filter(p => pCo(p) === c.id);
+          return `<section class="card c2 co-card ${c.active ? '' : 'off'}"><div class="card-h">${esc(c.emoji)} ${esc(c.name)} ${c.active ? '<span class="pill green">영업 중</span>' : '<span class="pill gray">영업 중지</span>'}</div>
+            ${c.desc ? `<p class="muted" style="margin:0 0 6px">${esc(c.desc)}</p>` : ''}
+            <small class="muted">기업 예산(계좌 잔액)${f.balance < 0 ? ` · <b class="minus">⚠️ 적자 · 대출 이자 ${D.settings.coLoanRate}%</b>` : ''}</small><div class="big">${money(f.balance, f.balance < 0 ? 'minus' : '')}</div>
+            <div class="kv"><span>🎁 상품</span><b>${ps.length}개 · 판매 ${fmt(sum(ps, p => p.sold))}개</b></div>
+            <div class="kv"><span>💰 총 매출</span><b>${fmt(f.byCat['수입: 판매'])}</b></div>
+            <div class="kv"><span>👥 직원</span><b>${js.length ? `${esc(js.map(j => j.name).join(', '))} · ${st.length}명` : '채용한 직업 없음'}</b></div>
+            ${st.length ? `<small class="muted">${esc(st.map(u => u.name).join(', '))}</small>` : ''}
+            <div class="btn-row sm"><button class="btn sm" onclick="S.sub.shopTab='acct';S.sub.co='${c.id}';render()">💳 계좌</button><button class="btn sm ghost" onclick="S.sub.shopTab='items';render()">🎁 상품</button><button class="btn sm ghost" onclick="companyModal('${c.id}')">수정</button><button class="btn sm danger" onclick="delCompany('${c.id}')">삭제</button></div></section>`;
+        }).join('') : card(empty('기업이 없어요. ＋ 기업 만들기로 첫 기업을 만들어 주세요.'), 'c4')}</div>`;
+    } else if (tab === 'items') {
+      const orphan = prods.filter(p => !coOf(pCo(p)));
+      const pcard = p => `<section class="card product ${p.active ? '' : 'off'}"><div class="p-em">${esc(p.emoji)}</div><h3>${esc(p.name)}</h3><p class="muted">${esc(p.desc)}</p><div>${money(p.price)}</div>
+          <small class="muted">${p.stock < 0 ? '재고 무제한' : '재고 ' + p.stock} · 판매 ${p.sold}${p.active ? '' : ' · 숨김'}</small>
+          <div class="btn-row sm" style="justify-content:center"><button class="btn sm ghost" onclick="productModal('${p.id}')">수정</button><button class="btn sm danger" onclick="delProduct('${p.id}')">삭제</button></div></section>`;
+      const group = (title, list, coId) => `<div class="co-h"><b>${title}</b><small class="muted">상품 ${list.length}개</small>${coId ? `<button class="btn sm ghost" onclick="productModal('','상품','${coId}')">＋ 이 기업 상품</button>` : ''}</div>
+        <div class="pgrid">${list.length ? list.map(pcard).join('') : card(empty('상품이 없어요.'))}</div>`;
+      body = `<div class="toolbar"><button class="btn" onclick="productModal('','상품')">＋ 상품 등록</button><button class="btn ghost" onclick="productMoveModal()">📦 상품을 다른 기업으로 옮기기</button></div>
+        ${cos.map(c => group(`${esc(c.emoji)} ${esc(c.name)}${c.active ? '' : ' <span class="pill gray">영업 중지</span>'}`, prods.filter(p => pCo(p) === c.id), c.id)).join('')}
+        ${orphan.length ? group('❔ 기업이 없는 상품', orphan, '') : ''}
+        ${cos.length ? '' : card(empty('기업을 먼저 만들어 주세요.'))}
+        <p class="muted" style="font-size:13px">📊 물가 반영 시 상품 가격이 물가상승률만큼 자동으로 올라요. 상품이 팔리면 그 기업 예산이 늘어요. 영업 중지한 기업의 상품은 학생에게 보이지 않아요. 벌금은 <a href="#" onclick="go('fine');return false">🚨 법위반</a> 메뉴에서 관리해요.</p>`;
+    } else if (tab === 'acct') {
+      let cid = S.sub.co; if (!coOf(cid)) cid = cos[0] ? cos[0].id : ''; S.sub.co = cid;
+      if (!cid) body = card(empty('기업을 먼저 만들어 주세요.'));
+      else {
+        const c = coOf(cid), f = fundOf(cid), rows = D.ledger.filter(l => l.fund === cid);
+        body = `${cos.length > 1 ? `<div class="tabs">${cos.map(x => `<button class="tab ${x.id === cid ? 'on' : ''}" onclick="S.sub.co='${x.id}';render()">${esc(x.emoji)} ${esc(x.name)}</button>`).join('')}</div>` : ''}
+        <div class="bento">
+          <section class="card c2 flat"><div class="bankcard co"><div class="bc-row"><span class="bc-bank">${esc(c.emoji)} ${esc(c.name)}</span><span class="bc-chip"></span></div>
+            <div><div class="bc-label">기업 예산 계좌${f.balance < 0 ? ' · ⚠️ 적자' : ''}</div><div class="bc-bal">${fmt(f.balance)} <small>${cur}</small></div></div>
+            <div class="bc-row"><span class="bc-no">${fundAcctNo(cid)}</span><span>${c.active ? '영업 중' : '영업 중지'}</span></div></div>
+            <div class="btn-row wrap"><button class="btn" onclick="fundTransferModal('${cid}')">💸 이체하기</button><button class="btn ghost" onclick="fundTransferModal('nation','${cid}')">🏛️ 국가예산에서 받기</button><button class="btn ghost" onclick="ledgerModal('${cid}','expense')">🧾 지출 기록</button><button class="btn ghost" onclick="ledgerModal('${cid}','income')">＋ 수입 기록</button></div>
+            ${coRateNote(f.balance)}</section>
+          <section class="card c2"><div class="card-h">📊 들어온 돈 · 나간 돈</div>
+            <div class="kv"><span>총 수입</span><b class="plus">+${fmt(f.income)}</b></div><div class="kv"><span>총 지출</span><b class="minus">-${fmt(f.expense)}</b></div>${catBars(f.byCat)}
+            <small class="muted">수입: 상품 판매·이체 받은 돈·예금 이자 / 지출: 직원 급여·기업 세금·이체·대출 이자·지출 기록</small></section>
+          <section class="card c4"><div class="card-h">📒 거래 내역</div>${ledgerList(rows)}</section>
+        </div>`;
+      }
+    } else {
+      const rules = D.taxRules.filter(r => r.target === 'company'), ids = new Set(cos.map(c => c.id).concat(Object.keys(D.funds.co || {})));
+      const log = D.taxLog.filter(t => ids.has(t.userId));
+      body = `<div class="bento"><section class="card c4"><div class="card-h">🧾 기업 세금 규칙 <button class="btn sm" onclick="taxRuleModal('','company')">＋ 기업 세금 만들기</button></div>
+          ${taxTable(rules)}
+          <small class="muted">기업 세금은 <b>영업 중인 모든 기업</b>의 예산에서 빠져나가 국가예산 수입이 돼요. 세율·금액은 ‘수정’에서 바꿔요. ‘매출의 %’는 지난번 부과 뒤의 상품 판매 수입(처음에는 최근 30일)으로 계산해요.</small></section>
+        <section class="card c4"><div class="card-h">🗂️ 기업 세금 납부 기록</div>${log.length ? `<ul class="list compact" style="max-height:360px;overflow:auto">${log.slice(0, 150).map(t => `<li><span>${esc(fundLabel(t.userId))} · ${esc(t.name)}</span><small>${dt(t.ts)}</small><b>${fmt(t.amount)}</b></li>`).join('')}</ul>` : empty('기록이 없어요.')}</section></div>`;
+    }
+    return `<div class="tabs">${tabs.map(([k, l]) => `<button class="tab ${tab === k ? 'on' : ''}" onclick="S.sub.shopTab='${k}';render()">${l}</button>`).join('')}</div>${body}`;
+  },
+
+  // 법위반: 법위반 항목 + 벌금 고지 현황 + 감옥 (걷은 벌금은 국가예산 수입)
+  fine() {
+    const D = S.d, tab = ['items', 'notice', 'jail'].includes(S.sub.fineTab) ? S.sub.fineTab : 'items';
+    const unpaid = D.fines.filter(f => f.status === 'unpaid'), month = (D.today || '').slice(0, 7);
+    const paidMonth = D.fines.filter(f => f.status === 'paid' && dayKey(f.paidAt).startsWith(month));
+    const inJail = jailRows();
+    const tabs = [['items', '🚨 법위반 항목'], ['notice', `📮 벌금 고지 현황${unpaid.length ? `<b class="tab-n">${unpaid.length}</b>` : ''}`], ['jail', `🔒 감옥${inJail.length ? `<b class="tab-n">${inJail.length}</b>` : ''}`]];
+    const top = `<div class="toolbar"><button class="btn danger" onclick="fineModal()">✍️ 벌금 고지</button><button class="btn danger" onclick="jailModal()">🔒 감옥 보내기</button>${tab === 'items' ? `<button class="btn ghost" onclick="productModal('','벌금')">＋ 법위반 항목 추가</button>` : ''}</div>
+      <div class="stats-row"><div><small>미납 벌금</small><b class="${unpaid.length ? 'minus' : ''}">${unpaid.length}건 · ${fmt(sum(unpaid, f => f.amount))}</b></div><div><small>이번 달 걷은 벌금</small><b>${fmt(sum(paidMonth, f => f.amount))}</b></div><div><small>🔒 감옥</small><b class="${inJail.length ? 'minus' : ''}">${new Set(inJail.map(j => j.userId)).size}명</b></div><div><small>법위반 항목</small><b>${D.products.filter(p => p.category === '벌금').length}개</b></div></div>`;
+    let body;
+    if (tab === 'items') {
+      const list = D.products.filter(p => p.category === '벌금');
+      body = `<div class="pgrid">${list.length ? list.map(p => `<section class="card product ${p.active ? '' : 'off'}"><div class="p-em">${esc(p.emoji)}</div><h3>${esc(p.name)}</h3><p class="muted">${esc(p.desc)}</p><div>벌금 ${money(p.price)}</div>
+          ${p.active ? '' : '<small class="muted">사용 안 함</small>'}
+          <button class="btn danger" onclick="fineModal('${p.id}')">📮 벌금 고지</button>
+          <button class="btn ghost" onclick="jailModal('${p.id}')">🔒 감옥 보내기</button>
+          <div class="btn-row sm" style="justify-content:center"><button class="btn sm ghost" onclick="productModal('${p.id}')">수정</button><button class="btn sm danger" onclick="delProduct('${p.id}')">삭제</button></div></section>`).join('') : card(empty('법위반 항목이 없어요. 자주 있는 법위반을 등록해 두면 바로 벌금을 고지하거나 감옥에 보낼 수 있어요.'))}</div>
+        <p class="muted" style="font-size:13px">법위반 항목은 학생 기업 화면에 보이지 않아요. 벌금액은 물가 반영 때 자동으로 오르지 않고, 걷은 벌금은 국가예산 수입이 돼요.</p>`;
+    } else if (tab === 'jail') {
+      const hist = (D.jail || []).filter(j => !inJail.includes(j)).slice(0, 150);
+      const stText = j => j.status === 'released' ? `🔓 석방 (${dt(j.endedAt)})` : j.until < D.today ? '⏱️ 기간 끝' : '대기';
+      body = `<div class="bento"><section class="card c4"><div class="card-h">🔒 지금 감옥에 있는 학생 <span class="pill ${inJail.length ? 'red' : 'green'}">${inJail.length ? inJail.length + '건' : '없음'}</span></div>
+          ${inJail.length ? `<ul class="list">${inJail.map(j => `<li><div><b>${esc(uname(j.userId))}</b><small>${esc(j.reason)} · ${md(j.start)} ~ ${md(j.until)} · ${daysLeft(j.until)}일 남음</small></div><div class="row-r"><button class="btn sm ghost" onclick="releaseJail('${j.id}')">🔓 석방</button></div></li>`).join('')}</ul>` : empty('감옥에 있는 학생이 없어요.')}
+          <small class="muted">감옥에 있는 동안: <b>직업 정지(급여 없음)</b> · 상품 구매·이체·주식·경매·자리 거래·벌금 납부 등 <b>모든 경제 활동 금지</b>. 세금·임대료·이자는 원래대로 처리돼요. 직업은 지워지지 않아서 기간이 끝나면(마지막 날 포함) 저절로 풀리고 다음 급여부터 다시 받아요.</small></section>
+        <section class="card c4"><div class="card-h">🗂️ 감옥 기록</div><div class="tbl-wrap"><table class="tbl"><thead><tr><th>학생</th><th>사유</th><th>기간</th><th>상태</th></tr></thead><tbody>${hist.map(j => `<tr><td>${esc(uname(j.userId))}</td><td>${esc(j.reason)}</td><td>${md(j.start)} ~ ${md(j.until)}</td><td>${stText(j)}</td></tr>`).join('') || `<tr><td colspan="4">${empty('기록이 없어요.')}</td></tr>`}</tbody></table></div></section></div>`;
+    } else {
+      body = card(`<div class="tbl-wrap"><table class="tbl"><thead><tr><th>학생</th><th>사유</th><th>금액</th><th>상태</th><th>고지일</th><th></th></tr></thead><tbody>${D.fines.map(f => `<tr><td>${esc(uname(f.userId))}</td><td>${esc(f.reason)}</td><td>${fmt(f.amount)}</td><td><span class="pill ${f.status === 'unpaid' ? 'red' : f.status === 'paid' ? 'green' : 'gray'}">${{ unpaid: '미납', paid: '납부', cancelled: '취소' }[f.status] || f.status}</span></td><td>${dt(f.ts)}</td><td>${f.status === 'unpaid' ? `<button class="btn sm" onclick="collectFine('${f.id}')">강제 징수</button><button class="btn sm ghost" onclick="run('tCancelFine',{id:'${f.id}'})">취소</button>` : ''}</td></tr>`).join('') || `<tr><td colspan="6">${empty('고지한 벌금이 없어요.')}</td></tr>`}</tbody></table></div>`);
+    }
+    return `${top}<div class="tabs">${tabs.map(([k, l]) => `<button class="tab ${tab === k ? 'on' : ''}" onclick="S.sub.fineTab='${k}';render()">${l}</button>`).join('')}</div>${body}`;
+  },
+
+  // 국가예산: 은행 계좌처럼(예산 추가·이체·지출/수입 기록) + 세금 규칙(학생·기업)
+  tax() {
+    const D = S.d, st = D.settings, f = D.funds.nation;
+    const coIds = new Set(D.companies.map(c => c.id).concat(Object.keys(D.funds.co || {})));
+    const stuLog = D.taxLog.filter(t => !coIds.has(t.userId));
+    const nJobs = D.jobs.filter(j => empOf(j) === 'nation'), nStaff = D.users.filter(u => u.active && nJobs.some(j => j.id === u.jobId));
+    return `<div class="bento">
+      <section class="card c2 flat"><div class="bankcard gov"><div class="bc-row"><span class="bc-bank">🏛️ ${esc(st.className)} 국가예산</span><span class="bc-chip"></span></div>
+          <div><div class="bc-label">국가예산 계좌${f.balance < 0 ? ' · ⚠️ 적자' : ''}</div><div class="bc-bal">${fmt(f.balance)} <small>${esc(st.currencyName)}</small></div></div>
+          <div class="bc-row"><span class="bc-no">${fundAcctNo('nation')}</span><span>수입 ${fmt(f.income)} · 지출 ${fmt(f.expense)}</span></div></div>
+        <div class="btn-row wrap"><button class="btn" onclick="budgetAddModal()">➕ 예산 추가</button><button class="btn ghost" onclick="fundTransferModal('nation')">💸 이체하기</button>${D.companies.length ? `<button class="btn ghost" onclick="fundTransferModal('nation','${D.companies[0].id}')">🏢 기업에 보내기</button>` : ''}<button class="btn ghost" onclick="ledgerModal('nation','expense')">🧾 지출 기록</button><button class="btn ghost" onclick="ledgerModal('nation','income')">＋ 수입 기록</button></div>
+        ${f.balance < 0 ? '<div class="note bad">⚠️ 국가예산이 적자예요. 급여는 계속 지급되지만 ➕ 예산 추가로 계좌를 채워 주세요.</div>' : ''}</section>
+      <section class="card c2"><div class="card-h">💼 국가 살림</div>
+        <div class="kv"><span>🏛️ 국가 채용 직업</span><b>${nJobs.length}개 · ${nStaff.length}명</b></div>
+        <div class="kv"><span>급여 1회 합계</span><b>${fmt(sum(nStaff, u => (nJobs.find(j => j.id === u.jobId) || {}).salary))}</b></div>
+        <div class="kv"><span>급여 소득세율</span><b>${st.incomeTaxRate}%</b></div>
+        <small class="muted">국가 채용 직업의 급여는 이 계좌에서 나가요. 소득세·학생 세금·벌금·기업 세금은 이 계좌로 들어와요. 소득세율은 설정 ⚙️에서 바꿔요.</small>
+        ${catBars(f.byCat)}</section>
+      <section class="card c4"><div class="card-h">📜 세금 규칙 <span class="btn-row" style="margin:0 0 0 auto"><button class="btn sm" onclick="taxRuleModal('','student')">＋ 학생 세금</button><button class="btn sm ghost" onclick="taxRuleModal('','company')">＋ 기업 세금</button></span></div>
+        ${taxTable(D.taxRules, true)}</section>
+      <section class="card c4"><div class="card-h">🧾 학생 세금 납부 기록 <small class="muted" style="font-weight:400">기업 세금 기록은 🏢 기업 → 🧾 기업 세금에서 봐요</small></div>${stuLog.length ? `<ul class="list compact" style="max-height:360px;overflow:auto">${stuLog.slice(0, 150).map(t => `<li><span>${esc(uname(t.userId))} · ${esc(t.name)}</span><small>${dt(t.ts)}</small><b>${fmt(t.amount)}</b></li>`).join('')}</ul>` : empty('기록이 없어요.')}</section>
+      <section class="card c4"><div class="card-h">📒 국가예산 거래 내역</div>${ledgerList(D.ledger.filter(l => l.fund === 'nation'))}</section>
+    </div>`;
+  },
+
+  approve() {
+    const D = S.d, pend = D.approvals.filter(a => a.status === 'pending'), hist = D.approvals.filter(a => a.status !== 'pending').slice(0, 80);
+    return `<div class="toolbar"><button class="btn" ${pend.length ? '' : 'disabled'} onclick="decideAll(true)">✅ 모두 승인</button><button class="btn danger" ${pend.length ? '' : 'disabled'} onclick="decideAll(false)">모두 거절</button><span class="muted" style="font-size:13px">승인하면 두 학생 계좌에 즉시 반영돼요.</span></div>
+      <div class="bento">${pend.length ? pend.map(apprCard).join('') : card(empty('결재할 건이 없어요. 👍'), 'c4')}
+      <section class="card c4"><div class="card-h">🗂️ 처리 기록</div>${hist.length ? `<ul class="list">${hist.map(a => `<li><div><b>${APPR[a.type] || a.type} · ${esc(uname(a.fromId))} → ${esc(uname(a.toId))}</b><small>${dt(a.ts)} 신청 · ${dt(a.decidedAt)} 처리 ${a.memo ? '· ' + esc(a.memo) : ''}</small></div><div class="row-r">${fmt(a.amount)}<span class="pill ${a.status === 'approved' ? 'green' : 'gray'}">${STATUS[a.status] || a.status}</span></div></li>`).join('')}</ul>` : empty('기록이 없어요.')}</section></div>`;
+  },
+
+  seat() {
+    const D = S.d, rows = Math.max(0, ...D.seats.map(s => s.row)), cols = Math.max(0, ...D.seats.map(s => s.col));
+    const owners = D.users.map(u => ({ u, n: D.seats.filter(s => s.ownerId === u.id) })).filter(x => x.n.length);
+    return `<section class="card" style="margin-bottom:16px"><div class="card-h">🧱 자리 배치와 최초 거래 가격</div>
+        <div class="grid4">${fld('행(줄)', inp('sl-r', rows || 5, 'number', 'min="1" max="12"'))}${fld('열(칸)', inp('sl-c', cols || 6, 'number', 'min="1" max="12"'))}${fld('최초 거래 가격', inp('sl-p', D.seats[0] ? D.seats[0].price : 100, 'number'))}<div class="fld">${tog('sl-ap', false, '국가 소유 자리에 가격 적용')}</div></div>
+        <button class="btn" onclick="seatLayout()">배치 저장</button> <small class="muted">자리를 누르면 가격·소유자·판매·임대를 바꿀 수 있어요. 임대료는 급여일마다 자동으로 오가요.</small></section>
+      ${seatMap(true)}${seatLegend()}
+      ${card(`<div class="card-h">🏠 소유 현황</div>${owners.length ? `<ul class="list">${owners.map(x => `<li><b>${esc(x.u.name)}</b><span>${x.n.map(s => esc(s.label)).join(', ')} · 합계 ${fmt(sum(x.n, s => s.price))}</span></li>`).join('')}</ul>` : empty('아직 개인 소유 자리가 없어요.')}`)}`;
+  },
+
+  settings() {
+    const D = S.d, st = D.settings, ov = st.marketOverride || {}, ri = suggestInflation(st), la = st.lastAuto || {};
+    const hours = Array.from({ length: 24 }, (_, h) => [h, h + '시']);
+    return `<div class="bento">
+      <section class="card c2"><div class="card-h">🏳️ 나라와 화폐</div>
+        ${fld('나라(학급) 이름', inp('s-cn', st.className))}
+        <div class="grid2">${fld('화폐 이름', inp('s-cur', st.currencyName))}${fld('화폐 이모티콘', inp('s-emo', st.currencyEmoji))}</div>
+        <div class="optgrid sm">${EMOJI_CUR.map(e => `<button class="opt" type="button" onclick="document.getElementById('s-emo').value='${e}'">${e}</button>`).join('')}</div>
+        ${fld('계좌번호 앞자리', inp('s-acc', st.accountPrefix))}
+        <button class="btn" onclick="saveSet(()=>({className:val('s-cn'),currencyName:val('s-cur'),currencyEmoji:val('s-emo'),accountPrefix:val('s-acc')}))">저장</button></section>
+      <section class="card c2"><div class="card-h">💹 은행 기본 금리</div>
+        <div class="grid2">${fld('기본 예금 이자율(%)', inp('s-sr', st.baseSavingsRate, 'number', 'step="0.1"'))}${fld('기본 대출 이자율(%)', inp('s-lr', st.baseLoanRate, 'number', 'step="0.1"'))}</div>
+        ${fld('이자 지급 일정', schedPicker('s-is', st.interestSchedule))}
+        <div class="tbl-wrap"><table class="tbl"><thead><tr><th>신용점수</th><th>예금 이자</th><th>대출 이자</th></tr></thead><tbody>${[100, 95, 92, st.creditStart, 88, 85, 80, 70].filter((v, i, a) => a.indexOf(v) === i).map(c => { const r = rates(c); return `<tr><td>${c}점${c == st.creditStart ? ' (기준)' : ''}</td><td class="plus">${r.s}%</td><td class="minus">${r.l}%</td></tr>`; }).join('')}</tbody></table></div>
+        <div class="fld"><span>🏢 기업 예산 계좌 금리 <small class="muted">(신용점수와 관계없이 모든 기업에 같게 · 이자 지급일에 함께 처리)</small></span></div>
+        <div class="grid2">${fld('기업 예금 이자율(%)', inp('s-csr', st.coSavingsRate, 'number', 'step="0.1" min="0"'), '잔액이 있을 때 들어와요')}${fld('기업 대출 이자율(%)', inp('s-clr', st.coLoanRate, 'number', 'step="0.1" min="0"'), '마이너스(적자)일 때 빠져나가요')}</div>
+        <button class="btn" onclick="saveSet(()=>({baseSavingsRate:val('s-sr'),baseLoanRate:val('s-lr'),coSavingsRate:val('s-csr'),coLoanRate:val('s-clr'),interestSchedule:schedRead('s-is')}))">저장</button></section>
+      <section class="card c2"><div class="card-h">💼 급여·세금·이체</div>
+        ${fld('급여 지급 일정', schedPicker('s-ps', st.paySchedule))}
+        ${fld('급여 소득세율(%)', inp('s-it', st.incomeTaxRate, 'number', 'step="0.5"'), '급여에서 자동으로 떼어 국가예산 수입이 돼요')}
+        ${tog('s-rent', st.rentOnPayday, '급여일에 자리 임대료 자동 정산')}
+        ${tog('s-tr', st.allowStudentTransfer, '학생끼리 이체 허용 (선생님 승인제)')}
+        <button class="btn" onclick="saveSet(()=>({paySchedule:schedRead('s-ps'),incomeTaxRate:val('s-it'),rentOnPayday:chk('s-rent'),allowStudentTransfer:chk('s-tr')}))">저장</button></section>
+      <section class="card c2"><div class="card-h">📊 물가와 화폐 가치</div>
+        <div class="kv"><span>현재 물가지수</span><b>${st.priceIndex}</b></div><div class="kv"><span>화폐 가치 (처음 = 100)</span><b>${fmt(10000 / st.priceIndex, 1)}</b></div>
+        <div class="grid2">${fld('물가상승률(%/회)', inp('s-ir', st.inflationRate, 'number', 'step="0.1"'), '음수면 물가 하락')}${fld('물가 반영 일정', schedPicker('s-fs', st.inflationSchedule))}</div>
+        <div class="note">실질금리 = 예금금리 ${st.baseSavingsRate}% − 물가상승률 ${st.inflationRate}% = <b>${r2(st.baseSavingsRate - st.inflationRate)}%</b><br>금리가 높으면 저축이 늘고 소비가 줄어 물가가 덜 올라요. 지금 금리에서 권장 물가상승률은 약 <b>${ri}%</b>예요. <button class="btn sm ghost" type="button" onclick="document.getElementById('s-ir').value=${ri}">권장값 넣기</button></div>
+        <div class="btn-row wrap"><button class="btn" onclick="saveSet(()=>({inflationRate:val('s-ir'),inflationSchedule:schedRead('s-fs')}))">저장</button><button class="btn ghost" onclick="quick('tInflation','물가 반영')">지금 물가 반영</button><button class="btn danger" onclick="resetIndex()">지수 100으로 재설정</button></div></section>
+      <section class="card c2"><div class="card-h">⭐ 신용점수 규칙</div>
+        <div class="grid3">${fld('기준(시작) 점수', inp('s-cs', st.creditStart, 'number'))}${fld('최저', inp('s-cmin', st.creditMin, 'number'))}${fld('최고', inp('s-cmax', st.creditMax, 'number'))}</div>
+        <div class="fld"><span>빠른 버튼 (이름 · 점수)</span></div><div id="cr-rules">${(st.creditRules || []).map(ruleRow).join('')}</div>
+        <div class="btn-row"><button class="btn sm ghost" type="button" onclick="addRuleRow()">＋ 규칙 추가</button><button class="btn" onclick="saveRules()">저장</button></div></section>
+      <section class="card c2"><div class="card-h">⏰ 자동 실행 <span class="pill ${D.trigger ? 'green' : 'red'}">${D.trigger ? '켜짐' : '꺼짐'}</span></div>
+        ${fld('매일 확인하는 시각', sel('s-th', hours, st.triggerHour))}
+        <div class="btn-row wrap"><button class="btn" onclick="run('tTrigger',{on:true,hour:val('s-th')})">켜기 / 시각 변경</button><button class="btn ghost" onclick="run('tTrigger',{on:false})">끄기</button><button class="btn ghost" onclick="quick('tRunNow','오늘 일정 즉시 실행')">오늘 일정 지금 실행</button></div>
+        <p class="muted" style="font-size:13px">켜 두면 매일 정한 시각에 급여·이자·물가·세금 일정을 확인해 자동으로 처리해요. 같은 날 두 번 처리되지 않아요.</p>
+        ${la.date ? `<div class="note">최근 자동 처리(${esc(la.date)}): ${esc((la.log || []).join(' / '))}</div>` : ''}</section>
+      <section class="card c2"><div class="card-h">📈 증시 시세</div>
+        <div class="grid2">${fld('코스피 수동 지수', inp('s-ok', ov.kospi || 0, 'number', 'step="0.01"'), '0 = 실제 시세')}${fld('S&amp;P500 수동 지수', inp('s-os', ov.spx || 0, 'number', 'step="0.01"'), '0 = 실제 시세')}</div>
+        <button class="btn" onclick="run('tMarketOverride',{kospi:val('s-ok'),spx:val('s-os')})">적용</button>
+        <p class="muted" style="font-size:13px">평소에는 스프레드시트 Market 시트의 GOOGLEFINANCE 수식으로 실제 지수를 가져와요. 휴장일·오류 때만 수동 값을 쓰세요. 수동 값도 <b>실제 지수</b>로 넣으면 1주 가격은 지수 ÷ ${D.market.div || 100}로 계산돼요. (예: 5000 → 1주 50)</p></section>
+      <section class="card c2"><div class="card-h">🔐 관리자 계정</div>
+        ${fld('관리자 아이디', inp('s-aid', st.adminId, 'text', 'autocapitalize="off"'))}
+        ${fld('현재 비밀번호', inp('s-aold', '', 'password', 'autocomplete="current-password"'), '지금 로그인할 때 쓰는 비밀번호')}
+        <div class="grid2">${fld('새 비밀번호', inp('s-apw', '', 'password', 'autocomplete="new-password"'), '4자 이상')}${fld('새 비밀번호 확인', inp('s-apw2', '', 'password', 'autocomplete="new-password"'))}</div>
+        <button class="btn" onclick="saveAdmin()">변경</button></section>
+      <section class="card c4 danger-zone"><div class="card-h">🌱 새 학년도 · 백업 · 초기화</div>
+        ${backupNote(st)}
+        <div class="btn-row wrap"><button class="btn ghost" onclick="backupNow()">📦 지금 백업 만들기</button></div>
+        <div class="reset-opts">
+          <div><b>🌱 새 학년도 시작</b><small>학생 계정과 1년 동안의 기록을 지워요. 직업·기업·상품·세금 규칙·게시판·자리 배치·설정은 그대로 남아서 바로 새 학생을 받을 수 있어요.</small><button class="btn danger" onclick="resetData('year')">새 학년도 시작</button></div>
+          <div><b>🔄 거래·잔액만 초기화</b><small>학생 계정은 남기고 잔액·투자·신용점수·기록만 처음으로 돌려요. 같은 학생들과 새 학기를 다시 시작할 때 써요.</small><button class="btn danger" onclick="resetData('tx')">거래·잔액 초기화</button></div>
+          <div><b>🧨 전체 초기화</b><small>모든 것을 지우고 처음 설치한 상태(예시 데이터 포함)로 돌아가요. 관리자 계정만 남아요.</small><button class="btn danger" onclick="resetData('all')">전체 초기화</button></div>
+        </div></section>
+    </div>`;
+  }
+};
+
+/* ---------- 교사 화면 보조 함수 ---------- */
+function userCard(u) {
+  const j = jobOf(u);
+  return `<section class="card ucard ${u.active ? '' : 'off'}" data-q="${esc((u.name + ' ' + u.loginId).toLowerCase())}"><div class="u-top">${avatar(u.character, 56)}<div><b>${u.number ? u.number + '. ' : ''}${esc(u.name)}</b>${frzPill(u)}${jailPill(u)}<small>@${esc(u.loginId)} · ${esc(j ? j.name : '무직')}${u.active ? '' : ' · 사용 중지'}</small></div></div>
+    <div class="kv"><span>은행</span><b class="${u.bank < 0 ? 'minus' : ''}">${fmt(u.bank)}</b></div><div class="kv"><span>증권</span><b>${fmt(u.secCash + secValue(u, S.d.market))}</b></div><div class="kv"><span>신용</span><b>${fmt(u.credit, 1)}</b></div>
+    <div class="btn-row sm"><button class="btn sm" onclick="userDetail('${u.id}')">상세</button><button class="btn sm ghost" onclick="userModal('${u.id}')">수정</button><button class="btn sm danger" onclick="delUser('${u.id}')">삭제</button></div></section>`;
+}
+/* 교사: 거래중지 관리 카드(은행 화면) */
+function freezeCard() {
+  const D = S.d, st = D.settings, us = D.users.filter(u => u.active).sort(byNum);
+  const fr = us.filter(u => freezeOf(u)), negOpen = us.filter(u => u.bank < 0 && !freezeOf(u));
+  const row = u => {
+    const f = freezeOf(u);
+    return `<li><div><b>${u.number ? u.number + '. ' : ''}${esc(u.name)}</b><small>${f === 'auto' ? '🤖 자동 · 잔액이 0 이상이 되면 풀려요' : '🧑‍🏫 선생님이 건 거래중지 · ' + dt(D.frozen[u.id])}</small></div>
+      <div class="row-r"><b class="${u.bank < 0 ? 'minus' : ''}">${fmt(u.bank)}</b>${f === 'teacher' ? `<button class="btn sm ghost" onclick="freeze(['${u.id}'],false)">해제</button>` : ''}</div></li>`;
+  };
+  return `<section class="card c4"><div class="card-h">🚫 거래중지 <span class="pill ${fr.length ? 'red' : 'green'}">${fr.length ? fr.length + '명 거래중지 중' : '없음'}</span></div>
+    <label class="tog"><input type="checkbox" id="fz-auto" ${st.autoFreeze ? 'checked' : ''} onchange="run('tSaveSettings',{settings:{autoFreeze:this.checked}})"><i></i><span>은행 잔액이 <b>마이너스</b>인 학생은 자동으로 거래중지 <small class="muted">(0 이상이 되면 저절로 풀려요)</small></span></label>
+    ${fr.length ? `<ul class="list">${fr.map(row).join('')}</ul>` : empty(st.autoFreeze ? '거래중지 중인 학생이 없어요.' : '거래중지 중인 학생이 없어요. 자동 거래중지가 꺼져 있어요.')}
+    <div class="btn-row wrap"><button class="btn danger" onclick="freezeModal()">🚫 학생 골라서 거래중지 / 해제</button>${negOpen.length ? `<button class="btn ghost" onclick="freeze(${esc(JSON.stringify(negOpen.map(u => u.id)))},true)">마이너스 학생 모두 거래중지 (${negOpen.length}명)</button>` : ''}</div>
+    <small class="muted">거래중지 중에는 <b>상품 구매·경매 입찰·자리 사기/빌리기·친구 이체·주식 사기</b>가 막혀요. <b>벌금</b>은 잔액이 모자라도 낼 수 있고, <b>세금·임대료·자리세</b>는 원래대로 빠져나가요. 선생님이 직접 건 거래중지는 잔액과 관계없이 ‘해제’를 누를 때까지 유지돼요.</small>
+  </section>`;
+}
+function freezeModal() {
+  const D = S.d, held = D.users.filter(u => (D.frozen || {})[u.id]).map(u => u.id);
+  modal('🚫 거래중지 걸기 · 풀기', `<div class="fld"><span>학생 선택</span></div>${pickStudents('fz-pick', held)}
+    <div class="note">지금 선생님이 거래중지를 건 학생이 미리 체크되어 있어요. 학생을 고른 뒤 아래 버튼을 눌러요.<br>‘풀기’를 해도 자동 거래중지(잔액 마이너스)는 잔액이 0 이상이 될 때까지 계속돼요.</div>`,
+    [{ label: '취소', cls: 'ghost' },
+     { label: '✅ 거래중지 풀기', cls: 'ghost', onClick: () => act('tFreeze', { userIds: picked('fz-pick'), on: false }) },
+     { label: '🚫 거래중지 걸기', cls: 'danger', onClick: () => act('tFreeze', { userIds: picked('fz-pick'), on: true }) }], { wide: true });
+}
+function freeze(ids, on) { run('tFreeze', { userIds: ids, on }); }
+function filterCards(q) { q = String(q || '').toLowerCase(); document.querySelectorAll('#ucards .ucard').forEach(c => { c.hidden = !!q && !c.dataset.q.includes(q); }); }
+function userModal(id) {
+  const D = S.d, u = id ? D.users.find(x => x.id === id) : { name: '', loginId: '', number: '', jobId: '', credit: D.settings.creditStart, active: true, character: null };
+  const jobs = [['', '(무직)'], ...D.jobs.map(j => [j.id, `${j.name} (${fmt(j.salary)})`])];
+  modal(id ? '✏️ 학생 정보 수정' : '＋ 학생 추가',
+    `<div class="grid2">${fld('번호', inp('u-num', u.number || '', 'number'))}${fld('이름', inp('u-name', u.name))}${fld('아이디', inp('u-id', u.loginId, 'text', 'autocapitalize="off"'), '영문·숫자 2~20자')}${fld(id ? '새 비밀번호' : '비밀번호', inp('u-pw', '', 'text', 'autocomplete="off"'), id ? '바꿀 때만 입력' : '4자 이상')}${fld('직업', sel('u-job', jobs, u.jobId))}${fld('신용점수', inp('u-cr', u.credit, 'number', 'step="0.1"'))}</div>
+     ${tog('u-act', u.active, '계정 사용 (로그인 허용)')}<hr>${charEditor(u.character)}`,
+    [{ label: '취소', cls: 'ghost' }, { label: '저장', onClick: () => act('tSaveUser', { user: { id: id || '', number: val('u-num'), name: val('u-name'), loginId: val('u-id'), pw: val('u-pw'), jobId: val('u-job'), credit: val('u-cr'), active: chk('u-act'), character: ceRead() } }) }], { wide: true });
+}
+function bulkModal() {
+  modal('📋 여러 명 한꺼번에 추가', `<p class="muted" style="margin-top:0">한 줄에 한 명씩 <b>번호, 이름, 아이디, 비밀번호</b> 순서로 적어 주세요. 엑셀에서 4칸을 복사해 붙여 넣어도 돼요.</p><textarea class="in" id="bk" placeholder="1, 김바다, sea01, 1111&#10;2, 이파도, sea02, 2222"></textarea>`,
+    [{ label: '취소', cls: 'ghost' }, { label: '추가', onClick: () => act('tBulkUsers', { lines: val('bk') }) }], { wide: true });
+}
+async function userDetail(id) {
+  const D = S.d, u = D.users.find(x => x.id === id); if (!u) return;
+  let tx = [];
+  loading(true);
+  try { tx = await api('tUserTx', { userId: id }); } catch (e) { toast(e.message, 'err'); } finally { loading(false); }
+  const m = D.market, k = hold(u, 'kospi', m), s = hold(u, 'spx', m), r = rates(u.credit), j = jobOf(u);
+  const fines = D.fines.filter(f => f.userId === id), taxes = D.taxLog.filter(t => t.userId === id), seats = D.seats.filter(x => x.ownerId === id || x.tenantId === id);
+  const ar = assetRows().find(x => x.u.id === id), jl = jailOf(u), jails = (D.jail || []).filter(x => x.userId === id);
+  modal(`${esc(u.name)} 재정 상태`,
+    `<div class="detail-top">${avatar(u.character, 72)}<div><b>${u.number ? u.number + '. ' : ''}${esc(u.name)}</b> <small class="muted">@${esc(u.loginId)}</small><br><span class="chip">💼 ${esc(j ? j.name : '무직')}${j ? ' · ' + esc(empLabel(j)) : ''}</span> <span class="chip">⭐ ${fmt(u.credit, 1)}</span>${jl ? ` <span class="chip red">🔒 감옥 ${md(jl.until)}까지 · 급여 정지</span>` : ''}<br><small class="muted mono">${acctNo(u)}</small></div></div>
+     <div class="mini"><div><small>총자산 (순위)</small><b>${ar ? `${fmt(ar.total)} (${ar.rank}위)` : '-'}</b></div><div><small>은행 잔액</small><b class="${u.bank < 0 ? 'minus' : ''}">${fmt(u.bank)}</b></div><div><small>증권 예수금</small><b>${fmt(u.secCash)}</b></div><div><small>코스피 평가</small><b class="${k.pl >= 0 ? 'up' : 'down'}">${fmt(k.val)} (${fmt(k.pct, 1)}%)</b></div><div><small>S&amp;P 평가</small><b class="${s.pl >= 0 ? 'up' : 'down'}">${fmt(s.val)} (${fmt(s.pct, 1)}%)</b></div><div><small>예금/대출 금리</small><b>${r.s}% / ${r.l}%</b></div><div><small>미납 벌금</small><b>${fines.filter(f => f.status === 'unpaid').length}건</b></div><div><small>낸 세금 합계</small><b>${fmt(sum(taxes, t => t.amount))}</b></div><div><small>자리</small><b>${seats.map(x => esc(x.label) + (x.tenantId === id ? '(임대)' : '')).join(', ') || '-'}</b></div></div>
+     <div class="tabs">${[['bank', '🏦 은행'], ['sec', '📈 증권'], ['tax', '🏛️ 세금'], ['fine', '🚨 법위반']].map(([k2, l], i) => `<button type="button" class="tab ${i ? '' : 'on'}" onclick="dtab(this,'${k2}')">${l}</button>`).join('')}</div>
+     <div data-dt="bank">${txList(tx.filter(t => t.account === 'bank'))}</div>
+     <div data-dt="sec" hidden>${txList(tx.filter(t => t.account === 'sec'), { mode: 'stock' })}</div>
+     <div data-dt="tax" hidden>${taxes.length ? `<ul class="list compact">${taxes.map(t => `<li><span>${esc(t.name)}</span><small>${dt(t.ts)}</small><b>${fmt(t.amount)}</b></li>`).join('')}</ul>` : empty('없음')}</div>
+     <div data-dt="fine" hidden>${fines.length ? `<ul class="list compact">${fines.map(f => `<li><span>💸 벌금 · ${esc(f.reason)} (${{ unpaid: '미납', paid: '납부', cancelled: '취소' }[f.status]})</span><small>${dt(f.ts)}</small><b>${fmt(f.amount)}</b></li>`).join('')}</ul>` : ''}
+       ${jails.length ? `<ul class="list compact">${jails.map(x => `<li><span>🔒 감옥 · ${esc(x.reason)}</span><small>${md(x.start)} ~ ${md(x.until)}${x.status === 'released' ? ' (석방)' : ''}</small><b></b></li>`).join('')}</ul>` : ''}${fines.length || jails.length ? '' : empty('없음')}</div>`,
+    [{ label: '증권 조정', cls: 'ghost', onClick: () => { setTimeout(() => secAdjModal(id), 0); } }, { label: '은행 조정', cls: 'ghost', onClick: () => { setTimeout(() => adjustModal([id]), 0); } }, { label: '닫기' }], { wide: true });
+}
+function dtab(btn, id) {
+  btn.parentNode.querySelectorAll('.tab').forEach(b => b.classList.toggle('on', b === btn));
+  document.querySelectorAll('[data-dt]').forEach(el => { el.hidden = el.dataset.dt !== id; });
+}
+async function delUser(id) {
+  const u = S.d.users.find(x => x.id === id);
+  if (await confirmBox(`<b>${esc(u.name)}</b> 계정을 삭제할까요? 거래 기록은 남지만 계정과 잔액은 사라져요.`, '삭제', true)) run('tDeleteUser', { id });
+}
+function jobModal(id) {
+  const j = id ? S.d.jobs.find(x => x.id === id) : { name: '', salary: 100, desc: '', employer: 'nation' };
+  const emp = [['nation', '🏛️ 국가 (국가예산에서 급여)'], ...S.d.companies.map(c => [c.id, `${c.emoji} ${c.name} (기업 예산에서 급여)`])];
+  modal(id ? '💼 직업 수정' : '💼 직업 추가', `${fld('직업 이름', inp('j-n', j.name))}${fld('채용하는 곳', sel('j-e', emp, empOf(j)), '급여가 이 예산 계좌에서 빠져나가요')}${fld('급여(1회)', inp('j-s', j.salary, 'number'))}${fld('하는 일', inp('j-d', j.desc))}`,
+    [{ label: '취소', cls: 'ghost' }, { label: '저장', onClick: () => act('tSaveJob', { job: { id: id || '', name: val('j-n'), salary: val('j-s'), desc: val('j-d'), employer: val('j-e') } }) }]);
+}
+async function delJob(id) { if (await confirmBox('이 직업을 삭제할까요? 이 직업의 학생은 무직이 돼요.', '삭제', true)) run('tDeleteJob', { id }); }
+function assignJob(uid, jobId) {
+  const u = S.d.users.find(x => x.id === uid);
+  run('tSaveUser', { user: { id: u.id, name: u.name, loginId: u.loginId, number: u.number, jobId, active: u.active } });
+}
+function creditRule(i) {
+  const r = S.d.settings.creditRules[i], ids = picked('cr-pick');
+  if (!ids.length) return toast('학생을 먼저 선택하세요.', 'warn');
+  run('tCredit', { userIds: ids, delta: r.delta, reason: r.label });
+}
+function creditCustom() {
+  const ids = picked('cr-pick');
+  if (!ids.length) return toast('학생을 먼저 선택하세요.', 'warn');
+  run('tCredit', { userIds: ids, delta: val('cr-d'), reason: val('cr-r') || '신용점수 조정' });
+}
+function adjustModal(ids = []) {
+  modal('💰 계좌 금액 조정', `<div class="grid2">${fld('방식', sel('ad-mode', [['add', '지급 (+)'], ['sub', '차감 (−)'], ['set', '잔액을 이 금액으로 설정']], 'add'))}${fld('금액', inp('ad-amt', '', 'number'))}</div>${fld('기록(메모)', inp('ad-memo', '', 'text', 'placeholder="예) 학급 행사 상금"'))}<div class="fld"><span>대상 학생</span></div>${pickStudents('ad-pick', ids)}`,
+    [{ label: '취소', cls: 'ghost' }, { label: '적용', onClick: () => act('tAdjustBank', { userIds: picked('ad-pick'), mode: val('ad-mode'), amount: val('ad-amt'), memo: val('ad-memo') }) }], { wide: true });
+}
+function payrollModal() {
+  const D = S.d, st = D.settings, ws = D.users.filter(u => u.active && jobOf(u) && jobOf(u).salary > 0);
+  const jailed = ws.filter(u => jailOf(u)), pay = ws.filter(u => !jailOf(u));
+  const total = sum(pay, u => jobOf(u).salary), byF = {};
+  pay.forEach(u => { const j = jobOf(u), f = empOf(j); byF[f] = (byF[f] || 0) + j.salary; });
+  const fundRows = Object.keys(byF).map(f => { const bal = fundOf(f).balance, short = bal < byF[f];
+    return `<div class="kv"><span>${esc(fundLabel(f))} 예산에서</span><b class="${short ? 'minus' : ''}">${fmt(byF[f])} <small class="muted">(잔액 ${fmt(bal)}${short ? ' · 모자라면 적자' : ''})</small></b></div>`; }).join('');
+  modal('💼 급여 지급', `<div class="kv"><span>급여를 받는 학생</span><b>${pay.length}명</b></div>${jailed.length ? `<div class="kv"><span>🔒 감옥(급여 없음)</span><b class="minus">${jailed.length}명 · ${esc(jailed.map(u => u.name).join(', '))}</b></div>` : ''}<div class="kv"><span>급여 합계</span><b>${fmt(total)}</b></div>${fundRows}<div class="kv"><span>소득세 ${st.incomeTaxRate}% (국가 수입)</span><b>${fmt(total * st.incomeTaxRate / 100)}</b></div>
+    <div class="note">국가 채용 직업은 국가예산에서, 기업 채용 직업은 그 기업 예산에서 급여가 나가요. 예산이 모자라도 급여는 지급되고 그 계좌가 마이너스(적자)가 돼요.<br>‘급여일마다’로 정한 세금과 ${st.rentOnPayday ? '자리 임대료 정산도' : ''} 함께 처리돼요. 오늘 자동 급여는 다시 지급되지 않아요.</div><div class="fld"><span>지급 대상 (비우면 전체 · 위 금액은 전체 기준)</span></div>${pickStudents('pay-pick')}`,
+    [{ label: '취소', cls: 'ghost' }, { label: '지급하기', onClick: () => act('tPayroll', { userIds: picked('pay-pick') }) }], { wide: true });
+}
+async function quick(action, label) { if (await confirmBox(`${label}을(를) 지금 실행할까요?`, '실행')) run(action, {}); }
+function overrideModal() {
+  const ov = S.d.settings.marketOverride || {};
+  modal('✍️ 수동 시세', `${fld('코스피 실제 지수 (0 = 실제 시세)', inp('ov-k', ov.kospi || 0, 'number', 'step="0.01"'))}${fld('S&amp;P500 실제 지수 (0 = 실제 시세)', inp('ov-s', ov.spx || 0, 'number', 'step="0.01"'))}<div class="note">1주 가격은 지수 ÷ ${S.d.market.div || 100}로 자동 계산돼요. (예: 코스피 5000 → 1주 50)</div>`,
+    [{ label: '취소', cls: 'ghost' }, { label: '적용', onClick: () => act('tMarketOverride', { kospi: val('ov-k'), spx: val('ov-s') }) }]);
+}
+function secAdjModal(id) {
+  const u = S.d.users.find(x => x.id === id);
+  modal(`📈 ${esc(u.name)} 증권계좌 조정`, `${fld('예수금', inp('sa-c', Math.round(u.secCash), 'number'))}<div class="grid2">${fld('코스피 주식 수', inp('sa-ku', u.kospiUnits, 'number', 'step="0.000001"'))}${fld('코스피 원금', inp('sa-kc', u.kospiCost, 'number'))}${fld('S&amp;P 주식 수', inp('sa-su', u.spxUnits, 'number', 'step="0.000001"'))}${fld('S&amp;P 원금', inp('sa-sc', u.spxCost, 'number'))}</div>${fld('기록(메모)', inp('sa-m', '', 'text', 'placeholder="조정 사유"'))}<div class="note">주식 수 × 1주 가격(코스피 ${fmt(S.d.market.kospi, 2)} · S&amp;P ${fmt(S.d.market.spx, 2)}) = 평가금액. 학생 화면에 바로 반영돼요.</div>`,
+    [{ label: '취소', cls: 'ghost' }, { label: '저장', onClick: () => act('tAdjustSec', { userId: id, secCash: val('sa-c'), kospiUnits: val('sa-ku'), kospiCost: val('sa-kc'), spxUnits: val('sa-su'), spxCost: val('sa-sc'), memo: val('sa-m') }) }]);
+}
+function auctionAdminCard(a) {
+  const bids = S.d.bids.filter(b => b.auctionId === a.id);
+  const stt = { ready: '대기', open: '진행 중', closed: '낙찰', unsold: '유찰', cancelled: '취소' }[a.status];
+  let ctl = '';
+  if (a.status === 'ready') ctl = `<button class="btn" onclick="run('tAuctionOpen',{id:'${a.id}'})">▶ 경매 시작</button><button class="btn ghost" onclick="auctionModal('${a.id}')">수정</button><button class="btn danger" onclick="delAuction('${a.id}')">삭제</button>`;
+  if (a.status === 'open') ctl = `<button class="btn" onclick="run('tAuctionRaise',{id:'${a.id}'})">📣 호가 +${fmt(a.increment)}</button><button class="btn ghost" onclick="askModal('${a.id}')">호가 직접 부르기</button><button class="btn ghost" onclick="leaderModal('${a.id}')">✋ 손든 학생 지정</button><button class="btn up-btn" onclick="closeAuction('${a.id}')">🔨 낙찰 마감</button><button class="btn danger" onclick="run('tAuctionUnsold',{id:'${a.id}'})">유찰</button>`;
+  if (a.status === 'closed' || a.status === 'unsold') ctl = `<button class="btn sm danger" onclick="delAuction('${a.id}')">기록 삭제</button>`;
+  const done = a.status === 'closed';
+  return `<section class="card c2 ${a.status === 'open' ? 'auction-live' : ''}" style="${a.status === 'open' ? 'flex-direction:column' : ''}"><div class="card-h">${esc(a.emoji)} ${esc(a.title)} <span class="pill ${a.status === 'open' ? 'red' : a.status === 'closed' ? 'green' : 'gray'}">${stt}</span></div>
+    ${a.desc ? `<p class="muted" style="margin:0">${esc(a.desc)}</p>` : ''}
+    <div class="au-stats" style="width:100%"><div><small>시작가</small><b>${fmt(a.startPrice)}</b></div><div><small>호가</small><b>${fmt(a.askPrice)}</b></div><div><small>${done ? '낙찰가' : '최고가'}</small><b>${done ? fmt(a.finalPrice) : a.leaderId ? fmt(a.currentPrice) : '-'}</b></div><div><small>${done ? '낙찰자' : '최고 입찰자'}</small><b>${done ? esc(uname(a.winnerId)) : a.leaderId ? esc(uname(a.leaderId)) : '없음'}</b></div></div>
+    <div class="btn-row wrap">${ctl}</div>
+    ${bids.length ? `<details style="width:100%"><summary>입찰 기록 ${bids.length}건</summary><ul class="list compact">${bids.map(b => `<li><span>${esc(uname(b.userId))}</span><small>${dt(b.ts)}</small><b>${fmt(b.amount)}</b></li>`).join('')}</ul></details>` : ''}</section>`;
+}
+function auctionModal(id) {
+  const a = id ? S.d.auctions.find(x => x.id === id) : { title: '', emoji: '🎁', desc: '', startPrice: 50, increment: 10 };
+  modal(id ? '🔨 경매 수정' : '🔨 경매 물건 등록', `<div class="grid2">${fld('물건 이름', inp('au-t', a.title))}${fld('이모티콘', inp('au-e', a.emoji))}</div>${fld('설명', inp('au-d', a.desc))}<div class="grid2">${fld('시작가', inp('au-s', a.startPrice, 'number'))}${fld('호가 단위', inp('au-i', a.increment, 'number'))}</div>`,
+    [{ label: '취소', cls: 'ghost' }, { label: '저장', onClick: () => act('tSaveAuction', { auction: { id: id || '', title: val('au-t'), emoji: val('au-e'), desc: val('au-d'), startPrice: val('au-s'), increment: val('au-i') } }) }]);
+}
+function askModal(id) {
+  const a = S.d.auctions.find(x => x.id === id);
+  modal('📣 호가 부르기', fld('새 호가', inp('ask-p', Math.max(a.askPrice, a.currentPrice) + a.increment, 'number')) + '<div class="note">학생들은 이 가격 이상으로 입찰할 수 있어요.</div>',
+    [{ label: '취소', cls: 'ghost' }, { label: '호가 적용', onClick: () => act('tAuctionRaise', { id, price: val('ask-p') }) }]);
+}
+function leaderModal(id) {
+  const a = S.d.auctions.find(x => x.id === id), us = S.d.users.filter(u => u.active).sort(byNum);
+  modal('✋ 손든 학생 지정', `${fld('학생', sel('ld-u', us.map(u => [u.id, `${u.number ? u.number + '. ' : ''}${u.name} (잔액 ${fmt(u.bank)})`]), a.leaderId))}${fld('가격', inp('ld-p', minBid(a), 'number'))}<div class="note">교실에서 손을 든 학생을 최고 입찰자로 기록해요. 마감하면 이 가격으로 낙찰돼요.</div>`,
+    [{ label: '취소', cls: 'ghost' }, { label: '지정', onClick: () => act('tAuctionLeader', { id, userId: val('ld-u'), price: val('ld-p') }) }]);
+}
+async function closeAuction(id) {
+  const a = S.d.auctions.find(x => x.id === id);
+  const msg = a.leaderId ? `<b>${esc(uname(a.leaderId))}</b>에게 <b>${fmt(a.currentPrice)}</b>에 낙찰할까요? 계좌에서 바로 빠져나가요.` : '입찰자가 없어요. 유찰 처리할까요?';
+  if (await confirmBox(msg, '낙찰 마감')) run('tAuctionClose', { id });
+}
+async function delAuction(id) { if (await confirmBox('이 경매를 삭제할까요?', '삭제', true)) run('tDeleteAuction', { id }); }
+function boardModal(id) {
+  const b = id ? S.d.boards.find(x => x.id === id) : { name: '', icon: '📋', desc: '', visible: true, order: S.d.boards.length + 1 };
+  modal(id ? '📋 게시판 설정' : '📋 게시판 만들기', `<div class="grid2">${fld('게시판 이름', inp('b-n', b.name))}${fld('아이콘', inp('b-i', b.icon))}</div>${fld('설명', inp('b-d', b.desc))}${fld('순서', inp('b-o', b.order, 'number'))}${tog('b-v', b.visible, '학생에게 공개')}`,
+    [{ label: '취소', cls: 'ghost' }, { label: '저장', onClick: () => act('tSaveBoard', { board: { id: id || '', name: val('b-n'), icon: val('b-i'), desc: val('b-d'), order: val('b-o'), visible: chk('b-v') } }) }]);
+}
+async function delBoard(id) { if (await confirmBox('게시판과 안의 글을 모두 삭제할까요?', '삭제', true)) run('tDeleteBoard', { id }); }
+function postModal(id) {
+  const p = id ? S.d.posts.find(x => x.id === id) : { boardId: S.sub.board, title: '', content: '', visible: true, pinned: false };
+  modal(id ? '✏️ 글 수정' : '✏️ 글쓰기', `${fld('게시판', sel('p-b', S.d.boards.map(b => [b.id, b.icon + ' ' + b.name]), p.boardId))}${fld('제목', inp('p-t', p.title))}${fld('내용', `<textarea class="in" id="p-c">${esc(p.content)}</textarea>`)}${tog('p-v', p.visible, '학생에게 공개')}${tog('p-p', p.pinned, '맨 위에 고정')}`,
+    [{ label: '취소', cls: 'ghost' }, { label: '저장', onClick: () => act('tSavePost', { post: { id: id || '', boardId: val('p-b'), title: val('p-t'), content: val('p-c'), visible: chk('p-v'), pinned: chk('p-p') } }) }], { wide: true });
+}
+async function delPost(id) { if (await confirmBox('이 글을 삭제할까요?', '삭제', true)) run('tDeletePost', { id }); }
+
+/* ---------- 체크리스트(교사) ---------- */
+function ckTargets(c) { return S.d.users.filter(u => u.active && !c.excluded.includes(u.id)).sort(byNum); }
+function ckOn(c, uid) { const q = S.ckq[c.id]; return q && uid in q ? q[uid] : !!c.checks[uid]; } // 저장 대기 중인 체크를 먼저 반영
+function ckStats(c) { const t = ckTargets(c), done = t.filter(u => ckOn(c, u.id)).length; return { t, total: t.length, done, left: t.length - done }; }
+function tChecklists() {
+  const D = S.d, f = S.sub.ckf || 'open';
+  const all = D.checklists.map(c => ({ c, s: ckStats(c) }));
+  // 방금 체크한 체크리스트는 다 끝나도 화면을 떠날 때까지 ‘진행 중’에 남겨 둠(갑자기 사라지지 않게)
+  const isOpen = x => x.s.left > 0 || !x.s.total || S.ckKeep[x.c.id];
+  const open = all.filter(isOpen), fin = all.filter(x => !isOpen(x));
+  const rows = (f === 'open' ? open : f === 'done' ? fin : all).sort((a, b) => byDue(a.c, b.c));
+  const flt = [['open', `진행 중 ${open.length}`], ['done', `모두 완료 ${fin.length}`], ['all', `전체 ${all.length}`]];
+  return `<div class="ck-top"><div class="tabs">${flt.map(([k, l]) => `<button class="tab ${f === k ? 'on' : ''}" onclick="S.sub.ckf='${k}';render()">${l}</button>`).join('')}</div><small class="muted" id="ck-st">${S.ckMsg || '이름을 누르면 바로 저장돼요.'}</small></div>
+    ${rows.length ? `<div class="bento">${rows.map(x => ckCard(x.c, x.s)).join('')}</div>` : card(empty(f === 'done' ? '모든 학생이 끝낸 체크리스트가 여기 모여요.' : '진행 중인 체크리스트가 없어요. ＋ 체크리스트 만들기를 눌러 보세요.'))}`;
+}
+function ckCard(c, s) {
+  const di = dueInfo(c.due, s.total && !s.left), late = !!c.due && c.due < S.d.today, pct = s.total ? Math.round(s.done / s.total * 100) : 0;
+  const ex = c.excluded.map(id => S.d.users.find(u => u.id === id)).filter(Boolean);
+  return `<section class="card c4 ck-card" data-ck="${c.id}" data-late="${late ? 1 : 0}">
+    <div class="ck-h"><div class="ck-t"><h3>${esc(c.title)}</h3><div class="post-h"><span class="pill ${di.cls}">${di.t}</span>${c.visible ? '' : '<span class="pill gray">🔒 학생에게 숨김</span>'}${ex.length ? `<span class="pill gray">🚫 제외 ${ex.length}명</span>` : ''}</div>${c.desc ? `<small class="muted">${esc(c.desc)}</small>` : ''}</div>
+      <div class="ck-prog"><b data-cnt>${s.done} / ${s.total}명</b><div class="meter"><i data-bar style="width:${pct}%"></i></div></div></div>
+    ${s.total ? `<div class="ck-grid">${s.t.map(u => { const on = ckOn(c, u.id); return `<label class="ck-i ${on ? 'on' : late ? 'late' : ''}" ${on && c.checks[u.id] ? `title="${dt(c.checks[u.id])} 체크"` : ''}><input type="checkbox" data-u="${u.id}" ${on ? 'checked' : ''} onchange="ckToggle('${c.id}',this)"><span>${u.number ? u.number + '. ' : ''}${esc(u.name)}</span></label>`; }).join('')}</div>` : empty('대상 학생이 없어요.')}
+    ${ex.length ? `<small class="muted ck-ex">🚫 제외: ${ex.map(u => esc(u.name)).join(', ')}</small>` : ''}
+    <div class="btn-row sm"><button class="btn sm ghost" onclick="ckAll('${c.id}',true)">모두 체크</button><button class="btn sm ghost" onclick="ckAll('${c.id}',false)">모두 해제</button><span style="flex:1"></span><button class="btn sm ghost" onclick="checklistModal('${c.id}')">✏️ 수정</button><button class="btn sm danger" onclick="delChecklist('${c.id}')">삭제</button></div>
+  </section>`;
+}
+function ckPaint(cid) {
+  const box = document.querySelector(`[data-ck="${cid}"]`); if (!box) return;
+  const late = box.dataset.late === '1', ins = [...box.querySelectorAll('input[data-u]')], d = ins.filter(i => i.checked).length;
+  ins.forEach(i => { const l = i.closest('.ck-i'); l.classList.toggle('on', i.checked); l.classList.toggle('late', !i.checked && late); });
+  box.querySelector('[data-cnt]').textContent = `${d} / ${ins.length}명`;
+  box.querySelector('[data-bar]').style.width = (ins.length ? Math.round(d / ins.length * 100) : 0) + '%';
+}
+function ckToggle(cid, el) {
+  (S.ckq[cid] = S.ckq[cid] || {})[el.dataset.u] = el.checked;
+  S.ckKeep[cid] = true; ckPaint(cid); ckSave();
+}
+async function ckAll(cid, on) {
+  const box = document.querySelector(`[data-ck="${cid}"]`); if (!box) return;
+  const ins = [...box.querySelectorAll('input[data-u]')].filter(i => i.checked !== on);
+  if (!ins.length) return;
+  if (!on && !(await confirmBox(`체크된 ${ins.length}명을 모두 해제할까요?`, '모두 해제', true))) return;
+  ins.forEach(i => { i.checked = on; (S.ckq[cid] = S.ckq[cid] || {})[i.dataset.u] = on; });
+  S.ckKeep[cid] = true; ckPaint(cid); ckSave(150);
+}
+// 체크는 바로 화면에 반영하고, 잠깐 모았다가 한 번에 저장(여러 명을 빠르게 눌러도 요청 1번)
+let ckTimer = null;
+function ckPending() { return Object.keys(S.ckq).length > 0; }
+function ckStatus(m) { S.ckMsg = m; const el = $('#ck-st'); if (el) el.textContent = m; }
+function ckSave(ms = 700) { clearTimeout(ckTimer); ckStatus('💾 저장 중…'); ckTimer = setTimeout(ckFlush, ms); }
+async function ckFlush() {
+  clearTimeout(ckTimer);
+  if (!ckPending() || !S.token) return;
+  if (S.busy) { ckTimer = setTimeout(ckFlush, 300); return; } // 자동 동기화가 끝난 뒤 저장(순서 꼬임 방지)
+  const q = S.ckq; S.ckq = {}; S.busy = true;
+  try {
+    const r = await api('tChecklistMark', { marks: q });
+    if (r && r.data) S.d = r.data;
+    if (!ckPending()) ckStatus(`✓ 저장됨 ${dt(new Date().toISOString()).split(' ')[1]}`);
+  } catch (e) {
+    toast('체크를 저장하지 못했어요: ' + e.message, 'err', 5000);
+    ckStatus('⚠️ 저장 실패 · 다시 눌러 주세요');
+  } finally { S.busy = false; }
+  if (!S.d) return;
+  if (S.page === 'board' && S.sub.board === CK) render(); else if (canRender()) render(); else renderNav();
+}
+window.addEventListener('beforeunload', e => { if (ckPending()) { ckFlush(); e.preventDefault(); e.returnValue = ''; } });
+function checklistModal(id) {
+  const c = id ? S.d.checklists.find(x => x.id === id) : { title: '', desc: '', due: '', excluded: [], visible: true };
+  if (!c) { toast('체크리스트를 찾을 수 없어요.', 'err'); return; }
+  const t0 = S.d.today, quick = [['오늘', t0], ['내일', addDays(t0, 1)], ['일주일 뒤', addDays(t0, 7)], ['기한 없음', '']];
+  modal(id ? '✏️ 체크리스트 수정' : '✅ 체크리스트 만들기',
+    `${fld('이름', inp('cl-t', c.title, 'text', 'maxlength="60" placeholder="예) 수학 익힘책 24~25쪽"'))}
+    ${fld('설명 (선택)', inp('cl-d', c.desc, 'text', 'maxlength="300" placeholder="학생 화면에 함께 보여요"'))}
+    <div class="fld"><span>기한 (선택)</span><input type="date" class="in" id="cl-due" value="${esc(c.due)}">
+      <div class="btn-row" style="margin-top:2px">${quick.map(([l, v]) => `<button type="button" class="btn sm ghost" onclick="document.getElementById('cl-due').value='${v}'">${l}</button>`).join('')}</div>
+      <em>기한이 지나도 체크되지 않은 학생은 빨갛게 표시되고, 학생 화면에도 ‘기한 지남’으로 보여요.</em></div>
+    <div class="fld"><span>대상에서 제외할 학생</span><em>체크한 학생은 이 체크리스트에서 빠지고, 그 학생 화면에도 보이지 않아요. (전학·결석 등)</em></div>${pickStudents('cl-x', c.excluded)}
+    ${tog('cl-v', c.visible, '학생 화면에 보이기')}`,
+    [{ label: '취소', cls: 'ghost' }, { label: '저장', onClick: () => act('tSaveChecklist', { checklist: { id: id || '', title: val('cl-t'), desc: val('cl-d'), due: val('cl-due'), excluded: picked('cl-x'), visible: chk('cl-v') } }) }], { wide: true });
+}
+async function delChecklist(id) {
+  const c = S.d.checklists.find(x => x.id === id); if (!c) return;
+  if (await confirmBox(`<b>${esc(c.title)}</b> 체크리스트와 체크 기록을 삭제할까요? 되돌릴 수 없어요.`, '삭제', true)) { delete S.ckq[id]; run('tDeleteChecklist', { id }); }
+}
+function productModal(id, cat, coId) {
+  const D = S.d, p = id ? D.products.find(x => x.id === id) : { name: '', emoji: cat === '벌금' ? '🚨' : '🎁', price: 50, category: cat || '상품', stock: -1, active: true, desc: '', companyId: coId || (coOf(S.sub.co) ? S.sub.co : '') };
+  const fine = p.category === '벌금';
+  if (!fine && !D.companies.length) return toast('상품을 팔 기업을 먼저 만들어 주세요. (🏢 기업 → ＋ 기업 만들기)', 'warn', 4500);
+  const coSel = fine ? '' : fld('파는 기업', sel('pr-co', D.companies.map(c => [c.id, `${c.emoji} ${c.name}${c.active ? '' : ' (영업 중지)'}`]), coOf(pCo(p)) ? pCo(p) : D.companies[0].id), '팔리면 이 기업 예산으로 들어가요');
+  // 새로 만들 때는 지금 화면(기업/법위반)의 종류로 고정. 수정할 때만 종류를 옮길 수 있음
+  modal(id ? (fine ? '✏️ 법위반 항목 수정' : '✏️ 상품 수정') : (fine ? '🚨 법위반 항목 추가' : '🎁 상품 등록'),
+    `<div class="grid2">${fld(fine ? '법위반 내용' : '상품 이름', inp('pr-n', p.name))}${fld('이모티콘', inp('pr-e', p.emoji))}${fld(fine ? '벌금액' : '가격', inp('pr-p', p.price, 'number'))}${fine ? '' : fld('재고', inp('pr-s', p.stock, 'number'), '-1 = 무제한')}${coSel}${id ? fld('종류', sel('pr-c', [['상품', '🏢 상품(기업 판매)'], ['벌금', '🚨 법위반 항목']], p.category), '바꾸면 다른 메뉴로 옮겨져요') : ''}</div>${fld('설명', inp('pr-d', p.desc))}${tog('pr-a', p.active, fine ? '사용' : '사용 (학생 기업 화면에 보이기)')}`,
+    [{ label: '취소', cls: 'ghost' }, { label: '저장', onClick: () => act('tSaveProduct', { product: { id: id || '', name: val('pr-n'), emoji: val('pr-e'), price: val('pr-p'), category: id ? val('pr-c') : p.category, stock: fine ? -1 : val('pr-s'), desc: val('pr-d'), active: chk('pr-a'), companyId: fine ? '' : val('pr-co') } }) }], { wide: true });
+}
+/* 기업 만들기 · 수정 · 삭제, 상품 옮기기 */
+function companyModal(id) {
+  const D = S.d, c = id ? coOf(id) : { name: '', emoji: '🏢', desc: '', active: true, order: D.companies.length + 1 };
+  modal(id ? '✏️ 기업 정보 수정' : '🏢 기업 만들기', `<div class="grid2">${fld('기업 이름', inp('co-n', c.name, 'text', 'maxlength="30" placeholder="예) 바다 문구점"'))}${fld('이모티콘', inp('co-e', c.emoji))}</div>
+    <div class="optgrid sm">${CO_EMO.map(e => `<button class="opt" type="button" onclick="document.getElementById('co-e').value='${e}'">${e}</button>`).join('')}</div>
+    ${fld('소개', inp('co-d', c.desc, 'text', 'maxlength="120" placeholder="예) 학용품과 쿠폰을 팔아요."'))}${fld('보이는 순서', inp('co-o', c.order, 'number'))}${tog('co-a', c.active, '영업 중 (학생에게 상품 보이기)')}
+    <div class="note">영업을 멈추면 학생 화면에서 이 기업의 상품이 숨겨지고 기업 세금도 부과되지 않아요. 예산 계좌와 직원 급여는 그대로예요.</div>`,
+    [{ label: '취소', cls: 'ghost' }, { label: '저장', onClick: () => act('tSaveCompany', { company: { id: id || '', name: val('co-n'), emoji: val('co-e'), desc: val('co-d'), order: val('co-o'), active: chk('co-a') } }) }]);
+}
+function delCompany(id) {
+  const D = S.d, c = coOf(id); if (!c) return;
+  const ps = D.products.filter(p => p.category === '상품' && pCo(p) === id), js = D.jobs.filter(j => empOf(j) === id), bal = fundOf(id).balance;
+  const others = D.companies.filter(x => x.id !== id);
+  const opts = [['', others.length ? '(옮기지 않음 · 직업은 국가 채용으로)' : '(다른 기업 없음)'], ...others.map(x => [x.id, `${x.emoji} ${x.name}`])];
+  modal(`🗑️ [${esc(c.name)}] 기업 삭제`, `<div class="kv"><span>🎁 상품</span><b>${ps.length}개</b></div><div class="kv"><span>💼 이 기업이 채용한 직업</span><b>${js.length ? esc(js.map(j => j.name).join(', ')) : '없음'}</b></div><div class="kv"><span>💳 남은 예산</span><b class="${bal < 0 ? 'minus' : ''}">${fmt(bal)}</b></div>
+    ${fld('상품·직업을 옮길 기업', sel('dc-to', opts, others[0] ? others[0].id : ''))}
+    <div class="note bad">상품은 고른 기업으로 옮겨져요${ps.length ? ' (상품이 있으면 꼭 골라야 해요)' : ''}. 직업은 고른 기업으로, 고르지 않으면 국가 채용으로 바뀌어요. 남은 예산은 국가예산으로 들어가요${bal < 0 ? ' (적자는 국가예산이 메워요)' : ''}. 지난 거래 내역은 남아요.</div>`,
+    [{ label: '취소', cls: 'ghost' }, { label: '삭제', cls: 'danger', onClick: () => act('tDeleteCompany', { id, moveTo: val('dc-to') }) }]);
+}
+function productMoveModal() {
+  const D = S.d, cos = D.companies, list = D.products.filter(p => p.category === '상품');
+  if (!cos.length || (cos.length < 2 && !list.some(p => !coOf(pCo(p))))) return toast('상품을 옮기려면 기업이 2개 이상 있어야 해요.', 'warn');
+  const groups = cos.map(c => [`${esc(c.emoji)} ${esc(c.name)}`, list.filter(p => pCo(p) === c.id)]).concat([['❔ 기업이 없는 상품', list.filter(p => !coOf(pCo(p)))]]).filter(g => g[1].length);
+  modal('📦 상품을 다른 기업으로 옮기기', `${fld('어느 기업으로 옮길까요?', sel('pm-to', cos.map(c => [c.id, `${c.emoji} ${c.name}`]), cos[0] ? cos[0].id : ''))}
+    <div class="fld"><span>옮길 상품 고르기</span></div><div class="pick" id="pm-pick">${groups.map(([t, ps]) => `<div class="pick-co">${t}</div><div class="pick-grid">${ps.map(p => `<label class="pick-i"><input type="checkbox" data-u="${p.id}"><span>${esc(p.emoji)} ${esc(p.name)}</span></label>`).join('')}</div>`).join('')}</div>
+    <div class="note">옮긴 다음 판매부터 새 기업의 예산으로 들어가요. 가격·재고·판매 수는 그대로예요.</div>`,
+    [{ label: '취소', cls: 'ghost' }, { label: '옮기기', onClick: () => act('tMoveProducts', { ids: picked('pm-pick'), to: val('pm-to') }) }], { wide: true });
+}
+/* 예산 계좌(국가·기업) 이체 · 예산 추가 */
+function fundTransferModal(from, to) {
+  const D = S.d, st = D.settings, bal = fundOf(from).balance;
+  const opts = [['nation', '🏛️ 국가예산'], ...D.companies.map(c => [c.id, `${c.emoji} ${c.name} (기업)`])].filter(o => o[0] !== from);
+  opts.push(['students', '👥 학생 은행 계좌로 지급 (1명당 금액)']);
+  const first = opts.some(o => o[0] === to) ? to : opts[0][0];
+  const rule = from === 'nation'
+    ? `<div class="note">🏛️ 국가예산은 <b>잔액 안에서만</b> 보낼 수 있어요. 모자라면 ➕ 예산 추가로 먼저 채워 주세요. 기업을 고르면 그 기업 예산 계좌로, 학생을 고르면 학생 은행 계좌로 바로 들어가요.</div>`
+    : `<div class="note">🏢 기업 계좌는 잔액보다 많이 보내도 돼요. 모자란 만큼 계좌가 <b>마이너스(적자)</b>가 되고, 이자 지급일마다 <b>대출 이자 ${st.coLoanRate}%</b>가 붙어요.</div>`;
+  modal(`💸 ${esc(fundLabel(from))} 계좌에서 이체`, `<div class="kv"><span>보내는 계좌 잔액</span><b class="${bal < 0 ? 'minus' : ''}">${fmt(bal)} ${esc(st.currencyName)}</b></div>
+    ${fld('받는 곳', sel('ft-to', opts, first, `onchange="document.getElementById('ft-stu').hidden=this.value!=='students'"`))}
+    ${fld('금액', inp('ft-a', '', 'number', 'min="1" inputmode="numeric"'), '학생에게 지급할 때는 1명당 금액')}
+    ${fld('메모', inp('ft-m', '', 'text', `maxlength="60" placeholder="${from === 'nation' ? '예) 기업 지원금 · 학급 행사 지원금' : '예) 학급 행사 후원'}"`))}
+    <div id="ft-stu" ${first === 'students' ? '' : 'hidden'}><div class="fld"><span>받을 학생</span></div>${pickStudents('ft-pick')}</div>
+    ${rule}`,
+    [{ label: '취소', cls: 'ghost' }, { label: '보내기', onClick: () => act('tFundTransfer', { from, to: val('ft-to'), amount: val('ft-a'), memo: val('ft-m'), userIds: val('ft-to') === 'students' ? picked('ft-pick') : [] }) }], { wide: true });
+}
+/* 기업 계좌 이자 안내(잔액이 있으면 예금 이자, 마이너스면 대출 이자) */
+function coRateNote(bal) {
+  const st = S.d.settings, when = schedText(st.interestSchedule);
+  if (bal < 0) return `<div class="note bad">⚠️ 적자예요. 거래는 그대로 할 수 있지만 이자 지급일(${when})마다 <b>대출 이자 ${st.coLoanRate}%</b>(지금 잔액이면 약 ${fmt(Math.round(-bal * Number(st.coLoanRate) / 100))})가 빠져나가요.</div>`;
+  return `<small class="muted">💹 이자 지급일(${when})마다 잔액이 있으면 <b>예금 이자 ${st.coSavingsRate}%</b>${bal > 0 ? `(지금 잔액이면 약 ${fmt(Math.round(bal * Number(st.coSavingsRate) / 100))})` : ''}가 들어오고, 마이너스(적자)면 <b>대출 이자 ${st.coLoanRate}%</b>가 빠져나가요. 금리는 설정 ⚙️에서 바꿔요.</small>`;
+}
+function budgetAddModal() {
+  modal('➕ 국가예산 추가', `${fld('추가할 금액', inp('ba-a', '', 'number', 'min="1" inputmode="numeric"'))}${fld('내용', inp('ba-m', '', 'text', 'maxlength="80" placeholder="예) 2학기 예산 편성"'))}<div class="note">선생님이 국가예산 계좌에 돈을 더 넣어요. 학생 계좌에는 영향이 없어요. 거래 내역에 ‘예산 추가’로 남아요.</div>`,
+    [{ label: '취소', cls: 'ghost' }, { label: '➕ 추가', onClick: () => act('tLedger', { fund: 'nation', type: 'income', category: '예산 추가', amount: val('ba-a'), memo: val('ba-m') }) }]);
+}
+/* 감옥 */
+function jailModal(pid) {
+  const p = pid ? S.d.products.find(x => x.id === pid) : null;
+  modal('🔒 감옥 보내기', `<div class="grid2">${fld('사유', inp('jl-r', p ? p.name : '', 'text', 'maxlength="60" placeholder="예) 친구 물건을 허락 없이 가져감"'))}${fld('기간(일)', inp('jl-d', 3, 'number', 'min="1" max="60" inputmode="numeric"'), '오늘부터 셈 · 1~60일')}</div><div class="fld"><span>대상 학생</span></div>${pickStudents('jl-pick')}
+    <div class="note bad">🔒 감옥에 있는 동안 <b>직업이 정지</b>되어 급여가 들어오지 않고, 상품 구매·이체·주식·경매·자리 거래·벌금 납부 같은 <b>어떤 경제 활동도</b> 할 수 없어요. 기간이 끝나면 저절로 풀려요. 벌금도 매기려면 ‘벌금 고지’를 따로 해 주세요.</div>`,
+    [{ label: '취소', cls: 'ghost' }, { label: '🔒 감옥 보내기', cls: 'danger', onClick: () => act('tJail', { userIds: picked('jl-pick'), reason: val('jl-r'), days: val('jl-d') }) }], { wide: true });
+}
+async function releaseJail(id) {
+  const j = (S.d.jail || []).find(x => x.id === id); if (!j) return;
+  if (await confirmBox(`<b>${esc(uname(j.userId))}</b> 학생을 지금 석방할까요? (원래 ${md(j.until)}까지)`, '🔓 석방')) run('tRelease', { id });
+}
+async function delProduct(id) { if (await confirmBox('이 항목을 삭제할까요?', '삭제', true)) run('tDeleteProduct', { id }); }
+function fineModal(pid) {
+  const p = pid ? S.d.products.find(x => x.id === pid) : null;
+  modal('📮 벌금 고지', `<div class="grid2">${fld('사유', inp('fn-r', p ? p.name : ''))}${fld('금액', inp('fn-a', p ? p.price : '', 'number'))}</div><div class="fld"><span>대상 학생</span></div>${pickStudents('fn-pick')}<div class="note">학생의 ‘나의 정보’에 고지서가 나타나고, 학생이 직접 납부해요. 납부하지 않으면 강제 징수할 수 있어요.</div>`,
+    [{ label: '취소', cls: 'ghost' }, { label: '고지하기', cls: 'danger', onClick: () => act('tIssueFine', { userIds: picked('fn-pick'), reason: val('fn-r'), amount: val('fn-a') }) }], { wide: true });
+}
+async function collectFine(id) { if (await confirmBox('잔액과 관계없이 계좌에서 바로 징수할까요? (잔액이 부족하면 마이너스가 돼요)', '강제 징수', true)) run('tCollectFine', { id }); }
+// 예산 계좌 거래 내역(은행 통장처럼 기록 뒤 잔액 bal 표시)
+function ledgerList(rows) {
+  if (!rows.length) return empty('기록이 없어요.');
+  return `<ul class="list" style="max-height:480px;overflow:auto">${rows.map(l => `<li><div><b>${l.type === 'income' ? '🟦 입금' : '🟥 출금'} · ${esc(l.category)}</b><small>${esc(l.memo)}${l.memo ? ' · ' : ''}${dt(l.ts)}</small></div><div class="row-r"><div class="tx-a"><b class="${l.type === 'income' ? 'plus' : 'minus'}">${l.type === 'income' ? '+' : '-'}${fmt(l.amount)}</b>${l.bal !== undefined ? `<small>잔액 ${fmt(l.bal)}</small>` : ''}</div><button class="btn sm ghost" title="기록 삭제" onclick="delLedger('${l.id}')">✕</button></div></li>`).join('')}</ul>`;
+}
+function ledgerModal(fund, type = 'expense') {
+  const co = fund !== 'nation';
+  modal(`📒 ${esc(fundLabel(fund))} 계좌 기록`, `${fld('구분', sel('lg-t', [['expense', '지출 (계좌에서 빠짐)'], ['income', '수입 (계좌에 들어옴)']], type))}${fld('항목', inp('lg-c', type === 'expense' ? (co ? '기업 지출' : '학급 공동 지출') : '기타 수입'))}${fld('금액', inp('lg-a', '', 'number'))}${fld('내용', inp('lg-m', '', 'text', `placeholder="${co ? '예) 상품 재료 구입' : '예) 학급 파티 간식 구입'}"`))}<div class="note">학생 계좌에는 영향이 없어요. 다른 계좌나 학생에게 돈을 보낼 때는 ‘💸 이체하기’를 써요.</div>`,
+    [{ label: '취소', cls: 'ghost' }, { label: '기록', onClick: () => act('tLedger', { fund, type: val('lg-t'), category: val('lg-c'), amount: val('lg-a'), memo: val('lg-m') }) }]);
+}
+async function delLedger(id) { if (await confirmBox('이 거래 기록을 삭제할까요? 계좌 잔액이 그만큼 다시 계산돼요. (학생 계좌에는 영향 없음)', '삭제', true)) run('tDeleteLedger', { id }); }
+function taxTable(rules, showTarget) {
+  return `<div class="tbl-wrap"><table class="tbl"><thead><tr><th>세금</th>${showTarget ? '<th>대상</th>' : ''}<th>방식</th><th>세율·금액</th><th>부과 일정</th><th>상태</th><th>최근 부과</th><th></th></tr></thead><tbody>
+    ${rules.map(r => `<tr><td><b>${esc(r.name)}</b></td>${showTarget ? `<td><span class="pill ${r.target === 'company' ? 'orange' : ''}">${r.target === 'company' ? '🏢 기업' : '👤 학생'}</span></td>` : ''}<td>${kindText(r)}</td><td>${rateText(r)}</td><td>${schedText(r.schedule)}</td><td><span class="pill ${r.active ? 'green' : 'gray'}">${r.active ? '사용' : '중지'}</span></td><td>${esc(r.lastRun || '-')}</td><td><button class="btn sm" onclick="runTaxModal('${r.id}')">지금 부과</button><button class="btn sm ghost" onclick="taxRuleModal('${r.id}')">수정</button><button class="btn sm danger" onclick="delTaxRule('${r.id}')">삭제</button></td></tr>`).join('') || `<tr><td colspan="${showTarget ? 8 : 7}">${empty('세금 규칙이 없어요.')}</td></tr>`}
+  </tbody></table></div>`;
+}
+function taxRuleModal(id, target) {
+  const r = id ? S.d.taxRules.find(x => x.id === id) : { name: '', kind: target === 'company' ? 'salesPct' : 'fixed', rate: 10, schedule: target === 'company' ? 'monthly:1' : 'manual', active: true, target: target || 'student' };
+  const co = r.target === 'company';
+  modal(id ? `📜 ${co ? '기업 ' : ''}세금 수정` : (co ? '🏢 기업 세금 만들기' : '📜 학생 세금 만들기'),
+    `${fld('세금 이름', inp('tx-n', r.name, 'text', `placeholder="${co ? '예) 법인세, 기업 전기료, 환경 부담금' : '예) 전기세, 자리세, 환경세'}"`))}<div class="grid2">${fld('부과 방식', sel('tx-k', Object.entries(co ? CO_KIND : KIND), r.kind))}${fld('세율(%) 또는 금액', inp('tx-r', r.rate, 'number', 'step="0.1" min="0"'), '방식이 ‘정액’이면 금액, 아니면 %')}</div>
+     ${fld('부과 일정', schedPicker('tx-s', r.schedule, [['payday', '급여일마다'], ['manual', '수동(버튼으로만)'], ['date', '특정 날짜(특별한 날)']]))}${tog('tx-a', r.active, '사용')}
+     <div class="note">${co ? '🏢 영업 중인 모든 기업의 예산에서 빠져나가 국가예산 수입이 돼요. ‘매출의 %’는 지난번 부과 뒤의 상품 판매 수입(처음에는 최근 30일)으로 계산해요.' : '👤 학생 은행 계좌에서 빠져나가 국가예산 수입이 돼요. (잔액이 모자라면 마이너스)'}</div>`,
+    [{ label: '취소', cls: 'ghost' }, { label: '저장', onClick: () => act('tSaveTaxRule', { rule: { id: id || '', name: val('tx-n'), kind: val('tx-k'), rate: val('tx-r'), schedule: schedRead('tx-s'), active: chk('tx-a'), target: co ? 'company' : 'student' } }) }], { wide: true });
+}
+function runTaxModal(id) {
+  const r = S.d.taxRules.find(x => x.id === id);
+  if (r.target === 'company') {
+    const open = S.d.companies.filter(c => c.active);
+    const est = r.kind === 'fixed' ? `약 ${fmt(r.rate * open.length)}` : r.kind === 'balancePct' ? `약 ${fmt(sum(open, c => Math.round(Math.max(0, fundOf(c.id).balance) * r.rate / 100)))}` : '매출에 따라 달라요';
+    return modal(`🏢 ${esc(r.name)} 지금 부과`, `<div class="kv"><span>방식</span><b>${kindText(r)} · ${rateText(r)}</b></div><div class="kv"><span>대상</span><b>영업 중인 기업 ${open.length}곳</b></div><div class="kv"><span>예상 세금 합계</span><b>${est}</b></div><div class="note">각 기업 예산에서 빠져나가 국가예산 수입이 돼요. (예산이 모자라면 기업 계좌가 마이너스)</div>`,
+      [{ label: '취소', cls: 'ghost' }, { label: '부과하기', cls: 'danger', onClick: () => act('tRunTax', { id }) }]);
+  }
+  modal(`🏛️ ${esc(r.name)} 지금 부과`, `<div class="kv"><span>방식</span><b>${kindText(r)} · ${rateText(r)}</b></div><div class="note">세금은 납부 즉시 학생 계좌에서 빠져나가고 국가예산 수입이 돼요. (잔액이 부족하면 마이너스)</div><div class="fld"><span>대상 (비우면 전체)</span></div>${pickStudents('tx-pick')}`,
+    [{ label: '취소', cls: 'ghost' }, { label: '부과하기', cls: 'danger', onClick: () => act('tRunTax', { id, userIds: picked('tx-pick') }) }], { wide: true });
+}
+async function delTaxRule(id) { if (await confirmBox('이 세금 규칙을 삭제할까요?', '삭제', true)) run('tDeleteTaxRule', { id }); }
+function apprCard(a) {
+  const from = S.d.users.find(u => u.id === a.fromId), to = S.d.users.find(u => u.id === a.toId);
+  const short = from && from.bank < a.amount;
+  return `<section class="card c2"><div class="card-h">${APPR[a.type] || a.type} <small class="muted">${dt(a.ts)}</small></div>
+    <div class="appr-flow"><div>${avatar(from && from.character, 48)}<b>${esc(uname(a.fromId))}</b><small class="muted">잔액 ${from ? fmt(from.bank) : '-'}</small></div><div class="arrow">➜<br><b>${fmt(a.amount)}</b></div><div>${avatar(to && to.character, 48)}<b>${esc(uname(a.toId))}</b></div></div>
+    ${a.memo ? `<div class="note">💬 ${esc(a.memo)}</div>` : ''}${short ? '<div class="note" style="color:var(--minus)">⚠️ 보내는 학생의 잔액이 부족해요.</div>' : ''}
+    <div class="btn-row"><button class="btn" onclick="run('tDecide',{id:'${a.id}',ok:true})">✅ 승인</button><button class="btn danger" onclick="run('tDecide',{id:'${a.id}',ok:false})">거절</button></div></section>`;
+}
+async function decideAll(ok) { if (await confirmBox(`대기 중인 결재를 모두 ${ok ? '승인' : '거절'}할까요?`, ok ? '모두 승인' : '모두 거절', !ok)) run('tDecideAll', { ok }); }
+function seatLayout() { run('tSeatLayout', { rows: val('sl-r'), cols: val('sl-c'), price: val('sl-p'), applyPrice: chk('sl-ap') }); }
+function seatEdit(id) {
+  const s = S.d.seats.find(x => x.id === id), us = [['', '없음 / 국가'], ...S.d.users.filter(u => u.active).sort(byNum).map(u => [u.id, u.name])];
+  modal(`🪑 ${esc(s.label)} 자리 관리`, `<div class="grid2">${fld('자리 이름', inp('se-l', s.label))}${fld('공시(국가) 가격', inp('se-p', s.price, 'number'))}${fld('소유자', sel('se-o', us, s.ownerId))}${fld('임차인', sel('se-t', us, s.tenantId))}${fld('판매 가격(개인 매물)', inp('se-sp', s.salePrice, 'number'))}${fld('임대료(급여일마다)', inp('se-r', s.rent, 'number'))}</div>${tog('se-fs', s.forSale, '판매 중')}${tog('se-fr', s.forRent, '임대 가능')}`,
+    [{ label: '취소', cls: 'ghost' }, { label: '저장', onClick: () => act('tSaveSeat', { seat: { id, label: val('se-l'), price: val('se-p'), ownerId: val('se-o'), tenantId: val('se-t'), salePrice: val('se-sp'), rent: val('se-r'), forSale: chk('se-fs'), forRent: chk('se-fr') } }) }], { wide: true });
+}
+function saveSet(build) { let o; try { o = build(); } catch (e) { return toast(e.message, 'err'); } run('tSaveSettings', { settings: o }); }
+function ruleRow(r) { return `<div class="rule-row"><input class="in" data-l value="${esc(r.label)}" placeholder="이름"><input class="in" data-d type="number" step="0.5" value="${esc(r.delta)}"><button class="btn sm ghost" type="button" onclick="this.parentNode.remove()">✕</button></div>`; }
+function addRuleRow() { document.getElementById('cr-rules').insertAdjacentHTML('beforeend', ruleRow({ label: '', delta: 1 })); }
+function saveRules() {
+  const rules = [...document.querySelectorAll('#cr-rules .rule-row')].map(r => ({ label: r.querySelector('[data-l]').value.trim(), delta: Number(r.querySelector('[data-d]').value) })).filter(r => r.label && r.delta);
+  saveSet(() => ({ creditRules: rules, creditStart: val('s-cs'), creditMin: val('s-cmin'), creditMax: val('s-cmax') }));
+}
+async function resetIndex() { if (await confirmBox('지금 가격을 기준으로 물가지수를 100으로 다시 시작할까요?', '재설정')) run('tResetIndex', {}); }
+function backupNote(st) {
+  const b = st.lastBackup || {};
+  return `<div class="note">${b.url ? `📦 최근 백업: <a href="${esc(b.url)}" target="_blank" rel="noopener">${esc(b.name)}</a>` : '📦 아직 만든 백업이 없어요.'}<br>백업은 선생님 구글 드라이브에 스프레드시트 사본으로 저장돼요. 지난 기록을 보거나 되살릴 때 쓰세요.</div>`;
+}
+async function backupNow() { if (await confirmBox('지금 상태를 구글 드라이브에 스프레드시트 사본으로 백업할까요?', '백업')) run('tBackup', {}); }
+const RESET_INFO = {
+  year: ['🌱 새 학년도 시작', '학생 계정, 거래·세금 기록, 국가·기업 예산 계좌 기록(잔액이 0이 돼요), 신용점수 기록, 결재, 경매, 벌금 고지·감옥 기록, 자리 소유·임대, 체크리스트', '학급 이름·화폐·금리·세율·일정 같은 설정, 직업, 기업과 상품, 법위반 항목, 세금 규칙, 게시판, 자리 배치, 관리자 계정, 자동 실행'],
+  tx: ['🔄 거래·잔액만 초기화', '거래·세금 기록, 국가·기업 예산 계좌 기록(잔액이 0이 돼요), 잔액·투자, 신용점수(기준 점수로), 자리 소유·임대, 경매, 결재, 벌금 고지·감옥 기록', '학생 계정(아이디·비밀번호·직업·캐릭터), 직업, 기업과 상품, 법위반 항목, 세금 규칙, 게시판, 체크리스트, 자리 배치, 설정'],
+  all: ['🧨 전체 초기화', '학생 계정, 직업, 기업과 상품, 법위반 항목, 세금 규칙, 게시판, 자리 배치, 설정, 모든 기록', '관리자 계정, 자동 실행 (예시 데이터가 다시 들어가요)']
+};
+function resetData(scope) {
+  const [title, del, keep] = RESET_INFO[scope];
+  modal(title, `<div class="note bad">🗑️ <b>지워져요</b> · ${del}</div><div class="note ok">✅ <b>남아요</b> · ${keep}</div>
+    ${tog('rs-b', true, '지우기 전에 지금 상태를 백업하기 (구글 드라이브에 사본 저장)')}
+    ${scope !== 'all' ? tog('rs-p', scope === 'year', '상품·자리 가격을 물가 오르기 전으로 되돌리기') : ''}
+    ${scope === 'year' ? tog('rs-po', false, '게시글도 모두 지우기 (게시판은 남겨요)') : ''}
+    ${fld('계속하려면 <b>초기화</b>라고 입력하세요', inp('rs-c', ''), '지운 내용은 되돌릴 수 없어요. 백업에서만 다시 볼 수 있어요.')}`,
+    [{ label: '취소', cls: 'ghost' }, { label: scope === 'year' ? '새 학년도 시작' : '초기화', cls: 'danger', onClick: () => act('tReset', { scope, confirm: val('rs-c').trim(), backup: chk('rs-b'), restorePrices: chk('rs-p'), clearPosts: chk('rs-po') }) }], { wide: true });
+}
+
+/* =====================================================
+   [PWA] 앱 설치 · 서비스 워커 · 오프라인 표시
+   ===================================================== */
+let installEvt = null;
+const isStandalone = () => window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+const isIOS = () => /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+function showInstall() {
+  const box = $('#install-box'); if (!box) return;
+  if (isStandalone()) { box.hidden = true; return; }
+  if (installEvt) {
+    box.hidden = false; $('#install-btn').hidden = false;
+    $('#install-help').textContent = '홈 화면에 아이콘이 생기고 앱처럼 열려요.';
+  } else if (isIOS()) {
+    box.hidden = false; $('#install-btn').hidden = true;
+    $('#install-help').innerHTML = '📲 앱으로 쓰려면 Safari 아래쪽 <b>공유 버튼(□↑)</b> → <b>홈 화면에 추가</b>를 눌러요.';
+  } else box.hidden = true;
+}
+window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; showInstall(); });
+window.addEventListener('appinstalled', () => { installEvt = null; showInstall(); toast('앱을 설치했어요! 홈 화면에서 열어 보세요.', 'ok'); });
+async function installApp() {
+  if (!installEvt) return;
+  installEvt.prompt();
+  try { await installEvt.userChoice; } catch (e) {}
+  installEvt = null; showInstall();
+}
+function netBadge() { $('#offline').hidden = navigator.onLine; }
+window.addEventListener('online', () => { netBadge(); refresh(false); });
+window.addEventListener('offline', netBadge);
+// 앱을 다시 화면에 띄우면(다른 앱 갔다 오면) 바로 최신 정보 확인
+document.addEventListener('visibilitychange', () => { if (!document.hidden) refresh(false); });
+if ('serviceWorker' in navigator && location.protocol !== 'file:') {
+  window.addEventListener('load', () => { navigator.serviceWorker.register('sw.js').catch(e => console.warn('서비스 워커 등록 실패', e)); });
+}
+
+/* ---------- 시작 ---------- */
+window.addEventListener('resize', () => { if (window.innerWidth >= 1024) document.body.classList.remove('side-open'); });
+(async function boot() {
+  netBadge();
+  if (!API_OK) { showLogin(); $('#lg-err').textContent = '⚙️ 설치가 아직 끝나지 않았어요: index.html의 API_URL에 앱스크립트 웹앱 주소를 넣어 주세요.'; return; }
+  try {
+    const info = await api('publicInfo');
+    $('#lg-name').textContent = info.className;
+    $('#lg-emo').textContent = info.currencyEmoji;
+    $('#lg-cur').textContent = `화폐: ${info.currencyEmoji} ${info.currencyName}`;
+    document.title = info.className;
+  } catch (e) {}
+  const t = store.get('ce_token'), r = store.get('ce_role');
+  if (t && r) {
+    S.token = t; S.role = r;
+    loading(true);
+    try { S.d = await api(r === 'teacher' ? 'teacherData' : 'studentData'); enterApp(); }
+    catch (e) { S.token = null; showLogin(); }
+    finally { loading(false); }
+  } else showLogin();
+})();
+</script>
+</body>
+</html>
