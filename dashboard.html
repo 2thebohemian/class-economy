@@ -886,10 +886,10 @@ function speak(text, lang = 'en-US', rate = 0.85) {
 }
 
 /* ---------------- 서버 통신 ----------------
-   ① 학급 경제 나라 앱(GitHub) 안에서 열었을 때: 아래 DASH_API(앱스크립트 웹앱 /exec)로 fetch POST → Code.gs의 doPost
+   ① 학급 경제나라 앱(GitHub) 안에서 열었을 때: 아래 DASH_API(학급 경제나라 앱스크립트 웹앱 /exec)로 fetch POST → PWA.gs의 doPost → Dash.gs
    ② 앱스크립트 주소(/exec?inline=1)에서 열었을 때: google.script.run
    ③ 미리보기(주소 뒤에 ?preview 또는 ?preview=student): 이 기기에만 저장되는 예시 동작 */
-const DASH_API = 'https://script.google.com/macros/s/AKfycbzoioEfX_1i2Me3MxhfDrkw2sGwlEkDbfGxG7tCGTZe6FJCjeP43DlywYTUNCd2sxGLxQ/exec';
+const DASH_API = 'https://script.google.com/macros/s/AKfycbxVJZPbFESvW8JbXEmEAiW_2KNVqhmnAbVRRA3gbE_YpoK4pbyfuJC_0-BvGAOz011r/exec';   // 학급 경제나라와 같은 서버
 const ECON_URL = 'https://2thebohemian.github.io/class-economy/';
 const HAS_GAS = typeof google !== 'undefined' && google.script && google.script.run;
 const PREVIEW = !HAS_GAS && /[?&]preview\b/.test(location.search);
