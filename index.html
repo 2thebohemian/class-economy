@@ -746,6 +746,7 @@ function renderNav() {
   $('#side').innerHTML = `<div class="brand"><div class="logo">${esc(st.currencyEmoji)}</div><div><b>${esc(st.className)}</b><small>${S.role === 'teacher' ? '🧑‍🏫 관리자 모드' : '🧒 국민(학생) 모드'}</small></div></div>
     ${me ? `<div class="side-me">${avatar(me.character, 44)}<div><b>${esc(me.name)}</b><small>${D.myJail ? '🔒 감옥 · ' : ''}${esc(D.job ? D.job.name : '무직')} · ${fmt(me.bank)} ${esc(st.currencyName)}</small></div></div>` : ''}
     <nav class="side-nav">${allNav().map(([k, ic, l]) => `<button class="sn ${S.page === k ? 'on' : ''}" onclick="go('${k}')"><span>${ic}</span>${l}${badge(k)}</button>`).join('')}</nav>
+    ${canInstall() ? '<button class="sn" onclick="installApp()"><span>📲</span>앱으로 설치하기</button>' : ''}
     <button class="sn out" onclick="logout()"><span>🚪</span>로그아웃</button>`;
   $('#bottom').className = NAV[S.role].bottom.length > 6 ? 'many' : '';
   $('#bottom').innerHTML = NAV[S.role].bottom.map(([k, ic, l]) => `<button class="bn ${S.page === k ? 'on' : ''}" onclick="go('${k}')"><span class="bi">${ic}${badge(k)}</span><span class="bl">${l}</span></button>`).join('');
@@ -1993,24 +1994,46 @@ function resetData(scope) {
 let installEvt = null;
 const isStandalone = () => window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
 const isIOS = () => /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+// 어떤 브라우저인지(설치 방법이 브라우저마다 달라요)
+function browserKind() {
+  const ua = navigator.userAgent;
+  if (/KAKAOTALK|NAVER|Instagram|FBAN|FBAV|Line\/|DaumApps|everytimeApp|; wv\)/i.test(ua)) return 'inapp';
+  if (isIOS()) return /CriOS|FxiOS|EdgiOS|Whale/i.test(ua) ? 'ios-other' : 'ios';
+  if (/SamsungBrowser/i.test(ua)) return 'samsung';
+  if (/Whale/i.test(ua)) return 'whale';
+  return 'chrome';
+}
 function showInstall() {
   const box = $('#install-box'); if (!box) return;
-  if (isStandalone()) { box.hidden = true; return; }
-  if (installEvt) {
-    box.hidden = false; $('#install-btn').hidden = false;
-    $('#install-help').textContent = '홈 화면에 아이콘이 생기고 앱처럼 열려요.';
-  } else if (isIOS()) {
-    box.hidden = false; $('#install-btn').hidden = true;
-    $('#install-help').innerHTML = '📲 앱으로 쓰려면 Safari 아래쪽 <b>공유 버튼(□↑)</b> → <b>홈 화면에 추가</b>를 눌러요.';
-  } else box.hidden = true;
+  box.hidden = isStandalone(); // 설치한 앱 안에서만 숨김. 그 밖에는 교사·학생 모두 항상 보임
+  $('#install-btn').hidden = false;
+  $('#install-help').textContent = installEvt ? '홈 화면에 아이콘이 생기고 앱처럼 열려요.' : '버튼을 누르면 지금 쓰는 기기에 맞는 설치 방법이 나와요.';
 }
-window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; showInstall(); });
-window.addEventListener('appinstalled', () => { installEvt = null; showInstall(); toast('앱을 설치했어요! 홈 화면에서 열어 보세요.', 'ok'); });
+// 교사·학생 모두: 로그인 화면 + 로그인 뒤 옆 메뉴(☰)에서 설치할 수 있음
+function canInstall() { return !isStandalone(); }
+function installGuide() {
+  const k = browserKind(), url = esc(location.href.split('#')[0]);
+  const steps = {
+    inapp: `<div class="note bad">지금은 <b>카카오톡·네이버 같은 앱 안의 브라우저</b>라서 설치할 수 없어요.</div><ol><li>오른쪽 위(또는 아래) <b>⋮ / ···</b> 메뉴를 눌러요.</li><li><b>다른 브라우저로 열기</b>(안드로이드는 Chrome, 아이폰은 Safari)를 골라요.</li><li>열린 화면에서 다시 <b>📲 앱으로 설치하기</b>를 눌러요.</li></ol>`,
+    ios: `<ol><li>화면 아래(아이패드는 위)쪽 <b>공유 버튼(□↑)</b>을 눌러요.</li><li>목록을 내려 <b>홈 화면에 추가</b>를 눌러요.</li><li>오른쪽 위 <b>추가</b>를 눌러요.</li></ol>`,
+    'ios-other': `<div class="note bad">아이폰·아이패드는 <b>Safari</b>에서 설치하는 게 가장 확실해요.</div><ol><li>이 주소를 Safari에서 열어요.</li><li><b>공유 버튼(□↑)</b> → <b>홈 화면에 추가</b> → <b>추가</b>를 눌러요.</li></ol>`,
+    samsung: `<ol><li>화면 아래 <b>≡ 메뉴</b>를 눌러요.</li><li><b>현재 페이지 추가</b> → <b>홈 화면</b>을 골라요.</li></ol><small class="muted">안 되면 Chrome에서 열어 설치해 주세요.</small>`,
+    whale: `<ol><li>메뉴(⋯)를 눌러요.</li><li><b>홈 화면에 추가</b>를 골라요.</li></ol><small class="muted">안 되면 Chrome에서 열어 설치해 주세요.</small>`,
+    chrome: `<ol><li>오른쪽 위 <b>⋮ 메뉴</b>를 눌러요. (PC는 주소창 오른쪽 <b>설치 아이콘</b>)</li><li><b>앱 설치</b> 또는 <b>홈 화면에 추가</b>를 눌러요.</li></ol><small class="muted">메뉴에 <b>“앱 열기”</b>만 보이면 이 기기에 <b>이미 설치</b>되어 있는 거예요. 홈 화면이나 앱 목록에서 「학급 경제 나라」를 찾아 보세요.</small>`
+  }[k];
+  modal('📲 앱으로 설치하기', `<div style="line-height:1.85">${steps}</div><div class="kv"><span>주소</span><b class="mono" style="font-size:12px;overflow-wrap:anywhere">${url}</b></div><div class="note">교사·학생 모두 같은 앱이에요. 설치한 앱을 열고 <b>선생님(관리자)</b> 또는 <b>학생</b>을 골라 로그인하면 돼요.</div>`,
+    [{ label: '주소 복사', cls: 'ghost', onClick: async () => { try { await navigator.clipboard.writeText(location.href.split('#')[0]); toast('주소를 복사했어요.', 'ok'); } catch (e) { toast('복사하지 못했어요. 주소를 길게 눌러 복사해 주세요.', 'warn'); } return false; } }, { label: '확인' }]);
+}
+function installUI() { showInstall(); if (S.d) renderNav(); }
+window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; installUI(); });
+window.addEventListener('appinstalled', () => { installEvt = null; installUI(); toast('앱을 설치했어요! 홈 화면에서 열어 보세요.', 'ok'); });
 async function installApp() {
-  if (!installEvt) return;
+  toggleSide(false);
+  // 브라우저가 바로 설치 창을 띄울 수 없으면(아이폰·카카오톡·삼성 인터넷·이미 설치됨 등) 방법을 안내
+  if (!installEvt) return installGuide();
   installEvt.prompt();
   try { await installEvt.userChoice; } catch (e) {}
-  installEvt = null; showInstall();
+  installEvt = null; installUI();
 }
 function netBadge() { $('#offline').hidden = navigator.onLine; }
 window.addEventListener('online', () => { netBadge(); refresh(false); });
