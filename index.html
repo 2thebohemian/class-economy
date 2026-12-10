@@ -262,6 +262,9 @@ hr{border:none;border-top:var(--div);margin:14px 0}
 .icon-btn:active,.icon-btn.on{background:var(--ib-on-bg);color:var(--ib-on-fg)}
 .icon-btn .badge{position:absolute;top:-7px;right:-7px;margin:0}
 .icon-btn.ava-btn{background:none;border:none;width:auto;box-shadow:none}
+.icon-btn.dash-btn{width:auto;padding:0 12px;display:flex;gap:5px;align-items:center;justify-content:center}
+.icon-btn.dash-btn .dl{font-size:14px;font-weight:700}
+@media(max-width:620px){.icon-btn.dash-btn{width:42px;padding:0}.icon-btn.dash-btn .dl{display:none}}
 #side{position:fixed;top:0;left:0;bottom:0;width:260px;z-index:50;background-color:var(--side-bg);background-image:var(--side-img);color:var(--side-fg);padding:18px 14px;display:flex;flex-direction:column;gap:10px;transform:translateX(-105%);transition:transform .25s ease;border-right:var(--side-bd);overflow-y:auto}
 body.side-open #side{transform:none}
 #scrim{position:fixed;inset:0;background:var(--scrim);z-index:40;opacity:0;pointer-events:none;transition:.2s}
@@ -1046,6 +1049,21 @@ function saveAdmin() {
   if (pw !== val('s-apw2')) { toast('새 비밀번호와 확인이 서로 달라요.', 'err'); $('#s-apw2').focus(); return; }
   run('tSetAdmin', { id: val('s-aid'), oldPw, pw });
 }
+/** 🏫 학급 대쉬보드로 이동하기: 서버가 서명한 열쇠가 붙은 주소를 받아 새 창으로 열어요.
+    선생님은 모든 기능, 학생·학부모는 보기 전용으로 열려요. */
+async function openDash() {
+  let w = null;   // 팝업 차단을 피하려고 누르자마자 빈 창부터 열어 두고, 주소는 받은 뒤 넣어요
+  try { w = window.open('', '_blank'); } catch (e) {}
+  if (w) { try { w.opener = null; w.document.title = '우리반 대쉬보드'; w.document.body.innerHTML = '<p style="font:20px sans-serif;text-align:center;margin-top:30vh">🏫 대쉬보드를 여는 중…</p>'; } catch (e) {} }
+  loading(true);
+  try {
+    const r = await api('dashLink', {});
+    if (w && !w.closed) w.location.replace(r.url); else location.href = r.url;
+  } catch (e) {
+    if (w) try { w.close(); } catch (x) {}
+    toast(e.message, 'err', 4500);
+  } finally { loading(false); }
+}
 function toast(msg, type = '', ms = 3000) {
   const el = document.createElement('div');
   el.className = 't ' + type; el.textContent = msg;
@@ -1189,6 +1207,7 @@ function renderNav() {
   const un = navCount('msg');
   $('#topR').innerHTML = `<button class="icon-btn" title="새로고침" onclick="refresh(true)">⟳</button>` +
     (S.role === 'parent' ? '' : `<button class="icon-btn ${S.page === 'msg' ? 'on' : ''}" title="쪽지" onclick="go('msg')">💬${un ? `<b class="badge">${un}</b>` : ''}</button>`) +
+    `<button class="icon-btn dash-btn" title="학급 대쉬보드로 이동하기" aria-label="학급 대쉬보드로 이동하기" onclick="openDash()">🏫<span class="dl">대쉬보드</span></button>` +
     (S.role === 'teacher' ? `<button class="icon-btn ${S.page === 'settings' ? 'on' : ''}" title="설정" onclick="go('settings')">⚙️</button>`
       : S.role === 'student' ? `<button class="icon-btn ava-btn" title="캐릭터" onclick="go('avatar')">${avatar(me.character, 38)}</button>` : '');
   // ☰ 메뉴 안에만 있는 화면(옆 메뉴)에 알림이 있으면 ☰에 점 표시(휴대폰)
