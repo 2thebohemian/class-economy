@@ -265,6 +265,8 @@ hr{border:none;border-top:var(--div);margin:14px 0}
 .icon-btn.dash-btn{width:auto;padding:0 12px;display:flex;gap:5px;align-items:center;justify-content:center}
 .icon-btn.dash-btn .dl{font-size:14px;font-weight:700}
 @media(max-width:620px){.icon-btn.dash-btn{width:42px;padding:0}.icon-btn.dash-btn .dl{display:none}}
+/* 좁은 휴대폰: 위쪽 버튼(새로고침·쪽지·파닉스·대쉬보드·설정)이 제목을 가리지 않게 조금 작게 */
+@media(max-width:430px){#top{gap:6px;padding-left:10px;padding-right:10px}.top-r{gap:5px}#top .icon-btn:not(.ava-btn){width:36px;height:36px;font-size:16px}#top .icon-btn.dash-btn{width:36px}}
 #side{position:fixed;top:0;left:0;bottom:0;width:260px;z-index:50;background-color:var(--side-bg);background-image:var(--side-img);color:var(--side-fg);padding:18px 14px;display:flex;flex-direction:column;gap:10px;transform:translateX(-105%);transition:transform .25s ease;border-right:var(--side-bd);overflow-y:auto}
 body.side-open #side{transform:none}
 #scrim{position:fixed;inset:0;background:var(--scrim);z-index:40;opacity:0;pointer-events:none;transition:.2s}
@@ -1068,6 +1070,14 @@ async function openDash() {
     toast(e.message, 'err', 4500);
   } finally { loading(false); }
 }
+/** 🔤 파닉스 교실로 이동하기: 같은 앱(PWA) 창 안의 phonics.html로 이동해요.
+    학급 경제나라 로그인을 그대로 써요(같은 기기에 저장된 로그인 열쇠). 오른쪽 위 ↩ 버튼으로 다시 돌아와요. */
+const PH_PAGE = 'https://2thebohemian.github.io/class-economy/phonics.html';
+function openPhonics() {
+  const t = THEMES[document.documentElement.getAttribute('data-theme')] ? document.documentElement.getAttribute('data-theme') : 'flat';
+  if (ON_GAS) window.open(PH_PAGE + '#tk=' + encodeURIComponent(S.token || '') + '&t=' + t, '_top'); // 앱스크립트 화면에서는 로그인 열쇠를 함께 넘겨요(주소에서 바로 지워져요)
+  else location.href = 'phonics.html#t=' + t;
+}
 function toast(msg, type = '', ms = 3000) {
   const el = document.createElement('div');
   el.className = 't ' + type; el.textContent = msg;
@@ -1211,6 +1221,7 @@ function renderNav() {
   const un = navCount('msg');
   $('#topR').innerHTML = `<button class="icon-btn" title="새로고침" onclick="refresh(true)">⟳</button>` +
     (S.role === 'parent' ? '' : `<button class="icon-btn ${S.page === 'msg' ? 'on' : ''}" title="쪽지" onclick="go('msg')">💬${un ? `<b class="badge">${un}</b>` : ''}</button>`) +
+    (S.role === 'parent' ? '' : `<button class="icon-btn dash-btn" title="파닉스 교실로 이동하기" aria-label="파닉스 교실로 이동하기" onclick="openPhonics()">🔤<span class="dl">파닉스 교실</span>${S.role === 'teacher' && D.phPending ? `<b class="badge">${D.phPending}</b>` : ''}</button>`) +
     `<button class="icon-btn dash-btn" title="학급 대쉬보드로 이동하기" aria-label="학급 대쉬보드로 이동하기" onclick="openDash()">🏫<span class="dl">대쉬보드</span></button>` +
     (S.role === 'teacher' ? `<button class="icon-btn ${S.page === 'settings' ? 'on' : ''}" title="설정" onclick="go('settings')">⚙️</button>`
       : S.role === 'student' ? `<button class="icon-btn ava-btn" title="캐릭터" onclick="go('avatar')">${avatar(me.character, 38)}</button>` : '');
@@ -1225,6 +1236,8 @@ function render() {
   if (!S.d) return;
   applyTheme(S.d.settings && S.d.settings.theme);
   renderNav();
+  // 🔤 파닉스 교실: 학생이 평가를 통과해 승인을 요청하면 선생님께 알림(숫자가 늘었을 때만)
+  if (S.role === 'teacher') { const n = S.d.phPending || 0; if (n > (S.phLast || 0)) toast(`🔤 파닉스 교실에 승인 요청이 ${n}건 있어요. 🔤 버튼을 눌러 확인해 주세요.`, 'ok', 5000); S.phLast = n; }
   const pages = S.role === 'teacher' ? TP : S.role === 'parent' ? PP : SP;
   if (!pages[S.page]) S.page = HOME[S.role];
   const top = S.role === 'student' && FRZ_PAGES.includes(S.page) ? (jailNote() || freezeNote()) : ''; // 감옥 · 거래중지 안내
