@@ -218,12 +218,13 @@ body.mobile #top::after{content:'';order:1;flex-basis:100%;height:0}
 }
 .card-h .tt{flex:1;overflow:hidden;text-overflow:ellipsis}
 .card-h .more{border:var(--bw2) solid currentColor;border-radius:99px;font-size:.75em;padding:0 .5em;opacity:.75}
-.card-b{flex:1;min-height:0;position:relative;overflow:hidden;container-type:size;padding:6px 8px;font-size:16px}
+.card-b{flex:1;min-height:0;position:relative;overflow:hidden;container-type:size;padding:6px 8px;font-size:calc(16px * var(--fit,1))}
+/* --fit: 칸 크기에 맞춰 글자를 저절로 줄이거나 키우는 배율(fitCards가 정해요) */
 .empty-dash{margin:auto;text-align:center;font-family:var(--head);font-weight:var(--fw-head);font-size:2rem;color:var(--pg-fg);grid-column:1/-1;justify-self:center;align-self:center}
 .fill{width:100%;height:100%}
 .center{display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center}
 .muted{color:var(--muted)}
-.note{font-size:min(8cqh,5cqw);text-align:center;color:var(--muted);padding:4px}
+.note{font-size:calc(min(8cqh,5cqw) * var(--fit,1));text-align:center;color:var(--muted);padding:4px}
 .banner{
   border:var(--bw2) solid var(--bc);border-radius:var(--r-sm);padding:.15em .5em;text-align:center;font-family:var(--ui);font-weight:var(--fw-ui);
   background:var(--gs);color:var(--on-gs);
@@ -316,39 +317,39 @@ table.tb th:last-child,table.tb td:last-child{border-right:none}
 /* ---------- 위젯: 시계 ---------- */
 .clock-wrap{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1cqh}
 .clock-wrap svg{height:96cqh;max-width:96cqw}
-.clock-dig{font-family:var(--head);font-weight:var(--fw-head);font-size:min(10cqh,9cqw)}
+.clock-dig{font-family:var(--head);font-weight:var(--fw-head);font-size:calc(min(10cqh,9cqw) * var(--fit,1))}
 .aclock text{font-family:var(--head);font-weight:var(--fw-head)}
 
 /* 날짜 */
 .date-wrap{height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:3cqh}
-.d-ko{font-family:var(--head);font-weight:var(--fw-head);font-size:min(19cqh,11cqw);line-height:1.1}
+.d-ko{font-family:var(--head);font-weight:var(--fw-head);font-size:calc(min(19cqh,11cqw) * var(--fit,1));line-height:1.1}
 .d-ko b{color:var(--em);font-weight:inherit}
-.d-en{font-family:var(--ui);font-weight:var(--fw-ui);font-size:min(11cqh,6.6cqw);background:var(--gs);color:var(--on-gs);border:var(--bw2) solid var(--bc);border-radius:99px;padding:0 .6em}
+.d-en{font-family:var(--ui);font-weight:var(--fw-ui);font-size:calc(min(11cqh,6.6cqw) * var(--fit,1));background:var(--gs);color:var(--on-gs);border:var(--bw2) solid var(--bc);border-radius:99px;padding:0 .6em}
 [data-theme="flat"] .d-en{border-color:transparent}
-.d-hj{font-family:'Noto Serif KR',serif;font-weight:700;font-size:min(12cqh,6.6cqw);letter-spacing:.04em}
+.d-hj{font-family:'Noto Serif KR',serif;font-weight:700;font-size:calc(min(12cqh,6.6cqw) * var(--fit,1));letter-spacing:.04em}
 
 /* 날씨 */
 .wx{height:100%;display:flex;flex-direction:column;gap:3cqh}
 .wx-top{flex:1;display:flex;align-items:center;justify-content:center;gap:5cqw;min-height:0}
-.wx-ic{font-size:min(42cqh,26cqw);line-height:1}
-.wx-t{font-family:var(--head);font-weight:var(--fw-head);font-size:min(30cqh,17cqw);line-height:1}
-.wx-sub{font-size:min(9cqh,5.6cqw);font-family:var(--ui);font-weight:var(--fw-ui);line-height:1.35}
-.wx .banner{font-size:min(9.5cqh,5.6cqw)}
+.wx-ic{font-size:calc(min(42cqh,26cqw) * var(--fit,1));line-height:1}
+.wx-t{font-family:var(--head);font-weight:var(--fw-head);font-size:calc(min(30cqh,17cqw) * var(--fit,1));line-height:1}
+.wx-sub{font-size:calc(min(9cqh,5.6cqw) * var(--fit,1));font-family:var(--ui);font-weight:var(--fw-ui);line-height:1.35}
+.wx .banner{font-size:calc(min(9.5cqh,5.6cqw) * var(--fit,1))}
 
 /* 미세먼지 */
 .dust{height:100%;display:flex;flex-direction:column;gap:3cqh}
 .dust-row{flex:1;display:flex;gap:3cqw;min-height:0}
 .dust-box{flex:1;border:var(--bw2) solid var(--bc);border-radius:var(--r-md);display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--panel);min-width:0}
-.dust-box .lb{font-family:var(--ui);font-weight:var(--fw-ui);font-size:min(8.5cqh,5cqw)}
-.dust-box .fc{font-size:min(28cqh,15cqw);line-height:1.05}
-.dust-box .gv{font-family:var(--ui);font-weight:var(--fw-ui);font-size:min(10cqh,6cqw);color:#fff;border-radius:99px;padding:0 .5em;border:var(--bw2) solid var(--bc)}
+.dust-box .lb{font-family:var(--ui);font-weight:var(--fw-ui);font-size:calc(min(8.5cqh,5cqw) * var(--fit,1))}
+.dust-box .fc{font-size:calc(min(28cqh,15cqw) * var(--fit,1));line-height:1.05}
+.dust-box .gv{font-family:var(--ui);font-weight:var(--fw-ui);font-size:calc(min(10cqh,6cqw) * var(--fit,1));color:#fff;border-radius:99px;padding:0 .5em;border:var(--bw2) solid var(--bc)}
 [data-theme="flat"] .dust-box .gv,[data-theme="pastel"] .dust-box .gv{border-color:transparent}
-.dust-box .vl{font-size:min(7cqh,4.4cqw)}
-.dust .banner{font-size:min(9cqh,5.2cqw)}
+.dust-box .vl{font-size:calc(min(7cqh,4.4cqw) * var(--fit,1))}
+.dust .banner{font-size:calc(min(9cqh,5.2cqw) * var(--fit,1))}
 
 /* 시간표 */
 .tt-list{height:100%;display:flex;flex-direction:column;gap:.8cqh}
-.tt-row{flex:1;min-height:0;display:flex;align-items:center;gap:2cqw;border:var(--bw2) solid var(--bc);border-radius:var(--r-sm);background:var(--panel);padding:0 2cqw;font-size:min(calc(56cqh / var(--n)),6cqw);overflow:hidden}
+.tt-row{flex:1;min-height:0;display:flex;align-items:center;gap:2cqw;border:var(--bw2) solid var(--bc);border-radius:var(--r-sm);background:var(--panel);padding:0 2cqw;font-size:calc(min(calc(56cqh / var(--n)),6cqw) * var(--fit,1));overflow:hidden}
 .tt-row .pn{font-family:var(--ui);font-weight:var(--fw-ui);background:var(--gs);color:var(--on-gs);border-radius:8px;padding:0 .35em;white-space:nowrap}
 .tt-row .tm{font-size:.7em;color:var(--muted);white-space:nowrap}
 .tt-row .sj{font-family:var(--ui);font-weight:var(--fw-ui);white-space:nowrap}
@@ -365,39 +366,39 @@ table.tb th:last-child,table.tb td:last-child{border-right:none}
 
 /* 알림장 */
 .nt{height:100%;display:flex;flex-direction:column;gap:1cqh}
-.nt-d{font-family:var(--head);font-weight:var(--fw-head);font-size:min(10cqh,6cqw);color:var(--em)}
+.nt-d{font-family:var(--head);font-weight:var(--fw-head);font-size:calc(min(10cqh,6cqw) * var(--fit,1));color:var(--em)}
 .nt-l{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:flex-start;gap:.6cqh;overflow:hidden}
-.nt-l div{font-size:min(calc(62cqh / var(--n)),6.2cqw);line-height:1.25;border-bottom:var(--div);padding-bottom:.1em}
+.nt-l div{font-size:calc(min(calc(62cqh / var(--n)),6.2cqw) * var(--fit,1));line-height:1.25;border-bottom:var(--div);padding-bottom:.1em}
 .nt-l div b{font-family:var(--ui);font-weight:var(--fw-ui);color:var(--em);margin-right:.3em}
 
 /* 영어·한자 */
 .en{height:100%;display:flex;flex-direction:column;justify-content:center;gap:3cqh;text-align:center}
 .en-s{font-family:var(--head);font-weight:var(--fw-head);line-height:1.2}
-.en-k{font-size:min(9cqh,5.4cqw);color:var(--muted)}
+.en-k{font-size:calc(min(9cqh,5.4cqw) * var(--fit,1));color:var(--muted)}
 .hj{height:100%;display:flex;gap:3cqw}
 .hj-c{flex:1;border:var(--bw2) solid var(--bc);border-radius:var(--r-md);background:var(--panel);display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:0}
-.hj-c .ch{font-family:'Noto Serif KR',serif;font-weight:700;font-size:min(52cqh,30cqw);line-height:1.1}
-.hj-c .hm{font-family:var(--ui);font-weight:var(--fw-ui);font-size:min(11cqh,7cqw);background:var(--gs);color:var(--on-gs);border-radius:99px;padding:0 .5em;border:var(--bw2) solid var(--bc)}
+.hj-c .ch{font-family:'Noto Serif KR',serif;font-weight:700;font-size:calc(min(52cqh,30cqw) * var(--fit,1));line-height:1.1}
+.hj-c .hm{font-family:var(--ui);font-weight:var(--fw-ui);font-size:calc(min(11cqh,7cqw) * var(--fit,1));background:var(--gs);color:var(--on-gs);border-radius:99px;padding:0 .5em;border:var(--bw2) solid var(--bc)}
 [data-theme="flat"] .hj-c .hm{border-color:transparent}
 .hj-c.hide .hm{visibility:hidden}
 
 /* 급식 */
 .meal{height:100%;display:flex;flex-direction:column;gap:1cqh}
 .meal-l{flex:1;min-height:0;display:flex;flex-wrap:wrap;align-content:center;justify-content:center;gap:1.4cqh 2cqw}
-.meal-l span{font-family:var(--ui);font-weight:var(--fw-ui);font-size:min(calc(70cqh / var(--n)),7cqw);background:var(--panel);border:var(--bw2) solid var(--bc);border-radius:var(--r-sm);padding:.05em .5em}
+.meal-l span{font-family:var(--ui);font-weight:var(--fw-ui);font-size:calc(min(calc(70cqh / var(--n)),7cqw) * var(--fit,1));background:var(--panel);border:var(--bw2) solid var(--bc);border-radius:var(--r-sm);padding:.05em .5em}
 [data-theme="flat"] .meal-l span{background:var(--gs);color:var(--on-gs);border-color:transparent}
 .meal-l span sup{font-size:.5em;color:var(--em)}
-.meal-c{font-size:min(7cqh,4.4cqw);text-align:center;color:var(--muted)}
+.meal-c{font-size:calc(min(7cqh,4.4cqw) * var(--fit,1));text-align:center;color:var(--muted)}
 
 /* 청소 */
 .cl{height:100%;display:grid;grid-template-columns:repeat(var(--c),minmax(0,1fr));grid-auto-rows:1fr;gap:.8cqh 1.5cqw}
-.cl div{display:flex;align-items:center;gap:.4em;border:var(--bw2) solid var(--bc);border-radius:var(--r-sm);background:var(--panel);padding:0 .4em;font-size:var(--fs);overflow:hidden;white-space:nowrap}
+.cl div{display:flex;align-items:center;gap:.4em;border:var(--bw2) solid var(--bc);border-radius:var(--r-sm);background:var(--panel);padding:0 .4em;font-size:calc(var(--fs) * var(--fit,1));overflow:hidden;white-space:nowrap}
 .cl div b{font-family:var(--ui);font-weight:var(--fw-ui);color:var(--em);flex:0 1 auto;overflow:hidden;text-overflow:ellipsis}
 .cl div span{flex:1 0 auto;text-align:right;font-family:var(--ui);font-weight:var(--fw-ui)}
 
 /* 디데이 */
 .dd{height:100%;display:flex;flex-direction:column;gap:1.5cqh}
-.dd-i{flex:1;min-height:0;display:flex;align-items:center;justify-content:space-between;gap:2cqw;border:var(--bw2) solid var(--bc);border-radius:var(--r-md);background:var(--panel);padding:0 3cqw;font-size:min(calc(55cqh / var(--n)),8cqw)}
+.dd-i{flex:1;min-height:0;display:flex;align-items:center;justify-content:space-between;gap:2cqw;border:var(--bw2) solid var(--bc);border-radius:var(--r-md);background:var(--panel);padding:0 3cqw;font-size:calc(min(calc(55cqh / var(--n)),8cqw) * var(--fit,1))}
 .dd-i .t{font-family:var(--ui);font-weight:var(--fw-ui);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .dd-i .d{font-family:var(--head);font-weight:var(--fw-head);color:var(--on-hi);background:var(--hi);border:var(--bw2) solid var(--bc);border-radius:var(--r-sm);padding:0 .4em;white-space:nowrap}
 [data-theme="flat"] .dd-i .d,[data-theme="pastel"] .dd-i .d{border-color:transparent}
@@ -406,15 +407,46 @@ table.tb th:last-child,table.tb td:last-child{border-right:none}
 /* 점수판 */
 .sc{height:100%;display:flex;gap:1.5cqw}
 .sc-t{flex:1;min-width:0;border:var(--bw2) solid var(--bc);border-radius:var(--r-md);display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:1cqh 0;background:var(--panel);position:relative}
-.sc-t .nm{font-family:var(--ui);font-weight:var(--fw-ui);font-size:min(9cqh,calc(30cqw / var(--n)));white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;padding:0 .2em}
-.sc-t .pt{font-family:var(--head);font-weight:var(--fw-head);font-size:min(34cqh,calc(55cqw / var(--n)));line-height:1}
+.sc-t .nm{font-family:var(--ui);font-weight:var(--fw-ui);font-size:calc(min(9cqh,calc(30cqw / var(--n))) * var(--fit,1));white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;padding:0 .2em}
+.sc-t .pt{font-family:var(--head);font-weight:var(--fw-head);font-size:calc(min(34cqh,calc(55cqw / var(--n))) * var(--fit,1));line-height:1}
 .sc-t .bt{display:flex;gap:4%;width:92%}
-.sc-t .bt button{flex:1;padding:.1em 0;font-size:min(9cqh,calc(22cqw / var(--n)));border-radius:var(--r-sm);border-width:var(--bw2);box-shadow:var(--sh-sm)}
-.sc-t .crown{position:absolute;top:-.1em;right:.1em;font-size:min(12cqh,calc(25cqw / var(--n)))}
+.sc-t .bt button{flex:1;padding:.1em 0;font-size:calc(min(9cqh,calc(22cqw / var(--n))) * var(--fit,1));border-radius:var(--r-sm);border-width:var(--bw2);box-shadow:var(--sh-sm)}
+.sc-t .crown{position:absolute;top:-.1em;right:.1em;font-size:calc(min(12cqh,calc(25cqw / var(--n))) * var(--fit,1))}
+
+/* 점수판 여러 개 */
+.scw{height:100%;display:flex;flex-direction:column;gap:1cqh}
+.scw .sc{flex:1;min-height:0;height:auto}
+.sc-name{font-family:var(--ui);font-weight:var(--fw-ui);font-size:calc(min(8cqh,4.6cqw) * var(--fit,1));text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--em)}
+.scg{flex:1;min-height:0;display:grid;grid-template-columns:repeat(var(--c),minmax(0,1fr));grid-auto-rows:1fr;gap:.7cqh 1.2cqw}
+.scg div{display:flex;align-items:center;gap:.3em;border:var(--bw2) solid var(--bc);border-radius:var(--r-sm);background:var(--panel);padding:0 .4em;font-size:calc(var(--fs) * var(--fit,1));overflow:hidden;white-space:nowrap;min-width:0}
+[data-theme="flat"] .scg div{border-color:var(--in-bc)}
+.scg div b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;font-family:var(--ui);font-weight:var(--fw-ui)}
+.scg div span{font-family:var(--head);font-weight:var(--fw-head);color:var(--em)}
+.scg div.top{background:var(--hi);color:var(--on-hi)}
+.scg div.top span{color:inherit}
+.sb-list button{display:block;width:100%;text-align:left;margin-bottom:8px;white-space:normal}
+.sb-list button.on{background:var(--g);color:var(--on-g)}
+.sb-list button small{display:block;font-size:.75em;opacity:.8}
+.sb-grid{display:grid;gap:14px}
+.sb-grid .panel{margin:0;text-align:center;position:relative}
+.sb-grid .pts{font-family:Jua,var(--head);line-height:1.1;-webkit-text-stroke:2px var(--k)}
+.sb-grid .btns{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
+.sb-grid.many{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+.sb-grid.many .pts{font-size:clamp(40px,4vw,72px);-webkit-text-stroke:1px var(--k)}
+.sb-grid.many .nm{font-family:var(--ui);font-weight:var(--fw-ui);font-size:1.15em}
+.sb-grid.many button{padding:.25em .6em}
+
+/* 이달의 격언 */
+.mt{height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:2cqh;text-align:center;padding:0 2cqw}
+.mt-m{font-family:var(--ui);font-weight:var(--fw-ui);font-size:calc(min(8cqh,4.6cqw) * var(--fit,1));background:var(--gs);color:var(--on-gs);border-radius:99px;padding:0 .7em;border:var(--bw2) solid var(--bc)}
+[data-theme="flat"] .mt-m{border-color:transparent}
+.mt-q{font-family:var(--head);font-weight:var(--fw-head);line-height:1.3;white-space:pre-line;word-break:keep-all}
+.mt-by{font-family:var(--ui);font-weight:var(--fw-ui);font-size:calc(min(8.5cqh,5cqw) * var(--fit,1));color:var(--em)}
+.mt-big{font-family:Jua,var(--head);font-size:clamp(30px,4.4vw,84px);line-height:1.3;white-space:pre-line;word-break:keep-all;text-align:center}
 
 /* 효과음 */
 .snd{height:100%;display:grid;grid-template-columns:repeat(var(--c),minmax(0,1fr));grid-auto-rows:1fr;gap:1.2cqh 1.2cqw}
-.snd button{padding:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:var(--fs);border-radius:var(--r-sm);border-width:var(--bw2);box-shadow:var(--sh-sm);min-width:0;overflow:hidden;white-space:nowrap}
+.snd button{padding:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:calc(var(--fs) * var(--fit,1));border-radius:var(--r-sm);border-width:var(--bw2);box-shadow:var(--sh-sm);min-width:0;overflow:hidden;white-space:nowrap}
 .snd button .i{font-size:1.5em;line-height:1.1}
 .snd button:nth-child(odd){background:var(--gs);color:var(--on-gs)}
 .snd button:nth-child(even){background:var(--panel);color:var(--ink)}
@@ -424,11 +456,11 @@ table.tb th:last-child,table.tb td:last-child{border-right:none}
 
 /* 체크리스트 */
 .ck{height:100%;display:flex;flex-direction:column;gap:1.5cqh}
-.ck-t{font-family:var(--ui);font-weight:var(--fw-ui);font-size:min(11cqh,6.5cqw);display:flex;justify-content:space-between;gap:2cqw}
+.ck-t{font-family:var(--ui);font-weight:var(--fw-ui);font-size:calc(min(11cqh,6.5cqw) * var(--fit,1));display:flex;justify-content:space-between;gap:2cqw}
 .ck-bar{height:min(9cqh,24px);border:var(--bw2) solid var(--bc);border-radius:99px;background:var(--panel);overflow:hidden}
 [data-theme="flat"] .ck-bar{background:var(--gs);border-color:transparent}
 .ck-bar div{height:100%;background:var(--g);transition:width .3s}
-.ck-left{flex:1;min-height:0;overflow:hidden;font-size:min(9cqh,5.2cqw);line-height:1.5}
+.ck-left{flex:1;min-height:0;overflow:hidden;font-size:calc(min(9cqh,5.2cqw) * var(--fit,1));line-height:1.5}
 .ck-left .chip{font-size:.85em;padding:0 .5em;margin:0 .15em .2em 0;display:inline-block;background:var(--ps)}
 .ck-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
 .ck-grid button{font-size:1.15rem;padding:.7em .3em;background:var(--panel);color:var(--ink);white-space:normal}
@@ -440,10 +472,10 @@ table.tb th:last-child,table.tb td:last-child{border-right:none}
 
 /* 뽑기·줄서기·도구 타일 */
 .tool{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3cqh;text-align:center}
-.tool .ti{font-size:min(38cqh,22cqw);line-height:1}
-.tool .tx{font-family:var(--ui);font-weight:var(--fw-ui);font-size:min(10cqh,6.4cqw)}
-.tool .res{font-family:var(--head);font-weight:var(--fw-head);font-size:min(22cqh,12cqw);color:var(--em);animation:popin .4s}
-.tool button{font-size:min(9cqh,5.5cqw)}
+.tool .ti{font-size:calc(min(38cqh,22cqw) * var(--fit,1));line-height:1}
+.tool .tx{font-family:var(--ui);font-weight:var(--fw-ui);font-size:calc(min(10cqh,6.4cqw) * var(--fit,1))}
+.tool .res{font-family:var(--head);font-weight:var(--fw-head);font-size:calc(min(22cqh,12cqw) * var(--fit,1));color:var(--em);animation:popin .4s}
+.tool button{font-size:calc(min(9cqh,5.5cqw) * var(--fit,1))}
 .pick-stage{min-height:42vh;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:2vw;padding:2vh;background:var(--panel);border:var(--bw) solid var(--bc);border-radius:var(--r);margin:12px 0}
 .pick-card{font-family:var(--head);font-weight:var(--fw-head);font-size:clamp(28px,5vw,96px);background:var(--hi);color:var(--on-hi);border:var(--bw) solid var(--bc);border-radius:var(--r-md);padding:.2em .6em;box-shadow:var(--sh-sm);animation:popin .45s both}
 [data-theme="flat"] .pick-card,[data-theme="pastel"] .pick-card{border-color:transparent}
@@ -461,7 +493,7 @@ table.tb th:last-child,table.tb td:last-child{border-right:none}
 .tmw{height:100%;display:flex;align-items:center;justify-content:center;gap:4cqw}
 .tmw svg{height:92cqh;max-width:60cqw}
 .tmw .ctl{display:flex;flex-direction:column;gap:2.5cqh}
-.tmw .ctl button{font-size:min(9cqh,5cqw);padding:.25em .6em}
+.tmw .ctl button{font-size:calc(min(9cqh,5cqw) * var(--fit,1));padding:.25em .6em}
 .tring text{font-family:var(--head);font-weight:var(--fw-head)}
 .tring.pulse{animation:pulse .5s infinite}
 .timer-big{display:flex;flex-direction:column;align-items:center;gap:14px;height:100%}
@@ -500,7 +532,7 @@ table.tb th:last-child,table.tb td:last-child{border-right:none}
 .wb-stage:not(.text-mode) .wb-doc::placeholder{color:transparent}
 .wb-card{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1cqh}
 .wb-card img{max-width:98cqw;max-height:86cqh;object-fit:contain;border:var(--bw2) solid var(--bc);border-radius:10px;display:block}
-.wb-card .cap{font-family:var(--ui);font-weight:var(--fw-ui);font-size:min(7cqh,5cqw);line-height:1.1;text-align:center;word-break:keep-all}
+.wb-card .cap{font-family:var(--ui);font-weight:var(--fw-ui);font-size:calc(min(7cqh,5cqw) * var(--fit,1));line-height:1.1;text-align:center;word-break:keep-all}
 .wb-stage.grid{background-image:linear-gradient(#cfe3ff 1px,transparent 1px),linear-gradient(90deg,#cfe3ff 1px,transparent 1px);background-size:40px 40px}
 .wb-list{flex:0 0 250px;overflow:auto;background:var(--panel);border:var(--bw) solid var(--bc);border-radius:var(--r-md);padding:8px}
 .wb-list .it{border:var(--bw2) solid var(--bc);border-radius:var(--r-sm);padding:6px;margin-bottom:8px;background:var(--card)}
@@ -518,7 +550,7 @@ table.tb th:last-child,table.tb td:last-child{border-right:none}
 .gm-menu button small{font-family:var(--font);font-weight:400;font-size:.8rem;color:var(--muted)}
 .gm-menu button:nth-child(4n+1){background:var(--gs)} .gm-menu button:nth-child(4n+2){background:var(--panel)} .gm-menu button:nth-child(4n+3){background:var(--ps)} .gm-menu button:nth-child(4n){background:var(--ys)}
 .gm-tiles{height:100%;display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:1fr;gap:1.5cqh 1.5cqw}
-.gm-tiles button{padding:0;font-size:min(13cqh,7cqw);border-width:var(--bw2);box-shadow:var(--sh-sm);border-radius:var(--r-sm);display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden}
+.gm-tiles button{padding:0;font-size:calc(min(13cqh,7cqw) * var(--fit,1));border-width:var(--bw2);box-shadow:var(--sh-sm);border-radius:var(--r-sm);display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden}
 .gm-tiles button small{font-size:.4em}
 .quiz{max-width:1100px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
 .qz-top{display:flex;justify-content:space-between;font-family:var(--ui);font-weight:var(--fw-ui);font-size:1.3em}
@@ -580,11 +612,12 @@ table.tb th:last-child,table.tb td:last-child{border-right:none}
 const WIDGET_LIST = [
   ['clock','🕐','지금 시각'],['date','📅','오늘의 날짜'],['weather','🌤️','오늘의 날씨'],['dust','😷','미세먼지'],
   ['timetable','📚','오늘의 시간표'],['meal','🍚','오늘의 급식'],['timer','⏳','타이머'],['notice','📝','알림장'],
-  ['english','🔤','오늘의 영어 문장'],['hanja','✍️','오늘의 한자'],['dday','🎯','디데이'],['score','🏆','점수판'],
+  ['english','🔤','오늘의 영어 문장'],['hanja','✍️','오늘의 한자'],['motto','📜','이달의 격언'],['dday','🎯','디데이'],['score','🏆','점수판'],
   ['sounds','🔔','우리반 효과음'],['checklist','✅','체크리스트'],['cleaning','🧹','청소 1인 1역할'],
   ['random','🎲','랜덤 뽑기'],['lineup','🚶','줄서기'],['whiteboard','🎨','화이트보드'],['games','🎮','게임']
 ];
-const WIDE = {timetable:1,notice:1,meal:1,english:1,cleaning:1,score:1,sounds:1,checklist:1,timer:1,dday:1,games:1};
+const WIDE = {timetable:1,notice:1,meal:1,english:1,motto:1,cleaning:1,score:1,sounds:1,checklist:1,timer:1,dday:1,games:1};
+const NEW_ON = {motto:1};   // 새로 생긴 기능: 예전 학급에도 처음부터 보이게
 const DAYS = ['일','월','화','수','목','금','토'];
 const DAYS_EN = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
 const MONTHS_EN = ['January','February','March','April','May','June','July','August','September','October','November','December'];
@@ -895,7 +928,7 @@ const HAS_GAS = typeof google !== 'undefined' && google.script && google.script.
 const PREVIEW = !HAS_GAS && /[?&]preview\b/.test(location.search);
 const LIVE = HAS_GAS || (!PREVIEW && /^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(DASH_API));
 /* 들어온 사람(열쇠): 학급 경제 나라가 주소 뒤(#k=…&t=디자인)에 붙여 줘요. 앱스크립트에서 열면 서버(doGet)가 아래 글자 자리에 넣어 줘요.
-   교사 = 모든 기능 / 학생·학부모 = 보기 전용(게임·점수판·줄서기는 내 화면에서만, 저장 안 됨) */
+   교사 = 모든 기능 / 학생·학부모 = 보기 전용(게임·줄서기는 내 화면에서만, 저장 안 됨 · 점수판·이달의 격언은 보기만) */
 const BOOT_K = '__BOOT_K__';
 const HASH = (() => { try { return new URLSearchParams(location.hash.slice(1)); } catch (e) { return new URLSearchParams(); } })();
 if (location.hash && !HAS_GAS) { try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} }   // 주소창에서 열쇠 지우기
@@ -1033,6 +1066,7 @@ function schoolOf(c) { const s = c && c.school; return (s && s.office && s.code)
 function newClass(name) {
   const students = SAMPLE_NAMES.map((n, i) => ({ id: uid(), no: i + 1, name: n[0], g: n[1] }));
   const y = new Date().getFullYear();
+  const boards0 = [newBoard('모둠 점수판', 'team'), newBoard('학생 칭찬 점수판', 'student', students)];
   return {
     id: uid(), name: name || '우리 반',
     widgets: WIDGET_LIST.map(w => ({ id: w[0], on: true, size: (w[0] === 'timetable' || w[0] === 'notice') ? 1.4 : 1 })),
@@ -1046,7 +1080,9 @@ function newClass(name) {
     checklists: [{ id: uid(), title: '숙제 검사', checked: {}, excluded: [] }, { id: uid(), title: '가정통신문 회신', checked: {}, excluded: [] }],
     checkActive: null,
     ddays: [{ id: uid(), title: '겨울방학', date: `${y + (new Date().getMonth() > 1 ? 1 : 0)}-01-09`, show: true }, { id: uid(), title: '새 학년', date: `${y + 1}-03-02`, show: true }],
-    score: { teams: [1, 2, 3, 4].map(i => ({ name: i + '모둠', score: 0, color: TEAM_COLORS[i - 1] })) },
+    scoreboards: boards0,                              // 점수판 여러 개
+    scoreShow: '',                                     // 대쉬보드 첫 화면에 보일 점수판 id (선생님이 골라요)
+    motto: { text: '', by: '', note: '' },             // 이달의 격언 (선생님이 고쳐 써요)
     sounds: {},
     english: [], hanja: [], chosung: [],
     random: { gender: 'all', count: 1, noRepeat: true, excluded: [], picked: [] },
@@ -1054,11 +1090,27 @@ function newClass(name) {
     boards: []
   };
 }
+/** 점수판 하나 만들기: kind 'team' = 모둠(이름 직접) / 'student' = 학생 명단(학생 한 명이 한 칸) */
+function newBoard(name, kind, list) {
+  const teams = kind === 'student'
+    ? (list || []).map((st, i) => ({ id: uid(), sid: st.id, name: st.name, score: 0, color: TEAM_COLORS[i % 8] }))
+    : [1, 2, 3, 4].map(i => ({ id: uid(), name: i + '모둠', score: 0, color: TEAM_COLORS[i - 1] }));
+  return { id: uid(), name: name || '점수판', kind: kind === 'student' ? 'student' : 'team', teams };
+}
 function ensure(c) {
+  // 예전 점수판(하나짜리)은 '모둠 점수판'으로 옮겨요(점수 그대로)
+  if (!Array.isArray(c.scoreboards) && c.score && Array.isArray(c.score.teams)) {
+    c.scoreboards = [{ id: uid(), name: '모둠 점수판', kind: 'team', teams: c.score.teams.map(t => Object.assign({ id: uid() }, t)) }];
+  }
+  if (!Array.isArray(c.scoreboards)) c.scoreboards = [newBoard('모둠 점수판', 'team')];   // (예시 학생 이름이 들어가지 않게)
+  delete c.score;
   const t = newClass(c.name);
   Object.keys(t).forEach(k => { if (c[k] === undefined) c[k] = t[k]; });
   c.opts = Object.assign({}, t.opts, c.opts);
-  WIDGET_LIST.forEach(w => { if (!c.widgets.find(x => x.id === w[0])) c.widgets.push({ id: w[0], on: false, size: 1 }); });
+  WIDGET_LIST.forEach(w => { if (!c.widgets.find(x => x.id === w[0])) c.widgets.push({ id: w[0], on: !!NEW_ON[w[0]], size: 1 }); });
+  c.motto = Object.assign({ text: '', by: '', note: '' }, c.motto);
+  c.scoreboards.forEach(b => { b.kind = b.kind === 'student' ? 'student' : 'team'; b.teams = Array.isArray(b.teams) ? b.teams : []; b.teams.forEach(x => { if (!x.id) x.id = uid(); }); });
+  if (c.scoreShow && !c.scoreboards.some(b => b.id === c.scoreShow)) c.scoreShow = '';
   return c;
 }
 const students = () => C().students.slice().sort((a, b) => a.no - b.no);
@@ -1103,6 +1155,44 @@ function cardHTML(w) {
     <div class="card-h"><span>${d.icon}</span><span class="tt">${d.name}</span><span class="more">›</span></div>
     <div class="card-b" id="wb-${w.id}"></div></section>`;
 }
+/* ---------------- 미리보기 글자 크기 자동 맞춤 ----------------
+   칸(카드)마다 --fit 배율을 0.4~1.5 사이에서 찾아요: 내용이 넘치면 줄이고, 남으면 키워요.
+   모든 칸을 함께 재서(한 번에 쓰고 → 한 번에 읽기) 화면이 버벅이지 않게 해요. */
+const FIT_MIN = 0.4, FIT_MAX = 1.6, FIT_STEPS = 7;
+function clipBoxes(b) {   // 잴 상자: 칸 자신 + 안쪽의 모든 블록 상자(넘친 글자가 옆 상자를 덮는 것까지 찾아요)
+  const out = [b];
+  b.querySelectorAll('*').forEach(el => {
+    if (el.closest('svg,canvas,[data-nofit]') || el.tagName === 'IMG') return;
+    const d = getComputedStyle(el).display;
+    if (d !== 'inline' && d !== 'contents' && d !== 'none') out.push(el);
+  });
+  return out.map(el => ({ el, fs: parseFloat(getComputedStyle(el).fontSize) || 16 }));   // 배율 1일 때 글자 크기
+}
+/** 넘침: 가로는 조금만 넘쳐도, 세로는 글자 높이의 35%보다 더 넘칠 때(그림 문자·글꼴 때문에 줄이 살짝 높아지는 것은 빼요) */
+const overflows = (list, k) => list.some(({ el, fs }) =>
+  el.scrollWidth > el.clientWidth + Math.max(2, el.clientWidth * 0.02) ||
+  el.scrollHeight > el.clientHeight + 2 + fs * k * 0.35);
+function fitCards(cards) {
+  const st = cards.filter(b => b && b.isConnected && b.clientHeight > 0 && b.clientWidth > 0).map(b => ({ b, lo: FIT_MIN, hi: FIT_MAX }));
+  if (!st.length) return;
+  st.forEach(x => x.b.style.setProperty('--fit', '1'));
+  st.forEach(x => { x.list = clipBoxes(x.b); });
+  for (let k = 0; k < FIT_STEPS; k++) {
+    st.forEach(x => x.b.style.setProperty('--fit', ((x.lo + x.hi) / 2).toFixed(3)));      // 모두 쓰고
+    st.forEach(x => { const mid = (x.lo + x.hi) / 2; if (overflows(x.list, mid)) x.hi = mid; else x.lo = mid; });   // 모두 읽기
+  }
+  st.forEach(x => x.b.style.setProperty('--fit', Math.max(FIT_MIN, x.lo * 0.93).toFixed(3)));   // 딱 맞춘 크기보다 조금 작게(여유)
+}
+function fitAll() { fitCards($$('#dash .card-b')); }
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if (!S.gate) fitAll(); });
+/** 글자 폭 어림(한글 1, 영어·숫자 0.55) */
+const emLen = t => [...String(t)].reduce((a, ch) => a + (/[ -~]/.test(ch) ? 0.55 : 1), 0);
+/** 칸 n개를 격자로 놓을 때 글자가 가장 크게 보이는 열 수 (len = 한 칸에 들어갈 가장 긴 글자 폭) */
+function bestCols(n, W, H, len, rowK = 0.6) {
+  let best = 1, bf = 0;
+  for (let c = 1; c <= n; c++) { const r = Math.ceil(n / c), f = Math.min(H / r * rowK, W / c / (len + 1.2)); if (f > bf + 0.01) { bf = f; best = c; } }
+  return best;
+}
 function renderDashboard() {
   if (S.gate) return;
   const c = C(), dash = $('#dash'); if (!c) return;
@@ -1115,9 +1205,16 @@ function renderDashboard() {
     const rows = layoutRows(list, dash.clientWidth, dash.clientHeight);
     dash.innerHTML = rows.map(r => `<div class="row">${r.map(cardHTML).join('')}</div>`).join('');
   }
-  list.forEach(w => renderWidget(w.id));
+  list.forEach(w => renderWidget(w.id, true));
+  fitAll();
 }
-function renderWidget(id) { const b = document.getElementById('wb-' + id); if (b && WD[id]) { try { WD[id].render(b); } catch (e) { console.error(e); b.innerHTML = '<div class="note">표시 오류</div>'; } } }
+function renderWidget(id, noFit) {
+  const b = document.getElementById('wb-' + id);
+  if (b && WD[id]) {
+    try { WD[id].render(b); } catch (e) { console.error(e); b.innerHTML = '<div class="note">표시 오류</div>'; }
+    if (!noFit) fitCards([b]);
+  }
+}
 function renderHeader() {
   const c = C(); $('#clsName').textContent = c.name;
   $('#classSel').innerHTML = S.classes.map(x => `<option value="${x.id}" ${x.id === c.id ? 'selected' : ''}>${esc(x.name)}</option>`).join('') + '<option value="__new">＋ 새 학급 만들기</option>';
@@ -1305,7 +1402,7 @@ function periodState(tt, i) {
 }
 WD.timetable.render = b => {
   const c = C(), tt = c.timetable, d = new Date().getDay();
-  if (d === 0 || d === 6) { b.innerHTML = '<div class="center fill"><div style="font-size:min(30cqh,18cqw)">🎉</div><div class="jua" style="font-size:min(12cqh,7cqw)">오늘은 주말이에요!</div></div>'; return; }
+  if (d === 0 || d === 6) { b.innerHTML = '<div class="center fill"><div style="font-size:calc(min(30cqh,18cqw) * var(--fit,1))">🎉</div><div class="jua" style="font-size:calc(min(12cqh,7cqw) * var(--fit,1))">오늘은 주말이에요!</div></div>'; return; }
   const day = tt.days[d] || [];
   const rows = tt.periods.map((p, i) => ({ p, i, x: day[i] || { s: '', p: '' } })).filter(r => r.x.s);
   if (!rows.length) { b.innerHTML = `<div class="center fill note">${isView() ? '오늘 시간표가 아직 없어요' : '시간표를 눌러 오늘 과목을 입력하세요'}</div>`; return; }
@@ -1389,10 +1486,10 @@ WD.meal.render = b => {
   if (!m || m.loading) { b.innerHTML = '<div class="center fill note">급식을 불러오는 중…</div>'; return; }
   if (m.error) { b.innerHTML = extError('meal', m.error); return; }
   const day = new Date().getDay();
-  if (day === 0 || day === 6) { b.innerHTML = '<div class="center fill"><div style="font-size:min(30cqh,18cqw)">🍙</div><div class="jua" style="font-size:min(11cqh,7cqw)">주말에는 급식이 없어요</div></div>'; return; }
+  if (day === 0 || day === 6) { b.innerHTML = '<div class="center fill"><div style="font-size:calc(min(30cqh,18cqw) * var(--fit,1))">🍙</div><div class="jua" style="font-size:calc(min(11cqh,7cqw) * var(--fit,1))">주말에는 급식이 없어요</div></div>'; return; }
   const t = (m.list || []).filter(x => x.date === ymd8(new Date()));
   const meal = t.find(x => x.type === '중식') || t[0];
-  if (!meal) { b.innerHTML = '<div class="center fill"><div style="font-size:min(30cqh,18cqw)">🍽️</div><div class="jua" style="font-size:min(10cqh,6cqw)">오늘은 급식 정보가 없어요</div></div>'; return; }
+  if (!meal) { b.innerHTML = '<div class="center fill"><div style="font-size:calc(min(30cqh,18cqw) * var(--fit,1))">🍽️</div><div class="jua" style="font-size:calc(min(10cqh,6cqw) * var(--fit,1))">오늘은 급식 정보가 없어요</div></div>'; return; }
   const n = Math.ceil(meal.dishes.length / 2) + 1;
   b.innerHTML = `<div class="meal"><div class="meal-l" style="--n:${n}">${meal.dishes.map(d => `<span>${dishHTML(d, C().opts.showAllergy)}</span>`).join('')}</div><div class="meal-c">${esc(meal.cal)}${m.demo ? ' · 예시' : ''}</div></div>`;
 };
@@ -1486,7 +1583,7 @@ function noticeCopyText(n) {
 WD.notice.render = b => {
   const c = C(); let n = noticeFor(S.today), label = '오늘';
   if (!n || !n.text.trim()) { const past = c.notices.filter(x => x.text.trim()).sort((a, b) => b.date.localeCompare(a.date))[0]; if (past) { n = past; label = '최근'; } }
-  if (!n) { b.innerHTML = `<div class="center fill"><div style="font-size:min(28cqh,16cqw)">📝</div><div class="jua" style="font-size:min(10cqh,6cqw)">${isView() ? '아직 알림장이 없어요' : '눌러서 오늘 알림장을 써요'}</div></div>`; return; }
+  if (!n) { b.innerHTML = `<div class="center fill"><div style="font-size:calc(min(28cqh,16cqw) * var(--fit,1))">📝</div><div class="jua" style="font-size:calc(min(10cqh,6cqw) * var(--fit,1))">${isView() ? '아직 알림장이 없어요' : '눌러서 오늘 알림장을 써요'}</div></div>`; return; }
   const lines = noticeLines(n.text);
   b.innerHTML = `<div class="nt"><div class="nt-d">📢 ${koDate(parseYmd(n.date))} ${label === '최근' ? '(최근 알림장)' : ''}</div><div class="nt-l" style="--n:${Math.max(lines.length, 3)}">${lines.map((l, i) => `<div><b>${i + 1}</b>${esc(l.replace(/^\d+[\.\)]\s*/, ''))}</div>`).join('')}</div></div>`;
 };
@@ -1544,8 +1641,9 @@ function engList() { return ENGLISH_RAW.map(parseEng).concat((C().english || [])
 function engToday(off = 0) { const L = engList(); return L[((dayIndex() + off) % L.length + L.length) % L.length]; }
 WD.english.render = b => {
   const e = engToday(), s = e.chunks.map(c => c[0]).join(' ');
-  const fs = `min(${Math.max(9, 30 - s.length * 0.28)}cqh, ${Math.max(5, 16 - s.length * 0.16)}cqw)`;
-  b.innerHTML = `<div class="en"><div class="en-s" style="font-size:${fs}">${esc(s)}</div><div class="en-k">${esc(e.full)}</div></div>`;
+  const fs = `calc(min(${Math.max(11, 36 - s.length * 0.3)}cqh, ${Math.max(6, 18 - s.length * 0.17)}cqw) * var(--fit,1))`;
+  // 첫 화면에는 영어 문장만 보여요. 뜻은 눌러서 연 화면에서 확인해요.
+  b.innerHTML = `<div class="en"><div class="en-s" style="font-size:${fs}">${esc(s)}</div></div>`;
 };
 WD.english.open = () => {
   const b = openModal('🔤 오늘의 영어 문장'); let off = 0, showAll = false;
@@ -1615,6 +1713,40 @@ WD.hanja.open = () => {
   draw();
 };
 
+/* ---------- 이달의 격언 (선생님이 한 칸을 고쳐 써요 · 학생·학부모는 보기만) ---------- */
+function mottoMonth() { return (new Date().getMonth() + 1) + '월의 격언'; }
+WD.motto.render = b => {
+  const m = C().motto;
+  if (!m.text.trim()) { b.innerHTML = `<div class="center fill"><div style="font-size:calc(min(26cqh,15cqw) * var(--fit,1))">📜</div><div class="jua" style="font-size:calc(min(10cqh,6cqw) * var(--fit,1))">${isView() ? '선생님이 아직 이달의 격언을 쓰지 않았어요' : '눌러서 이달의 격언을 써요'}</div></div>`; return; }
+  const len = m.text.trim().length;
+  const fs = `calc(min(${Math.max(9, 30 - len * 0.32).toFixed(1)}cqh, ${Math.max(5, 15 - len * 0.16).toFixed(1)}cqw) * var(--fit,1))`;
+  b.innerHTML = `<div class="mt"><div class="mt-m">📜 ${mottoMonth()}</div><div class="mt-q" style="font-size:${fs}">“${esc(m.text.trim())}”</div>${m.by.trim() ? `<div class="mt-by">— ${esc(m.by.trim())}</div>` : ''}</div>`;
+};
+WD.motto.open = () => {
+  const b = openModal('📜 ' + mottoMonth()), c = C();
+  if (isView()) {   // 학생·학부모: 보기만
+    const m = c.motto;
+    b.innerHTML = m.text.trim() ? `<div class="panel" style="padding:4vh 3vw"><div class="mt-big">“${esc(m.text.trim())}”</div>${m.by.trim() ? `<div class="jua" style="text-align:center;font-size:1.6em;color:var(--em);margin-top:12px">— ${esc(m.by.trim())}</div>` : ''}</div>
+      ${m.note.trim() ? `<div class="panel"><h3>💡 뜻풀이</h3><div style="font-size:1.3em;line-height:1.7;white-space:pre-line">${esc(m.note.trim())}</div></div>` : ''}
+      <p class="help">👀 이달의 격언은 선생님이 써요. 보기만 할 수 있어요.</p>` : '<p class="muted" style="font-size:1.3em">선생님이 아직 이달의 격언을 쓰지 않았어요.</p>';
+    return;
+  }
+  b.innerHTML = `<div class="split"><div class="main">
+      <div class="panel"><h3>✏️ 격언</h3><textarea id="mtT" rows="3" style="width:100%;font-size:1.4em;line-height:1.5" placeholder="예) 천 리 길도 한 걸음부터">${esc(c.motto.text)}</textarea>
+        <div class="formrow" style="margin-top:10px"><label for="mtB">누가 한 말 (선택)</label><input type="text" id="mtB" style="flex:1;min-width:200px" placeholder="예) 속담 · 공자 · 이순신" value="${esc(c.motto.by)}"></div>
+        <label for="mtN" class="jua">💡 뜻풀이 (선택 · 눌러서 연 화면에만 보여요)</label>
+        <textarea id="mtN" rows="3" style="width:100%;font-size:1.1em;line-height:1.5;margin-top:6px" placeholder="격언의 뜻을 아이들 눈높이로 풀어 써요">${esc(c.motto.note)}</textarea>
+        <div class="formrow" style="margin-top:10px"><button class="b-g b-lg" id="mtSave">💾 저장</button><button id="mtClear">🗑 비우기</button></div>
+        <p class="help">쓰는 대로 저장돼요. 이달의 격언은 한 칸이라, 새 격언을 쓰면 지난 격언 대신 보여요. 학생·학부모는 보기만 해요.</p></div>
+    </div><div class="side"><div class="panel"><h3>👀 미리보기</h3><div id="mtPrev" class="mt-big" style="font-size:clamp(22px,2.2vw,40px)"></div><div id="mtPrevB" class="jua" style="text-align:center;color:var(--em);margin-top:8px"></div></div></div></div>`;
+  const prev = () => { $('#mtPrev').textContent = c.motto.text.trim() ? '“' + c.motto.text.trim() + '”' : '(아직 비어 있어요)'; $('#mtPrevB').textContent = c.motto.by.trim() ? '— ' + c.motto.by.trim() : ''; };
+  const store = () => { c.motto.text = $('#mtT').value.slice(0, 300); c.motto.by = $('#mtB').value.slice(0, 60); c.motto.note = $('#mtN').value.slice(0, 600); prev(); save(); };
+  ['#mtT', '#mtB', '#mtN'].forEach(k => { $(k).oninput = store; });
+  $('#mtSave').onclick = () => { store(); flush(); toast('💾 저장했어요'); };
+  $('#mtClear').onclick = async () => { if (!await ask('이달의 격언을 비울까요?')) return; $('#mtT').value = $('#mtB').value = $('#mtN').value = ''; store(); };
+  prev();
+};
+
 /* ---------- 디데이 ---------- */
 function ddayCalc(date) { const t = new Date(); t.setHours(0, 0, 0, 0); const diff = Math.round((parseYmd(date) - t) / 864e5); return { diff, label: diff === 0 ? 'D-DAY' : diff > 0 ? `D-${diff}` : `D+${-diff}` }; }
 WD.dday.render = b => {
@@ -1644,30 +1776,105 @@ WD.dday.open = () => {
   draw();
 };
 
-/* ---------- 점수판 ---------- */
-function scoreAdd(i, v) { const t = C().score.teams[i]; t.score = Math.max(-999, t.score + v); if (v > 0) tone(N(84), 0, 0.15, { type: 'triangle', vol: 0.3 }), tone(N(88), 0.08, 0.2, { type: 'triangle', vol: 0.3 }); else tone(N(60), 0, 0.18, { type: 'sawtooth', vol: 0.12 }); save(); renderWidget('score'); if ($('#scBig')) WD.score._draw(); }
+/* ---------- 점수판 (여러 개 · 선생님만 점수를 바꿔요 · 학생·학부모는 보기만) ---------- */
+const boardsOf = () => C().scoreboards;
+const boardById = id => boardsOf().find(x => x.id === id);
+/** 대쉬보드 첫 화면에 보일 점수판: 선생님이 고른 것(없으면 첫 번째) */
+function shownBoard() { const c = C(); return boardById(c.scoreShow) || c.scoreboards[0] || null; }
+const teamName = t => { const st = t.sid ? stu(t.sid) : null; return st ? st.name : t.name; };
+function scoreAdd(bid, i, v) {
+  if (isView()) return;   // 학생·학부모는 보기만
+  const bd = boardById(bid), t = bd && bd.teams[i]; if (!t) return;
+  t.score = Math.max(-999, Math.min(9999, t.score + v));
+  if (v > 0) tone(N(84), 0, 0.15, { type: 'triangle', vol: 0.3 }), tone(N(88), 0.08, 0.2, { type: 'triangle', vol: 0.3 }); else tone(N(60), 0, 0.18, { type: 'sawtooth', vol: 0.12 });
+  save(); renderWidget('score'); if ($('#sbMain') && WD.score._draw) WD.score._draw();
+}
 WD.score.render = b => {
-  const T = C().score.teams, max = Math.max(...T.map(t => t.score));
-  b.innerHTML = `<div class="sc" style="--n:${T.length}">${T.map((t, i) => `<div class="sc-t" style="border-top:8px solid ${t.color}">${t.score === max && max > 0 ? '<span class="crown">👑</span>' : ''}<div class="nm">${esc(t.name)}</div><div class="pt" style="color:${t.color};-webkit-text-stroke:1px var(--k)">${t.score}</div>
-    <div class="bt" data-stop><button onclick="scoreAdd(${i},-1)">−</button><button class="b-g" onclick="scoreAdd(${i},1)">＋</button></div></div>`).join('')}</div>`;
+  const bd = shownBoard();
+  if (!bd || !bd.teams.length) { b.innerHTML = `<div class="center fill note">${isView() ? '점수판이 아직 없어요' : '눌러서 점수판을 만들어요'}</div>`; return; }
+  const T = bd.teams, max = Math.max(...T.map(t => t.score));
+  const head = boardsOf().length > 1 ? `<div class="sc-name">🏆 ${esc(bd.name)}</div>` : '';
+  if (bd.kind === 'student' || T.length > 8) {   // 학생 명단 점수판: 이름 + 점수 칸
+    const box = b.getBoundingClientRect(), n = T.length;
+    const len = Math.max(...T.map(t => emLen(teamName(t)) + 1 + String(t.score).length * 0.6)) + 1;
+    const cols = bestCols(n, box.width || 400, (box.height || 200) * (head ? 0.85 : 1), len), rows = Math.ceil(n / cols);
+    b.innerHTML = `<div class="scw">${head}<div class="scg" style="--c:${cols};--fs:min(${((head ? 50 : 58) / rows).toFixed(1)}cqh, ${(100 / cols / (len + 1.2)).toFixed(2)}cqw)">${T.map(t => `<div class="${t.score === max && max > 0 ? 'top' : ''}"><b>${t.score === max && max > 0 ? '👑' : ''}${esc(teamName(t))}</b><span>${t.score}</span></div>`).join('')}</div></div>`;
+    return;
+  }
+  b.innerHTML = `<div class="scw">${head}<div class="sc" style="--n:${T.length}">${T.map((t, i) => `<div class="sc-t" style="border-top:8px solid ${t.color}">${t.score === max && max > 0 ? '<span class="crown">👑</span>' : ''}<div class="nm">${esc(teamName(t))}</div><div class="pt" style="color:${t.color};-webkit-text-stroke:1px var(--k)">${t.score}</div>
+    ${isView() ? '' : `<div class="bt" data-stop><button onclick="scoreAdd('${bd.id}',${i},-1)">−</button><button class="b-g" onclick="scoreAdd('${bd.id}',${i},1)">＋</button></div>`}</div>`).join('')}</div></div>`;
 };
 WD.score.open = () => {
-  const b = openModal('🏆 점수판'); const c = C();
+  const b = openModal('🏆 점수판'), c = C();
+  let sel = (shownBoard() || {}).id || '', order = 'no';
   const draw = WD.score._draw = () => {
-    const T = c.score.teams, max = Math.max(...T.map(t => t.score));
-    b.innerHTML = `<div class="formrow t-only"><label>팀 수</label><div class="seg">${[2, 3, 4, 5, 6, 7, 8].map(n => `<button data-n="${n}" class="${T.length === n ? 'on' : ''}">${n}</button>`).join('')}</div>
-      <button id="scReset">↺ 점수 모두 0점</button></div>
-      ${isView() ? '<p class="help" style="margin-bottom:10px">👀 내 화면에서만 바뀌고 저장되지 않아요. 새로 고치면 선생님 점수판으로 돌아가요.</p>' : ''}
-      <div id="scBig" style="display:grid;grid-template-columns:repeat(${Math.min(T.length, 4)},1fr);gap:14px">${T.map((t, i) => `<div class="panel" style="margin:0;text-align:center;border-top:12px solid ${t.color};position:relative">
-        ${t.score === max && max > 0 ? '<span style="position:absolute;right:10px;top:4px;font-size:2.4em">👑</span>' : ''}
-        <input type="text" data-nm="${i}" value="${esc(t.name)}" ${isView() ? 'readonly' : ''} style="width:80%;text-align:center;font-family:Jua;font-size:1.3em">
-        <div class="jua" style="font-size:clamp(60px,8vw,150px);color:${t.color};-webkit-text-stroke:2px var(--k);line-height:1.1">${t.score}</div>
-        <div style="display:flex;gap:6px;justify-content:center;flex-wrap:wrap"><button onclick="scoreAdd(${i},-1)">−1</button><button class="b-g" onclick="scoreAdd(${i},1)">＋1</button><button class="b-p" onclick="scoreAdd(${i},5)">＋5</button><input type="color" class="t-only" data-col="${i}" value="${t.color}" style="width:44px;height:38px;border:2px solid #0F0F0F;border-radius:10px"></div></div>`).join('')}</div>`;
-    $$('[data-n]', b).forEach(x => x.onclick = () => { const n = +x.dataset.n; while (T.length < n) T.push({ name: (T.length + 1) + '모둠', score: 0, color: TEAM_COLORS[T.length % 8] }); T.length = n; save(); draw(); });
-    $('#scReset').onclick = async () => { if (await ask('모든 팀 점수를 0점으로 만들까요?')) { T.forEach(t => t.score = 0); save(); draw(); } };
-    $$('[data-nm]', b).forEach(x => x.oninput = () => { T[+x.dataset.nm].name = x.value; save(); });
-    $$('[data-col]', b).forEach(x => x.onchange = () => { T[+x.dataset.col].color = x.value; save(); draw(); });
+    const L = c.scoreboards, bd = boardById(sel) || L[0], view = isView();
+    if (bd) sel = bd.id;
+    const shown = shownBoard();
+    const list = `<div class="panel sb-list"><h3>📋 점수판 목록</h3>${L.length ? L.map(x => `<button data-sel="${x.id}" class="${x.id === sel ? 'on' : ''}">${shown && x.id === shown.id ? '⭐ ' : ''}${esc(x.name)}<small>${x.kind === 'student' ? '👥 학생 명단' : '🎽 모둠'} · ${x.teams.length}칸${shown && x.id === shown.id ? ' · 대쉬보드에 보이는 중' : ''}</small></button>`).join('') : '<p class="muted">점수판이 없어요</p>'}
+      <div class="t-only" style="display:flex;flex-direction:column;gap:8px;margin-top:6px"><button class="b-g" id="sbNewT">＋ 모둠 점수판</button><button class="b-p" id="sbNewS">＋ 학생 명단 점수판</button></div>
+      <p class="help" style="margin-top:8px">⭐ 표시가 대쉬보드 첫 화면에 보이는 점수판이에요.${view ? ' 점수판은 보기만 할 수 있어요.' : ''}</p></div>`;
+    if (!bd) { b.innerHTML = `<div class="split"><div class="side">${list}</div><div class="main"><div class="panel"><p class="muted">${view ? '선생님이 아직 점수판을 만들지 않았어요.' : '왼쪽(휴대폰은 위쪽)에서 ＋ 버튼으로 점수판을 만들어요.'}</p></div></div></div>`; bindList(); return; }
+    const T = bd.teams, max = T.length ? Math.max(...T.map(t => t.score)) : 0, many = bd.kind === 'student' || T.length > 8;
+    const idx = T.map((t, i) => i);
+    if (order === 'score') idx.sort((x, y) => T[y].score - T[x].score);
+    else if (bd.kind === 'student') idx.sort((x, y) => ((stu(T[x].sid) || {}).no || 999) - ((stu(T[y].sid) || {}).no || 999));
+    const crown = t => t.score === max && max > 0;
+    const cards = idx.map(i => { const t = T[i]; return many
+      ? `<div class="panel" style="border-top:8px solid ${t.color}"><div class="nm">${crown(t) ? '👑 ' : ''}${bd.kind === 'student' && stu(t.sid) ? `<span class="muted">${stu(t.sid).no}</span> ` : ''}${esc(teamName(t))}</div>
+          <div class="pts jua" style="color:${t.color}">${t.score}</div>
+          ${view ? '' : `<div class="btns"><button onclick="scoreAdd('${bd.id}',${i},-1)">−1</button><button class="b-g" onclick="scoreAdd('${bd.id}',${i},1)">＋1</button><button class="b-p" onclick="scoreAdd('${bd.id}',${i},5)">＋5</button></div>`}</div>`
+      : `<div class="panel" style="border-top:12px solid ${t.color}">${crown(t) ? '<span style="position:absolute;right:10px;top:4px;font-size:2.4em">👑</span>' : ''}
+          ${view ? `<div class="jua" style="font-size:1.4em">${esc(t.name)}</div>` : `<input type="text" data-nm="${i}" value="${esc(t.name)}" style="width:80%;text-align:center;font-family:Jua;font-size:1.3em">`}
+          <div class="pts" style="font-size:clamp(60px,8vw,150px);color:${t.color}">${t.score}</div>
+          ${view ? '' : `<div class="btns"><button onclick="scoreAdd('${bd.id}',${i},-1)">−1</button><button class="b-g" onclick="scoreAdd('${bd.id}',${i},1)">＋1</button><button class="b-p" onclick="scoreAdd('${bd.id}',${i},5)">＋5</button><input type="color" data-col="${i}" value="${t.color}" style="width:44px;height:38px;border:2px solid #0F0F0F;border-radius:10px"></div>`}</div>`; }).join('');
+    const tools = view ? `<p class="help" style="margin-bottom:10px">👀 점수판은 선생님만 바꿀 수 있어요. 보기만 할 수 있어요.</p>`
+      : `<div class="formrow"><input type="text" id="sbName" value="${esc(bd.name)}" style="font-family:Jua;font-size:1.3em;flex:1;min-width:180px" aria-label="점수판 이름">
+          ${shown && shown.id === bd.id ? '<span class="chip on">⭐ 대쉬보드에 보이는 중</span>' : '<button class="b-y" id="sbShow">⭐ 대쉬보드에 보이기</button>'}</div>
+        <div class="formrow">${bd.kind === 'team' ? `<label>팀 수</label><div class="seg">${[2, 3, 4, 5, 6, 7, 8].map(n => `<button data-n="${n}" class="${T.length === n ? 'on' : ''}">${n}</button>`).join('')}</div>` : '<button id="sbSync">👥 학생 명단 다시 맞추기</button>'}
+          <button id="sbReset">↺ 점수 모두 0점</button><button id="sbDel">🗑 이 점수판 삭제</button></div>`;
+    b.innerHTML = `<div class="split"><div class="side">${list}</div><div class="main" id="sbMain">${tools}
+      <div class="formrow"><span class="jua">보는 순서</span><div class="seg"><button data-ord="no" class="${order === 'no' ? 'on' : ''}">${bd.kind === 'student' ? '번호 순' : '처음 순서'}</button><button data-ord="score" class="${order === 'score' ? 'on' : ''}">점수 높은 순</button></div></div>
+      <div class="sb-grid ${many ? 'many' : ''}" style="${many ? '' : `grid-template-columns:repeat(${Math.min(T.length, 4)},1fr)`}">${cards || '<p class="muted">칸이 없어요</p>'}</div></div></div>`;
+    bindList();
+    $$('[data-ord]', b).forEach(x => x.onclick = () => { order = x.dataset.ord; draw(); });
+    if (view) return;
+    $('#sbName').oninput = e => { bd.name = e.target.value.slice(0, 30) || '점수판'; save(); renderWidget('score'); };
+    $('#sbName').onchange = () => draw();
+    if ($('#sbShow')) $('#sbShow').onclick = () => { c.scoreShow = bd.id; save(); renderWidget('score'); toast('⭐ 대쉬보드 첫 화면에 이 점수판이 보여요'); draw(); };
+    $$('[data-n]', b).forEach(x => x.onclick = () => { const n = +x.dataset.n; while (T.length < n) T.push({ id: uid(), name: (T.length + 1) + '모둠', score: 0, color: TEAM_COLORS[T.length % 8] }); T.length = n; save(); renderWidget('score'); draw(); });
+    if ($('#sbSync')) $('#sbSync').onclick = async () => {
+      const have = new Set(T.map(t => t.sid)), now = students(), ids = new Set(now.map(x => x.id));
+      const add = now.filter(x => !have.has(x.id)), gone = T.filter(t => !ids.has(t.sid));
+      if (!add.length && !gone.length) { toast('이미 학생 명단과 같아요'); return; }
+      if (gone.length && !await ask(`명단에 없는 ${gone.length}명(${gone.map(t => t.name).join(', ')})의 칸을 지우고, 새 학생 ${add.length}명을 더할까요?`)) return;
+      bd.teams = T.filter(t => ids.has(t.sid)).concat(add.map(x => ({ id: uid(), sid: x.id, name: x.name, score: 0, color: TEAM_COLORS[(T.length) % 8] })));
+      save(); renderWidget('score'); toast(`👥 ${add.length}명 더하고 ${gone.length}명 뺐어요`); draw();
+    };
+    $('#sbReset').onclick = async () => { if (await ask(`'${bd.name}'의 점수를 모두 0점으로 만들까요?`)) { T.forEach(t => t.score = 0); save(); renderWidget('score'); draw(); } };
+    $('#sbDel').onclick = async () => {
+      if (!await ask(`'${bd.name}' 점수판을 삭제할까요? 점수도 함께 지워져요.`)) return;
+      c.scoreboards = c.scoreboards.filter(x => x.id !== bd.id); if (c.scoreShow === bd.id) c.scoreShow = c.scoreboards[0] ? c.scoreboards[0].id : '';
+      sel = c.scoreboards[0] ? c.scoreboards[0].id : ''; save(); renderWidget('score'); draw();
+    };
+    $$('[data-nm]', b).forEach(x => x.oninput = () => { T[+x.dataset.nm].name = x.value.slice(0, 20); save(); renderWidget('score'); });
+    $$('[data-col]', b).forEach(x => x.onchange = () => { T[+x.dataset.col].color = x.value; save(); renderWidget('score'); draw(); });
   };
+  function bindList() {
+    $$('[data-sel]', b).forEach(x => x.onclick = () => { sel = x.dataset.sel; order = 'no'; draw(); });
+    if (isView()) return;
+    const make = async kind => {
+      if (kind === 'student' && !students().length) { toast('학생 명단이 비어 있어요. ⚙️ 설정에서 학생을 먼저 넣어 주세요'); return; }
+      const n = c.scoreboards.length + 1;
+      const name = await promptBox('새 점수판 이름을 적어 주세요', kind === 'student' ? '학생 점수판 ' + n : '모둠 점수판 ' + n);
+      if (name === null) return;
+      const nb = newBoard(String(name).trim().slice(0, 30) || '점수판 ' + n, kind, students());
+      c.scoreboards.push(nb); sel = nb.id; if (!c.scoreShow) c.scoreShow = nb.id;
+      save(); renderWidget('score'); toast('＋ 점수판을 만들었어요. ⭐ 버튼으로 대쉬보드에 보일 점수판을 골라요'); draw();
+    };
+    if ($('#sbNewT')) $('#sbNewT').onclick = () => make('team');
+    if ($('#sbNewS')) $('#sbNewS').onclick = () => make('student');
+  }
   draw();
 };
 
@@ -1675,8 +1882,9 @@ WD.score.open = () => {
 WD.cleaning.render = b => {
   const L = C().cleaning; if (!L.length) { b.innerHTML = `<div class="center fill note">${isView() ? '청소 역할이 아직 없어요' : '눌러서 청소 역할을 정해요'}</div>`; return; }
   const box = b.getBoundingClientRect(), n = L.length;
-  let cols = Math.max(1, Math.round(Math.sqrt(n * (box.width || 400) / (box.height || 200) / 3.2))); cols = Math.min(cols, n);
-  const rows = Math.ceil(n / cols), fs = `min(${(62 / rows).toFixed(1)}cqh, ${(5.4 / cols * 1.6).toFixed(1)}cqw)`;
+  const len = Math.max(...L.map(r => emLen(r.role) + emLen(r.ids.map(stuName).join(', ') || '-') + 1));
+  const cols = bestCols(n, box.width || 400, box.height || 200, len);   // 글자가 가장 크게 보이는 열 수
+  const rows = Math.ceil(n / cols), fs = `min(${(60 / rows).toFixed(1)}cqh, ${(100 / cols / (len + 1.2)).toFixed(2)}cqw)`;
   b.innerHTML = `<div class="cl" style="--c:${cols};--fs:${fs}">${L.map(r => `<div><b>${esc(r.role)}</b><span>${r.ids.map(stuName).map(esc).join(', ') || '-'}</span></div>`).join('')}</div>`;
 };
 WD.cleaning.open = () => {
@@ -1716,7 +1924,7 @@ WD.checklist.render = b => {
   const list = students().filter(s => !k.excluded.includes(s.id)), done = list.filter(s => k.checked[s.id]), left = list.filter(s => !k.checked[s.id]);
   const pct = list.length ? Math.round(done.length / list.length * 100) : 0;
   b.innerHTML = `<div class="ck"><div class="ck-t"><span>${esc(k.title)}</span><span>${done.length}/${list.length}</span></div><div class="ck-bar"><div style="width:${pct}%"></div></div>
-   <div class="ck-left">${left.length ? `<b class="jua">아직:</b> ${left.map(s => `<span class="chip">${s.no} ${esc(s.name)}</span>`).join('')}` : '<div class="center fill jua" style="font-size:min(14cqh,8cqw)">🎉 모두 완료!</div>'}</div></div>`;
+   <div class="ck-left" data-nofit>${left.length ? `<b class="jua">아직:</b> ${left.map(s => `<span class="chip">${s.no} ${esc(s.name)}</span>`).join('')}` : '<div class="center fill jua" style="font-size:calc(min(14cqh,8cqw) * var(--fit,1))">🎉 모두 완료!</div>'}</div></div>`;
 };
 WD.checklist.open = () => {
   const b = openModal('✅ 체크리스트'); const c = C(); let exMode = false;
@@ -1804,7 +2012,7 @@ WD.random.open = () => {
 /* ---------- 줄서기 ---------- */
 WD.lineup.render = b => {
   const L = C().lineup, M = { one: '한 줄', gender: '남녀 따로', alt: '남녀 번갈아', n: `${L.lines}줄` }, O = { no: '번호순', rev: '번호 거꾸로', name: '이름순', rand: '랜덤' };
-  b.innerHTML = `<div class="tool"><div class="ti">🚶‍♀️🚶</div><div class="tx">${M[L.mode]} · ${O[L.order]}</div><div class="muted" style="font-size:min(8cqh,5cqw)">눌러서 줄을 세워요</div></div>`;
+  b.innerHTML = `<div class="tool"><div class="ti">🚶‍♀️🚶</div><div class="tx">${M[L.mode]} · ${O[L.order]}</div><div class="muted" style="font-size:calc(min(8cqh,5cqw) * var(--fit,1))">눌러서 줄을 세워요</div></div>`;
 };
 WD.lineup.open = () => {
   const b = openModal('🚶 줄서기'); const c = C(), L = c.lineup; let res = null;
@@ -2607,7 +2815,7 @@ function setClasses(el) {
   const draw = () => {
     const vid = S.classes.some(c => c.id === S.viewClass) ? S.viewClass : (S.classes[0] && S.classes[0].id);
     el.innerHTML = `<div class="panel" style="background:var(--ys)"><h3>📱 학생·학부모 보기</h3>
-        <p class="help" style="font-size:1rem">학생·학부모는 학급 경제 나라의 <b>🏫 대쉬보드</b> 버튼으로 들어와 <b>📱 표시한 학급</b>을 보기만 해요. 알림장·화이트보드·시간표 같은 내용과 설정·학급 선택은 바꿀 수 없고, 게임·점수판·줄서기·랜덤 뽑기·타이머는 자기 화면에서만 쓸 수 있어요(저장되지 않아요).</p>
+        <p class="help" style="font-size:1rem">학생·학부모는 학급 경제 나라의 <b>🏫 대쉬보드</b> 버튼으로 들어와 <b>📱 표시한 학급</b>을 보기만 해요. 알림장·화이트보드·시간표 같은 내용과 설정·학급 선택은 바꿀 수 없고, 게임·줄서기·랜덤 뽑기·타이머는 자기 화면에서만 쓸 수 있어요(저장되지 않아요). 점수판과 이달의 격언은 보기만 해요.</p>
         <div class="formrow" style="margin:8px 0 0"><button class="b-sm" id="clsForget">🚪 이 기기에서 나가기</button><span class="help">선생님 화면은 이 기기에 30일 동안 기억돼요.</span></div></div>
       <p class="help" style="margin-bottom:10px">학급마다 학생 명단, 시간표, 기능 선택, 화면 구성이 따로 저장돼요. 위쪽 학급 선택 상자로 바로 바꿀 수 있어요.</p>
       ${S.classes.map((c, i) => `<div class="panel" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;${c.id === S.cur ? 'background:var(--gs)' : ''}">

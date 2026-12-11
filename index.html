@@ -874,7 +874,7 @@ const CO_EMO = ['🏢','🛒','🏪','🍞','📚','✏️','🎨','🧃','🧸'
 const NAV = {
   student: {
     bottom: [['me','👤','나의 정보'],['bank','🏦','은행'],['stock','📈','증권'],['auction','🔨','경매'],['board','📋','게시판'],['shop','🏢','기업']],
-    side: [['petition','🗳️','국민청원'],['msg','💬','선생님께 쪽지'],['seat','🪑','부동산(자리·사물함)'],['avatar','🎨','캐릭터 꾸미기']]
+    side: [['petition','🗳️','국민청원'],['fine','🚨','법위반'],['msg','💬','선생님께 쪽지'],['seat','🪑','부동산(자리·사물함)'],['avatar','🎨','캐릭터 꾸미기']]
   },
   // 학부모: 보기 전용(자녀 정보·게시판) + 선생님과 쪽지
   parent: {
@@ -1425,6 +1425,21 @@ function sChecklists() {
   </div>`;
 }
 const SP = {
+  // 🚨 법위반: 선생님이 정한 법위반 항목(벌금)을 보기만 해요. 항목을 고치거나 지울 수 없어요(선생님만).
+  fine() {
+    const D = S.d, items = D.fineItems || [], jl = D.myJail;
+    const unpaid = D.fines.filter(f => f.status === 'unpaid'), done = D.fines.filter(f => f.status !== 'unpaid').slice(0, 10);
+    return `<div class="note">📜 우리 반 법을 어기면 아래 벌금을 내야 해요. 법위반 항목은 <b>선생님이 정하고</b>, 여기서는 보기만 할 수 있어요.</div>
+      ${jl ? `<div class="note bad">🔒 지금 감옥에 있어요 · ${md(jl.until)}까지 · 사유: ${esc(jl.reason)}</div>` : ''}
+      <div class="stats-row"><div><small>🚨 법위반 항목</small><b>${items.length}개</b></div><div class="clickable" onclick="go('me')"><small>📮 내 미납 벌금</small><b class="${unpaid.length ? 'minus' : ''}">${unpaid.length}건 · ${fmt(sum(unpaid, f => f.amount))}</b></div></div>
+      <div class="pgrid">${items.length ? items.map(p => `<section class="card product fine-item"><div class="p-em">${esc(p.emoji || '🚨')}</div><h3>${esc(p.name)}</h3>${p.desc ? `<p class="muted">${esc(p.desc)}</p>` : '<p></p>'}<div>벌금 ${money(p.price, 'minus')}</div></section>`).join('') : card(empty('아직 정해진 법위반 항목이 없어요.'))}</div>
+      <section class="card">
+        <div class="card-h">📮 나의 벌금 고지서 <span class="pill ${unpaid.length ? 'red' : 'green'}">${unpaid.length ? unpaid.length + '건 미납' : '미납 없음'}</span></div>
+        ${unpaid.length ? `<ul class="list">${unpaid.map(f => `<li><div><b>${esc(f.reason)}</b><small>${dt(f.ts)} 고지</small></div><div class="row-r">${money(f.amount, 'minus')}</div></li>`).join('')}</ul>
+          <div class="btn-row"><button class="btn danger" onclick="go('me')">👤 나의 정보에서 납부하기</button></div>` : empty('규칙을 잘 지키고 있어요. 멋져요!')}
+        ${done.length ? `<details><summary>지난 벌금 기록</summary><ul class="list compact">${done.map(f => `<li><span>${esc(f.reason)} (${{ paid: '납부', cancelled: '취소' }[f.status] || esc(f.status)})</span><small>${dt(f.paidAt || f.ts)}</small><b>${fmt(f.amount)}</b></li>`).join('')}</ul></details>` : ''}
+      </section>`;
+  },
   me() {
     const D = S.d, u = D.me, st = D.settings, r = D.rates, c = ch(u.character);
     const a = assetOf(u), total = a.total, pi = Number(st.priceIndex) || 100, rk = D.myRank;
