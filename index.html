@@ -583,6 +583,15 @@ textarea.in{min-height:200px;resize:vertical;line-height:1.7}
 .bulk-bar .fld{margin:0}
 .bulk-bar .tog{margin:0 0 10px}
 .bulk-sel{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:12px}
+/* 직업 급여 일괄 편집 */
+.jb-tools{border-radius:var(--r-sm);padding:10px 12px;background:var(--cell-bg);border:var(--cell-bd);margin-bottom:10px}
+.jb-tools .bulk-bar{margin-bottom:6px}
+.list li.jb-li{padding-left:6px;padding-right:6px;border-radius:var(--r-sm)}
+.list li.jb-li.on{background:var(--surface-2);outline:2px solid var(--hl);outline-offset:-2px}
+.jb-row{display:flex;align-items:center;gap:10px;flex:1;min-width:0;cursor:pointer;word-break:keep-all}
+.jb-row input{width:22px;height:22px;flex:none;accent-color:var(--primary);cursor:pointer}
+.jb-new{white-space:nowrap;font-size:1.02em}
+.jb-cf{display:flex;justify-content:space-between;gap:12px;padding:3px 0;border-bottom:var(--div);font-size:.95em}
 
 /* ---------- 게시판 · 첨부 · 결재 ---------- */
 .post{cursor:pointer;transition:transform .12s ease}
@@ -1167,7 +1176,7 @@ async function logout(silent) {
 }
 function go(p) {
   if (p !== 'avatar') S.sub.char = null;
-  if (p !== S.page) { S.ckKeep = {}; S.sub.bulk = false; S.sub.selSeats = []; }
+  if (p !== S.page) { S.ckKeep = {}; S.sub.bulk = false; S.sub.selSeats = []; S.sub.jobBulk = false; S.sub.selJobs = []; }
   S.page = p; toggleSide(false); render(); window.scrollTo(0, 0);
 }
 function toggleSide(force) {
@@ -1827,10 +1836,7 @@ const TP = {
         <p class="muted" style="font-size:13px">규칙 버튼은 설정 ⚙️에서 바꿀 수 있어요. 기준 ${st.creditStart}점보다 1점 높을 때마다 예금 +0.2%p·대출 −0.2%p, 1점 낮을 때마다 예금 −0.1%p·대출 +0.2%p.</p>
       </section>
       <section class="card c2"><div class="card-h">📋 신용점수 현황</div><div class="tbl-wrap"><table class="tbl"><thead><tr><th>학생</th><th>점수</th><th>등급</th><th>예금</th><th>대출</th></tr></thead><tbody>${us.map(u => { const r = rates(u.credit); return `<tr><td>${esc(u.name)}</td><td><b>${fmt(u.credit, 1)}</b></td><td>${grade(u.credit)}</td><td class="plus">${r.s}%</td><td class="minus">${r.l}%</td></tr>`; }).join('')}</tbody></table></div></section>
-      <section class="card c2"><div class="card-h">💼 직업과 급여 <button class="btn sm" onclick="jobModal()">＋ 직업</button></div>
-        ${D.jobs.length ? `<ul class="list">${[...D.jobs].sort((a, b) => (empOf(a) === 'nation' ? 0 : 1) - (empOf(b) === 'nation' ? 0 : 1)).map(j => `<li><div><b>${esc(j.name)}</b> <span class="pill ${empOf(j) === 'nation' ? '' : 'orange'}">${esc(empLabel(j))} 채용</span><small>${esc(j.desc)} · ${D.users.filter(u => u.jobId === j.id).length}명</small></div><div class="row-r">${money(j.salary)}<button class="btn sm ghost" onclick="jobModal('${j.id}')">수정</button><button class="btn sm danger" onclick="delJob('${j.id}')">삭제</button></div></li>`).join('')}</ul>` : empty('직업을 추가해 주세요.')}
-        <small class="muted">🏛️ 국가 채용 직업의 급여는 <b>국가예산</b>에서, 🏢 기업 채용 직업의 급여는 <b>그 기업의 예산</b>에서 빠져나가요. 🔒 감옥에 있는 학생은 급여가 없어요.</small>
-      </section>
+      ${jobCard(D)}
       <section class="card c2"><div class="card-h">🧑‍💼 학생별 직업 배정</div><div class="tbl-wrap"><table class="tbl"><tbody>${us.map(u => `<tr><td>${esc(u.name)}${jailPill(u)}</td><td>${sel('job-' + u.id, [['', '(무직)'], ...D.jobs.map(j => [j.id, `${j.name} · ${fmt(j.salary)} (${empLabel(j)})`])], u.jobId, `onchange="assignJob('${u.id}',this.value)"`)}</td></tr>`).join('')}</tbody></table></div></section>
       <section class="card c2"><div class="card-h">🕘 신용 변동 기록</div>${D.creditLog.length ? `<ul class="list compact">${D.creditLog.slice(0, 80).map(l => `<li><span>${esc(uname(l.userId))} · ${esc(l.reason)}</span><small>${dt(l.ts)}</small><b class="${l.delta > 0 ? 'plus' : 'minus'}">${l.delta > 0 ? '+' : ''}${l.delta} → ${fmt(l.after, 1)}</b></li>`).join('')}</ul>` : empty('기록이 없어요.')}</section>
     </div>`;
@@ -2167,6 +2173,98 @@ function jobModal(id) {
   const emp = [['nation', '🏛️ 국가 (국가예산에서 급여)'], ...S.d.companies.map(c => [c.id, `${c.emoji} ${c.name} (기업 예산에서 급여)`])];
   modal(id ? '💼 직업 수정' : '💼 직업 추가', `${fld('직업 이름', inp('j-n', j.name))}${fld('채용하는 곳', sel('j-e', emp, empOf(j)), '급여가 이 예산 계좌에서 빠져나가요')}${fld('급여(1회)', inp('j-s', j.salary, 'number'))}${fld('하는 일', inp('j-d', j.desc))}`,
     [{ label: '취소', cls: 'ghost' }, { label: '저장', onClick: () => act('tSaveJob', { job: { id: id || '', name: val('j-n'), salary: val('j-s'), desc: val('j-d'), employer: val('j-e') } }) }]);
+}
+/* 💼 직업과 급여 카드 — ☑️ 골라서 한꺼번에: 체크박스로 직업을 여러 개 골라 급여를 한 번에 바꿔요 */
+const JB_MODES = [['set', '💰 같은 금액으로 정하기'], ['add', '➕ 금액만큼 올리기·내리기'], ['pct', '📈 %만큼 올리기·내리기']];
+const JB_HINT = {
+  set: '고른 직업의 급여를 모두 이 금액으로 정해요.',
+  add: '고른 직업의 급여에 이 금액을 더해요. 내리려면 앞에 −를 붙여요 (예: -10).',
+  pct: '고른 직업의 급여를 이 %만큼 올려요. 내리려면 앞에 −를 붙여요 (예: -5). 소수점 아래는 반올림해요.'
+};
+const JB_PH = { set: '예: 120', add: '예: 20 또는 -10', pct: '예: 10 또는 -5' };
+const jobNewSalary = (sal, mode, v) => Math.max(0, Math.round(mode === 'set' ? v : mode === 'add' ? sal + v : sal * (1 + v / 100)));
+/** 지금 입력한 값으로 바뀔 급여(바뀌지 않으면 null) */
+function jbAfter(sal, on) {
+  const raw = String(S.sub.jbVal == null ? '' : S.sub.jbVal).trim(), v = Number(raw);
+  if (!on || raw === '' || !isFinite(v)) return null;
+  const nw = jobNewSalary(sal, S.sub.jbMode || 'set', v);
+  return nw === sal ? null : nw;
+}
+const jbTag = (sal, nw) => nw == null ? '' : `→ <span class="${nw > sal ? 'plus' : 'minus'}">${fmt(nw)}</span>`;
+function jobCard(D) {
+  const bulk = !!S.sub.jobBulk, picked = (S.sub.selJobs || []).filter(id => D.jobs.some(j => j.id === id)), mode = S.sub.jbMode || 'set';
+  const jobs = [...D.jobs].sort((a, b) => (empOf(a) === 'nation' ? 0 : 1) - (empOf(b) === 'nation' ? 0 : 1));
+  const info = j => `<b>${esc(j.name)}</b> <span class="pill ${empOf(j) === 'nation' ? '' : 'orange'}">${esc(empLabel(j))} 채용</span><small>${esc(j.desc)} · ${D.users.filter(u => u.jobId === j.id).length}명</small>`;
+  const row = j => {
+    if (!bulk) return `<li><div>${info(j)}</div><div class="row-r">${money(j.salary)}<button class="btn sm ghost" onclick="jobModal('${j.id}')">수정</button><button class="btn sm danger" onclick="delJob('${j.id}')">삭제</button></div></li>`;
+    const on = picked.includes(j.id);
+    return `<li class="jb-li${on ? ' on' : ''}"><label class="jb-row"><input type="checkbox" class="jb-ck" value="${j.id}" aria-label="${esc(j.name)} 고르기" data-emp="${empOf(j) === 'nation' ? 'nation' : 'co'}" data-sal="${j.salary}" ${on ? 'checked' : ''} onchange="jobBulkSync()"><div>${info(j)}</div></label>
+      <div class="row-r">${money(j.salary)}<b class="jb-new" data-j="${j.id}">${jbTag(j.salary, jbAfter(j.salary, on))}</b></div></li>`;
+  };
+  const head = bulk
+    ? `<div class="card-h">💼 직업과 급여 <span class="pill orange" id="jb-n">${picked.length}개 선택함</span><button class="btn sm ghost" onclick="jobBulkMode(false)">끝내기</button></div>`
+    : `<div class="card-h">💼 직업과 급여 ${D.jobs.length > 1 ? '<button class="btn sm ghost" onclick="jobBulkMode(true)">☑️ 골라서 한꺼번에</button>' : ''}<button class="btn sm" onclick="jobModal()" ${D.jobs.length > 1 ? 'style="margin-left:0"' : ''}>＋ 직업</button></div>`;
+  const tools = !bulk ? '' : `<div class="jb-tools">
+      <div class="bulk-sel"><small class="muted">직업 앞 네모 칸을 눌러 고르거나:</small>
+        <button class="btn sm ghost" onclick="jobBulkPick('all')">전체 선택</button>
+        <button class="btn sm ghost" onclick="jobBulkPick('nation')">🏛️ 국가 채용만</button>
+        ${D.companies.length ? `<button class="btn sm ghost" onclick="jobBulkPick('co')">🏢 기업 채용만</button>` : ''}
+        <button class="btn sm ghost" onclick="jobBulkPick('none')">선택 해제</button></div>
+      <div class="bulk-bar">${fld('바꾸는 방법', sel('jb-m', JB_MODES, mode, 'onchange="jobBulkSync()" style="width:auto"'))}
+        ${fld('금액·%', inp('jb-v', S.sub.jbVal != null ? S.sub.jbVal : '', 'number', `oninput="jobBulkSync()" placeholder="${JB_PH[mode]}" style="width:150px"`))}
+        ${fld('채용하는 곳', sel('jb-e', [['', '그대로 두기'], ['nation', '🏛️ 국가'], ...D.companies.map(c => [c.id, `${c.emoji} ${c.name}`])], S.sub.jbEmp || '', 'onchange="jobBulkSync()" style="width:auto"'))}
+        <button class="btn" id="jb-go" onclick="jobBulkApply()" ${picked.length ? '' : 'disabled'}>✅ 선택한 ${picked.length}개 직업에 적용</button></div>
+      <small class="muted" id="jb-hint">${JB_HINT[mode]} 급여는 0보다 작아지지 않고, 바뀐 급여는 다음 급여 지급부터 적용돼요.</small></div>`;
+  return `<section class="card c2">${head}${tools}
+        ${D.jobs.length ? `<ul class="list">${jobs.map(row).join('')}</ul>` : empty('직업을 추가해 주세요.')}
+        <small class="muted">🏛️ 국가 채용 직업의 급여는 <b>국가예산</b>에서, 🏢 기업 채용 직업의 급여는 <b>그 기업의 예산</b>에서 빠져나가요. 🔒 감옥에 있는 학생은 급여가 없어요.${!bulk && D.jobs.length > 1 ? ' 여러 직업의 급여를 한꺼번에 바꾸려면 <b>☑️ 골라서 한꺼번에</b>를 눌러요.' : ''}</small>
+      </section>`;
+}
+function jobBulkMode(on) { S.sub.jobBulk = !!on; S.sub.selJobs = []; S.sub.jbVal = ''; S.sub.jbEmp = ''; render(); }
+/** 체크·입력이 바뀔 때 화면만 고쳐요(다시 그리지 않아 입력 중인 칸이 그대로예요) */
+function jobBulkSync() {
+  if (!document.getElementById('jb-m')) return;
+  const mode = val('jb-m');
+  S.sub.jbMode = mode; S.sub.jbVal = val('jb-v').trim(); S.sub.jbEmp = val('jb-e');
+  const cks = [...document.querySelectorAll('.jb-ck')];
+  S.sub.selJobs = cks.filter(c => c.checked).map(c => c.value);
+  cks.forEach(c => {
+    c.closest('li').classList.toggle('on', c.checked);
+    const out = document.querySelector(`.jb-new[data-j="${c.value}"]`), sal = Number(c.dataset.sal);
+    if (out) out.innerHTML = jbTag(sal, jbAfter(sal, c.checked));
+  });
+  const n = S.sub.selJobs.length, go = document.getElementById('jb-go');
+  document.getElementById('jb-n').textContent = `${n}개 선택함`;
+  go.disabled = !n; go.textContent = `✅ 선택한 ${n}개 직업에 적용`;
+  document.getElementById('jb-v').placeholder = JB_PH[mode];
+  document.getElementById('jb-hint').textContent = JB_HINT[mode] + ' 급여는 0보다 작아지지 않고, 바뀐 급여는 다음 급여 지급부터 적용돼요.';
+}
+function jobBulkPick(how) {
+  document.querySelectorAll('.jb-ck').forEach(c => { c.checked = how === 'all' || c.dataset.emp === how; });
+  jobBulkSync();
+}
+async function jobBulkApply() {
+  jobBulkSync();
+  const ids = S.sub.selJobs || [], mode = S.sub.jbMode || 'set', raw = S.sub.jbVal || '', v = Number(raw), emp = S.sub.jbEmp || '';
+  if (!ids.length) return toast('먼저 급여를 바꿀 직업을 골라 주세요.', 'warn');
+  if (raw === '' && !emp) return toast('바꿀 금액이나 %를 적어 주세요.', 'warn');
+  if (raw !== '') {
+    if (!isFinite(v)) return toast('숫자를 확인해 주세요.', 'warn');
+    if (mode === 'set' && (v < 0 || !Number.isInteger(v))) return toast('급여는 0 이상의 정수로 적어 주세요.', 'warn');
+    if (mode === 'add' && !Number.isInteger(v)) return toast('금액은 정수로 적어 주세요.', 'warn');
+    if (mode === 'pct' && (v < -100 || v > 1000)) return toast('%는 -100부터 1000 사이로 적어 주세요.', 'warn');
+  }
+  const jobs = ids.map(id => S.d.jobs.find(j => j.id === id)).filter(Boolean);
+  const changed = jobs.filter(j => jbAfter(j.salary, true) != null);
+  const co = emp && emp !== 'nation' ? S.d.companies.find(c => c.id === emp) : null;
+  if (!changed.length && !emp) return toast('이 값으로는 바뀌는 급여가 없어요.', 'warn');
+  const lines = jobs.map(j => `<span class="jb-cf"><span>${esc(j.name)}</span><b>${fmt(j.salary)} ${jbTag(j.salary, jbAfter(j.salary, true)) || '(그대로)'}</b></span>`).join('');
+  const empTxt = emp ? `<br>채용하는 곳 → <b>${emp === 'nation' ? '🏛️ 국가' : co ? esc(co.emoji + ' ' + co.name) : ''}</b>` : '';
+  if (!await confirmBox(`<b>${jobs.length}개 직업</b>을 이렇게 바꿀까요?<br>${lines}${empTxt}`, '✅ 바꾸기')) return;
+  try {
+    await act('tJobBulk', { ids, mode, value: raw === '' ? '' : v, employer: emp });
+    S.sub.selJobs = []; S.sub.jbVal = ''; S.sub.jbEmp = ''; render();
+  } catch (e) { toast(e.message, 'err', 4500); }
 }
 async function delJob(id) { if (await confirmBox('이 직업을 삭제할까요? 이 직업의 학생은 무직이 돼요.', '삭제', true)) run('tDeleteJob', { id }); }
 function assignJob(uid, jobId) {
