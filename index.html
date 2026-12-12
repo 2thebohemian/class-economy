@@ -238,7 +238,7 @@ body,.th-prev{
 }
 body{min-height:100vh;word-break:keep-all;overflow-wrap:break-word;line-height:1.55;overscroll-behavior-y:none}
 /* 카드·창 안쪽은 하양(종이) 면 위의 색으로 */
-.card,.mbox,.lg-card,.note,.pick,.reset-opts>div,.t.msg,.th-mini{
+.card,.mbox,.lg-card,.note,.pick,.reset-opts>div,.t.msg,.th-mini,.stats-row{
   --c-fg:var(--ink); --c-muted:var(--muted);
   --c-btn-bg:var(--primary); --c-btn-fg:var(--on-primary);
   --c-gh-bg:var(--sf-gh-bg); --c-gh-fg:var(--sf-gh-fg); --c-gh-bd:var(--sf-gh-bd);
@@ -604,6 +604,55 @@ textarea.in{min-height:200px;resize:vertical;line-height:1.7}
 .nav-prev span b{font-size:19px;line-height:1.1;font-weight:400}
 .nav-foot{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px}
 .nav-foot .muted{word-break:keep-all}
+.nav-prev-wrap{margin:0 0 12px}
+.nav-prev-wrap>small{display:block;margin-bottom:6px;word-break:keep-all}
+.nc-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:12px;align-items:start}
+@media(max-width:700px){.nc-list{grid-template-columns:minmax(0,1fr)}}
+.nc{border-radius:var(--r-sm);padding:10px;background:var(--cell-bg);border:var(--cell-bd);min-width:0}
+.nc.off>.nc-h .nc-t,.nc.off .nav-list{opacity:.55}
+.nc-h{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+.nc-t{flex:1 1 150px;min-width:0;display:flex;align-items:center;gap:6px;flex-wrap:wrap;word-break:keep-all}
+.nc-t .ic{font-size:1.3em}
+.nc-ctl{display:flex;align-items:center;gap:4px;flex:none;margin-left:auto}
+.nc-eye{min-height:38px;white-space:nowrap}
+.nc-sel{width:auto;max-width:120px;min-height:38px;height:38px;padding:4px 6px;font-size:13px}
+.nc .nav-list li{flex-wrap:wrap;row-gap:4px}
+.nc .nav-list li .nm{flex:1 1 130px}
+.nav-list li.off .nm{opacity:.55}
+.nav-list li.nc-empty{justify-content:center;color:var(--c-muted);font-size:.9em;word-break:keep-all;text-align:center}
+/* 🧭 왼쪽(☰) 메뉴: 카테고리를 눌러 펼쳐요 */
+.sn.cat{font-weight:var(--fw-head)}
+.sn.cat .chev{margin-left:auto;font-style:normal;font-size:12px;opacity:.7;width:14px;text-align:center;flex:none}
+.sn.cat .badge+.chev{margin-left:6px}
+.sn-sub{display:flex;flex-direction:column;gap:2px;margin:0 0 6px 16px;padding-left:8px;border-left:2px solid var(--side-hover)}
+.sn.sub{padding:8px 10px;gap:10px;font-size:.96em}
+.sn.sub span{width:22px;font-size:16px}
+.sn.rf{display:none}
+@media(max-width:1023px){.sn.rf{display:flex}}
+@media(max-width:620px){#top .rf-btn{display:none}}
+/* 카테고리 안 메뉴 탭(휴대폰·태블릿 화면 위쪽) */
+.subnav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;margin:-4px 0 14px;padding:4px;border-radius:calc(var(--r-sm) + 4px);background:var(--surface-2);border:var(--cell-bd)}
+.subnav::-webkit-scrollbar{display:none}
+.subnav button{flex:1 0 auto;display:flex;align-items:center;justify-content:center;gap:4px;min-height:42px;padding:6px 12px;border:none;border-radius:var(--r-sm);background:transparent;color:var(--ink);font-family:var(--ui);font-weight:var(--fw-ui);font-size:14px;white-space:nowrap;cursor:pointer}
+.subnav button.on{background:var(--primary);color:var(--on-primary)}
+[data-theme="brutal"] .subnav button.on{background:var(--accent);color:#000;outline:3px solid #000}
+[data-theme="paper"] .subnav button.on{background:var(--side-on-bg);color:var(--ink)}
+.subnav .badge{margin-left:2px;min-width:18px;height:18px;font-size:10px}
+@media(min-width:1024px){body:not(.side-closed) .subnav{display:none}}
+/* ---------- ⚖️ 재판 ---------- */
+.tr-h{margin:6px 0 10px;font-family:var(--ui);font-size:1.05em;display:flex;align-items:center;gap:8px;flex-wrap:wrap;word-break:keep-all}
+.tr-who{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:4px 0 8px}
+.tr-who span{display:flex;flex-direction:column;min-width:0}
+.tr-who small{color:var(--c-muted);font-size:12px}
+.tr-who i{font-style:normal;color:var(--c-muted);font-weight:700}
+.tr-ref{padding:8px 12px;border-radius:var(--r-sm);background:var(--surface-2);border:var(--cell-bd);margin-bottom:8px;font-size:.93em;word-break:keep-all}
+.trial .pre{white-space:pre-wrap;margin-top:4px}
+.tr-v.won{border-color:var(--plus)}.tr-v.lost{border-color:var(--minus)}
+.tr-res{margin-top:4px;font-weight:700;font-size:.93em;word-break:keep-all}
+.tr-lim small{word-break:keep-all}
+.seg.tr-kind{grid-template-columns:1fr 1fr;margin:0 0 14px}
+.trial-one{margin-bottom:12px}.trial-one .card{margin:0;box-shadow:none}
+@media(max-width:620px){.tr-who{gap:6px}.tr-who i{transform:rotate(90deg)}}
 /* 직업 급여 일괄 편집 */
 .jb-tools{border-radius:var(--r-sm);padding:10px 12px;background:var(--cell-bg);border:var(--cell-bd);margin-bottom:10px}
 .jb-tools .bulk-bar{margin-bottom:6px}
@@ -901,24 +950,27 @@ const kindText = r => (r.target === 'company' ? CO_KIND : KIND)[r.kind] || r.kin
 const rateText = r => r.kind === 'fixed' ? fmt(r.rate) : r.rate + '%';
 const CO_EMO = ['🏢','🛒','🏪','🍞','📚','✏️','🎨','🧃','🧸','🌱','💡','🚚'];
 
+/* 🧭 메뉴: 카테고리(행정부·입법부·사법부·언론·경제활동·기타) 안에 메뉴가 들어 있어요.
+   선생님이 설정에서 카테고리를 더하거나 이름·순서를 바꾸고, 메뉴를 다른 카테고리로 옮기거나 숨길 수 있어요(지우기는 없음).
+   대시보드·쪽지함·파닉스 교실·학급 대쉬보드·설정은 메뉴에 넣지 않고 오른쪽 위 단추로만 열어요. */
+const NAV_CATS = [['gov','🏛️','행정부(정부)'],['law','📜','입법부(국회)'],['court','⚖️','사법부(법원)'],['press','📰','언론'],['eco','💰','경제활동'],['etc','🧩','기타']];
 const NAV = {
   student: {
-    bottom: [['me','👤','나의 정보'],['bank','🏦','은행'],['stock','📈','증권'],['auction','🔨','경매'],['board','📋','게시판'],['shop','🏢','기업']],
-    side: [['petition','🗳️','국민청원'],['fine','🚨','법위반'],['msg','💬','선생님께 쪽지'],['seat','🪑','부동산(자리·사물함)'],['avatar','🎨','캐릭터 꾸미기']]
+    items: [['me','👤','나의 정보'],['bank','🏦','은행'],['stock','📈','증권'],['shop','🛒','구매'],['seat','🪑','부동산'],['auction','🔨','경매'],['petition','🗳️','국민청원'],['fine','⚖️','법원'],['board','📋','게시판'],['avatar','🎨','캐릭터 꾸미기']],
+    cats: { law: ['petition'], court: ['fine'], press: ['board'], eco: ['me','bank','stock','shop','seat','auction'], etc: ['avatar'] }
   },
-  // 학부모: 보기 전용(자녀 정보·게시판) + 선생님과 쪽지
+  // 학부모: 보기 전용(자녀 정보·게시판) + 선생님과 쪽지(오른쪽 위 💬)
   parent: {
-    bottom: [['child','🧒','자녀 정보'],['board','📋','게시판'],['msg','💬','선생님께 쪽지'],['pw','🔐','비밀번호']],
-    side: []
+    items: [['child','🧒','자녀 정보'],['board','📋','게시판'],['pw','🔐','비밀번호']],
+    cats: { press: ['board'], eco: ['child'], etc: ['pw'] }
   },
   teacher: {
-    bottom: [['accounts','👥','계정관리'],['bank','🏦','은행'],['invest','📈','투자'],['auction','🔨','경매'],['board','📋','게시판'],['shop','🏢','기업'],['tax','🏛️','국가예산'],['approve','✅','결재']],
-    side: [['dash','🏠','대시보드'],['rank','🏆','자산 순위'],['msg','💬','쪽지함'],['parents','👪','학부모 계정'],['petition','🗳️','국민청원'],['fine','🚨','법위반'],['credit','⭐','신용·직업'],['seat','🪑','부동산(자리·사물함)'],['settings','⚙️','설정']],
-    // 옆 메뉴 순서
-    order: ['dash','msg','rank','accounts','parents','bank','invest','auction','board','petition','shop','fine','tax','approve','credit','seat','settings']
+    items: [['accounts','👥','계정관리'],['parents','👪','학부모 계정'],['tax','🏛️','국가예산'],['approve','✅','결재'],['rank','🏆','자산 순위'],['petition','🗳️','국민청원'],['fine','⚖️','법원'],['board','📋','게시판'],['bank','🏦','은행'],['invest','📈','증권'],['shop','🛒','구매'],['seat','🪑','부동산'],['auction','🔨','경매'],['credit','⭐','신용·직업']],
+    cats: { gov: ['accounts','parents','tax','approve','rank'], law: ['petition'], court: ['fine'], press: ['board'], eco: ['bank','invest','shop','seat','auction'], etc: ['credit'] }
   }
 };
-// 입력 폼이 있는 화면은 자동 동기화 때 다시 그리지 않음(입력 중인 내용 보호)
+// 메뉴 밖 화면(오른쪽 위 단추로 여는 화면)의 제목
+const TOP_PAGES = { dash: ['🏠','대시보드'], msg: ['💬','쪽지함'], settings: ['⚙️','설정'], avatar: ['🎨','캐릭터 꾸미기'] };// 입력 폼이 있는 화면은 자동 동기화 때 다시 그리지 않음(입력 중인 내용 보호)
 const NO_AUTO = { teacher: ['settings','credit','seat','parents'], student: ['avatar'], parent: ['pw'] };
 // 학부모가 볼 수 있는 자녀 정보(선생님이 설정 · Code.gs PARENT_VIEW_KEYS와 같음)
 const PV_ITEMS = [['job','💼 직업·급여'],['asset','💰 총자산'],['bank','🏦 은행 잔액·금리'],['tx','📒 은행 거래 내역'],['stock','📈 증권(주식)'],['credit','⭐ 신용점수'],['tax','🏛️ 낸 세금'],['fines','🚨 법위반·벌금·감옥'],['checklist','✅ 체크리스트(과제)'],['seat','🪑 부동산(자리·사물함)'],['rank','🏆 자산 순위']];
@@ -1075,60 +1127,105 @@ async function act(action, args, quiet) {
 }
 async function run(action, args) { try { return await act(action, args); } catch (e) { toast(e.message, 'err', 4500); } }
 // 관리자 계정 변경: 현재 비밀번호 확인 + 새 비밀번호 두 번 입력
-/* 🧭 메뉴 구성 편집(설정): 저장하기 전까지는 S.sub.navDraft에만 바꿔 두고, 이 카드만 다시 그려요(다른 설정 입력은 그대로) */
+/* 🧭 메뉴 구성 편집(설정): 저장하기 전까지는 S.sub.navDraft에만 바꿔 두고, 이 카드만 다시 그려요(다른 설정 입력은 그대로)
+   카테고리: 순서(▲▼)·이름과 이모티콘(✏️)·숨기기 / 새 카테고리 만들기 · 메뉴: 순서(▲▼)·다른 카테고리로 옮기기·숨기기 (지우기는 없음) */
 const NAV_ROLE_NAME = { teacher: '🧑‍🏫 선생님', student: '🧒 학생', parent: '👪 학부모' };
+const NAV_CAT_EMO = ['📁','📚','🎓','🧪','🎨','🏅','🌱','🛠️','🎵','⚽','🍀','💡'];
 function navDraft() {
   if (!S.sub.navDraft) S.sub.navDraft = Object.fromEntries(Object.keys(NAV_ROLE_NAME).map(r => [r, navCfg(r)]));
   return S.sub.navDraft;
 }
+const navRoleNow = () => NAV_ROLE_NAME[S.sub.navRole] ? S.sub.navRole : 'teacher';
+const navCur = () => navDraft()[navRoleNow()];
 const navSame = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 function navEditor() {
-  const role = NAV_ROLE_NAME[S.sub.navRole] ? S.sub.navRole : 'teacher', dr = navDraft(), c = dr[role], def = navDefault(role);
+  const role = navRoleNow(), dr = navDraft(), c = dr[role], def = navDefault(role), home = HOME[role];
   const dirty = Object.keys(NAV_ROLE_NAME).some(r => !navSame(dr[r], navCfg(r)));
-  const it = k => navItems(role).find(x => x[0] === k) || [k, '•', k];
-  const row = (list, k, i, n) => { const [, ic, l] = it(k);
-    return `<li><span class="no">${i + 1}</span><span class="nm"><span class="ic">${ic}</span><span>${esc(l)}</span>${list === 'side' && c.bottom.includes(k) ? '<span class="pill" style="font-size:11px">하단에도</span>' : ''}</span>
-      <button class="btn sm ghost mv" title="위로" aria-label="${esc(l)} 위로" onclick="navMove('${list}',${i},-1)" ${i ? '' : 'disabled'}>▲</button>
-      <button class="btn sm ghost mv" title="아래로" aria-label="${esc(l)} 아래로" onclick="navMove('${list}',${i},1)" ${i < n - 1 ? '' : 'disabled'}>▼</button>
-      ${list === 'bottom' ? `<button class="btn sm danger mv" title="하단에서 빼기" aria-label="${esc(l)} 하단에서 빼기" onclick="navBottom('${k}')" ${n > 1 ? '' : 'disabled'}>✕</button>`
-        : `<button class="btn sm ghost mv" title="맨 위로" aria-label="${esc(l)} 맨 위로" onclick="navMove('side',${i},'top')" ${i ? '' : 'disabled'}>⤒</button>`}</li>`; };
-  const rest = navItems(role).filter(([k]) => !c.bottom.includes(k)), full = c.bottom.length >= NAV_MAX_BOTTOM;
+  const it = k => navItem(role, k) || [k, '•', k];
+  const tree = navTree(role, c), opts = c.cats.map(x => [x.k, `${x.e} ${catShort(x.n)}`]);
+  const row = (x, ci, m, i) => {
+    const [, ic, l] = it(m), off = c.hid.includes(m), isHome = m === home;
+    return `<li class="${off ? 'off' : ''}"><span class="nm"><span class="ic">${ic}</span><span>${esc(l)}</span>${isHome ? '<span class="pill" style="font-size:11px">첫 화면</span>' : ''}${off ? '<span class="pill gray" style="font-size:11px">숨김</span>' : ''}</span>
+      <span class="nc-ctl"><button class="btn sm ghost mv" title="위로" aria-label="${esc(l)} 위로" onclick="navMove(${ci},${i},-1)" ${i ? '' : 'disabled'}>▲</button>
+      <button class="btn sm ghost mv" title="아래로" aria-label="${esc(l)} 아래로" onclick="navMove(${ci},${i},1)" ${i < x.m.length - 1 ? '' : 'disabled'}>▼</button>
+      <select class="in nc-sel" title="다른 카테고리로 옮기기" aria-label="${esc(l)} 옮길 카테고리" onchange="navMoveTo(${ci},${i},this.value)">${opts.map(([k, lab]) => `<option value="${k}" ${k === x.k ? 'selected' : ''}>${esc(lab)}</option>`).join('')}</select>
+      <button class="btn sm ${off ? '' : 'ghost'} mv" title="${isHome ? '첫 화면은 숨길 수 없어요' : off ? '다시 보이기' : '숨기기'}" aria-label="${esc(l)} ${off ? '보이기' : '숨기기'}" onclick="navHide('${m}')" ${isHome ? 'disabled' : ''}>${off ? '👁' : '🙈'}</button></span></li>`;
+  };
+  const block = (x, ci) => {
+    const shown = x.m.filter(m => !c.hid.includes(m)).length, lockH = !x.h && x.m.includes(home);
+    return `<div class="nc ${x.h ? 'off' : ''}"><div class="nc-h"><span class="nc-t"><span class="ic">${esc(x.e)}</span><b>${esc(x.n)}</b>${x.h ? '<span class="pill gray">숨김</span>' : shown ? `<span class="pill">${shown}개</span>` : '<span class="pill gray">비어 있어 안 보여요</span>'}</span>
+      <span class="nc-ctl"><button class="btn sm ghost mv" title="위로" aria-label="${esc(x.n)} 카테고리 위로" onclick="navCatMove(${ci},-1)" ${ci ? '' : 'disabled'}>▲</button>
+      <button class="btn sm ghost mv" title="아래로" aria-label="${esc(x.n)} 카테고리 아래로" onclick="navCatMove(${ci},1)" ${ci < c.cats.length - 1 ? '' : 'disabled'}>▼</button>
+      <button class="btn sm ghost mv" title="이름·이모티콘 바꾸기" aria-label="${esc(x.n)} 이름 바꾸기" onclick="navCatModal(${ci})">✏️</button>
+      <button class="btn sm ${x.h ? '' : 'ghost'} nc-eye" onclick="navCatHide(${ci})" ${lockH ? 'disabled title="첫 화면이 들어 있어 숨길 수 없어요"' : ''}>${x.h ? '👁 보이기' : '🙈 숨기기'}</button></span></div>
+      <ul class="nav-list">${x.m.map((m, i) => row(x, ci, m, i)).join('') || '<li class="nc-empty">메뉴가 없어요. 다른 카테고리의 메뉴를 옮겨 올 수 있어요.</li>'}</ul></div>`;
+  };
   return `<div class="seg nav-roles">${Object.entries(NAV_ROLE_NAME).map(([r, l]) => `<button type="button" class="${r === role ? 'on' : ''}" onclick="navRole('${r}')">${l}${navSame(dr[r], navCfg(r)) ? '' : ' •'}</button>`).join('')}</div>
-    <div class="nav-ed">
-      <div class="nav-sec"><h4>📱 하단 메뉴 <span class="pill ${full ? 'orange' : ''}">${c.bottom.length} / ${NAV_MAX_BOTTOM}개</span></h4>
-        <small class="muted">휴대폰·태블릿 화면 맨 아래에 보이는 메뉴예요. 고른 순서대로 왼쪽부터 놓여요. (넓은 PC 화면에서는 하단 메뉴 대신 옆 메뉴만 보여요.)</small>
-        <div class="nav-prev" aria-label="하단 메뉴 미리보기">${c.bottom.map(k => { const [, ic, l] = it(k); return `<span><b>${ic}</b>${esc(l)}</span>`; }).join('')}</div>
-        <ul class="nav-list">${c.bottom.map((k, i) => row('bottom', k, i, c.bottom.length)).join('')}</ul>
-        ${rest.length ? `<div class="nav-add"><small class="muted" style="width:100%">${full ? '하단 메뉴는 ' + NAV_MAX_BOTTOM + '개까지예요. 더하려면 먼저 ✕로 하나를 빼 주세요.' : '＋ 눌러서 하단 메뉴에 더해요:'}</small>
-          ${rest.map(([k, ic, l]) => `<button class="btn sm ghost" onclick="navBottom('${k}')" ${full ? 'disabled' : ''}>＋ ${ic} ${esc(l)}</button>`).join('')}</div>` : ''}</div>
-      <div class="nav-sec"><h4>☰ 옆 메뉴 순서 <span class="pill">${c.side.length}개</span></h4>
-        <small class="muted">☰ 메뉴(넓은 화면에서는 왼쪽)에 보이는 순서예요. 모든 메뉴가 늘 들어 있어요. ▲▼로 한 칸씩, ⤒로 맨 위로 옮겨요.</small>
-        <ul class="nav-list">${c.side.map((k, i) => row('side', k, i, c.side.length)).join('')}</ul></div>
-    </div>
+    <div class="nav-prev-wrap"><small class="muted">📱 휴대폰·태블릿 하단 메뉴 미리보기 · 카테고리를 누르면 그 안의 메뉴가 화면 위쪽에 탭으로 나와요. (넓은 화면에서는 왼쪽 메뉴에서 카테고리를 눌러 펼쳐요)</small>
+      <div class="nav-prev" aria-label="하단 메뉴 미리보기">${tree.map(x => `<span><b>${esc(x.e)}</b>${esc(catShort(x.n))}</span>`).join('')}</div></div>
+    <div class="nc-list">${c.cats.map(block).join('')}</div>
+    <div class="nav-add"><button class="btn sm ghost" onclick="navCatModal(-1)" ${c.cats.length >= NAV_MAX_CATS ? 'disabled' : ''}>＋ 새 카테고리</button>
+      <small class="muted">메뉴는 지울 수 없고 🙈 숨기기만 돼요. 숨긴 메뉴·카테고리는 👁로 다시 보이게 할 수 있어요. 메뉴를 다른 카테고리로 옮기려면 메뉴 옆 칸에서 카테고리를 골라요. 🏠 대시보드·💬 쪽지함·🔤 파닉스 교실·🏫 학급 대쉬보드·⚙️ 설정은 오른쪽 위 단추에 늘 있어요.</small></div>
     <div class="nav-foot"><button class="btn" onclick="navSave()" ${dirty ? '' : 'disabled'}>💾 메뉴 저장</button>
       <button class="btn ghost" onclick="navResetRole()" ${navSame(c, def) ? 'disabled' : ''}>↺ ${NAV_ROLE_NAME[role]} 화면 처음 상태로</button>
       ${dirty ? '<button class="btn ghost" onclick="navUndo()">저장 전으로 되돌리기</button><small class="muted">아직 저장하지 않았어요. 💾 메뉴 저장을 눌러야 반영돼요.</small>' : '<small class="muted">저장된 그대로예요. 저장하면 학생·학부모 화면에도 반영돼요.</small>'}</div>`;
 }
 function navRedraw() { const b = document.getElementById('navBox'); if (b) b.innerHTML = navEditor(); }
 function navRole(r) { S.sub.navRole = r; navRedraw(); }
-function navMove(list, i, d) {
-  const a = navDraft()[S.sub.navRole || 'teacher'][list], j = d === 'top' ? 0 : i + d;
-  if (j < 0 || j >= a.length || j === i) return;
-  const [k] = a.splice(i, 1); a.splice(j, 0, k); navRedraw();
+function navMove(ci, i, d) {
+  const a = navCur().cats[ci].m, j = i + d;
+  if (j < 0 || j >= a.length) return;
+  [a[i], a[j]] = [a[j], a[i]]; navRedraw();
 }
-function navBottom(k) {
-  const a = navDraft()[S.sub.navRole || 'teacher'].bottom, i = a.indexOf(k);
-  if (i >= 0) { if (a.length <= 1) return toast('하단 메뉴는 한 개 이상 있어야 해요.', 'warn'); a.splice(i, 1); }
-  else { if (a.length >= NAV_MAX_BOTTOM) return toast(`하단 메뉴는 ${NAV_MAX_BOTTOM}개까지예요.`, 'warn'); a.push(k); }
+function navMoveTo(ci, i, k) {
+  const c = navCur(), from = c.cats[ci], to = c.cats.find(x => x.k === k);
+  if (!to || to === from) return;
+  const m = from.m[i];
+  if (m === HOME[navRoleNow()] && to.h) { toast('첫 화면은 숨긴 카테고리로 옮길 수 없어요.', 'warn'); navRedraw(); return; }
+  from.m.splice(i, 1); to.m.push(m); navRedraw();
+}
+function navHide(m) {
+  const c = navCur(); if (m === HOME[navRoleNow()]) return;
+  const i = c.hid.indexOf(m);
+  if (i >= 0) c.hid.splice(i, 1); else c.hid.push(m);
   navRedraw();
 }
-function navResetRole() { const r = S.sub.navRole || 'teacher'; navDraft()[r] = navDefault(r); navRedraw(); }
+function navCatMove(ci, d) {
+  const a = navCur().cats, j = ci + d;
+  if (j < 0 || j >= a.length) return;
+  [a[ci], a[j]] = [a[j], a[ci]]; navRedraw();
+}
+function navCatHide(ci) {
+  const x = navCur().cats[ci];
+  if (!x.h && x.m.includes(HOME[navRoleNow()])) return toast('첫 화면이 들어 있는 카테고리는 숨길 수 없어요.', 'warn');
+  x.h = !x.h; navRedraw();
+}
+/** 카테고리 이름·이모티콘 바꾸기(ci) 또는 새 카테고리 만들기(ci = -1) */
+function navCatModal(ci) {
+  const c = navCur(), x = ci >= 0 ? c.cats[ci] : { k: '', n: '', e: '📁' }, d = ci >= 0 ? catDef(x.k) : null;
+  modal(ci >= 0 ? '✏️ 카테고리 이름 바꾸기' : '＋ 새 카테고리', `${fld('카테고리 이름', inp('nc-n', x.n, 'text', 'maxlength="12" placeholder="예) 교육부"'), '12자까지 · 하단 메뉴에는 괄호 앞부분만 보여요')}
+    ${fld('이모티콘', inp('nc-e', x.e, 'text', 'maxlength="8"'))}
+    <div class="optgrid sm">${(d ? [d[1]] : []).concat(NAV_CAT_EMO).map(e => `<button class="opt" type="button" onclick="document.getElementById('nc-e').value='${e}'">${e}</button>`).join('')}</div>
+    ${ci < 0 ? '<div class="note">새 카테고리는 비어 있어요. 만든 뒤 다른 카테고리의 메뉴를 옮겨 넣으면 메뉴에 나타나요. 지울 수는 없고 숨길 수 있어요.</div>' : d ? `<small class="muted">처음 이름: ${esc(d[1])} ${esc(d[2])}</small>` : ''}`,
+    [{ label: '취소', cls: 'ghost' }, { label: ci >= 0 ? '바꾸기' : '만들기', onClick: () => {
+      const n = val('nc-n').trim().slice(0, 12), e = val('nc-e').trim().slice(0, 8) || '📁';
+      if (!n) { toast('카테고리 이름을 적어 주세요.', 'err'); return false; }
+      if (ci >= 0) { x.n = n; x.e = e; }
+      else {
+        if (c.cats.length >= NAV_MAX_CATS) { toast(`카테고리는 ${NAV_MAX_CATS}개까지예요.`, 'warn'); return false; }
+        c.cats.push({ k: 'c' + Date.now().toString(36).slice(-7), n, e, h: false, m: [] });
+      }
+      navRedraw();
+    } }]);
+}
+function navResetRole() { const r = navRoleNow(); navDraft()[r] = navDefault(r); navRedraw(); }
 function navUndo() { S.sub.navDraft = null; navRedraw(); }
 async function navSave() {
+  const bad = Object.keys(NAV_ROLE_NAME).find(r => !navTree(r, navDraft()[r]).length);
+  if (bad) return toast(`${NAV_ROLE_NAME[bad]} 화면에 보이는 메뉴가 한 개 이상 있어야 해요.`, 'err', 4500);
   try { await act('tSaveNav', { nav: navDraft() }); S.sub.navDraft = null; navRedraw(); }
   catch (e) { toast(e.message, 'err', 4500); }
-}
-function saveAdmin() {
+}function saveAdmin() {
   const oldPw = val('s-aold'), pw = val('s-apw');
   if (!oldPw) { toast('현재 비밀번호를 입력하세요.', 'err'); $('#s-aold').focus(); return; }
   if (pw !== val('s-apw2')) { toast('새 비밀번호와 확인이 서로 달라요.', 'err'); $('#s-apw2').focus(); return; }
@@ -1251,34 +1348,69 @@ async function logout(silent) {
 function go(p) {
   if (p !== 'avatar') S.sub.char = null;
   if (p !== S.page) { S.ckKeep = {}; S.sub.bulk = false; S.sub.selSeats = []; S.sub.jobBulk = false; S.sub.selJobs = []; S.sub.navDraft = null; }
-  S.page = p; toggleSide(false); render(); window.scrollTo(0, 0);
+  S.page = p; S.sideOpen = {};
+  const cc = curCat(); if (cc) (S.catLast = S.catLast || {})[cc.k] = p;  // 하단 카테고리를 다시 누르면 이 화면으로
+  toggleSide(false); render(); window.scrollTo(0, 0);
 }
 function toggleSide(force) {
   const desk = window.innerWidth >= 1024, b = document.body;
   if (desk) { if (force === false) return; b.classList.toggle('side-closed'); }
   else b.classList.toggle('side-open', force === undefined ? !b.classList.contains('side-open') : force);
 }
-/* 🧭 메뉴 구성: 선생님이 설정에서 정한 옆 메뉴 순서·하단 메뉴(화면마다 따로). 정하지 않았으면 기본값 */
-const NAV_MAX_BOTTOM = 8;
-const navItems = role => [...NAV[role].bottom, ...NAV[role].side];          // 그 화면의 모든 메뉴
+/* 🧭 메뉴 구성: 선생님이 설정에서 정한 카테고리·메뉴(화면마다 따로). 정하지 않았으면 기본값 */
+const NAV_MAX_CATS = 10;
+const navItems = role => NAV[role].items;                                   // 그 화면의 모든 메뉴
+const navItem = (role, k) => NAV[role].items.find(x => x[0] === k);
+const catDef = k => NAV_CATS.find(c => c[0] === k);
+const catShort = n => String(n).replace(/\s*\(.*\)\s*$/, '') || String(n);  // 하단 메뉴: '행정부(정부)' → '행정부'
 function navDefault(role) {
-  const n = NAV[role];
-  return { side: (n.order || navItems(role).map(x => x[0])).slice(), bottom: n.bottom.map(x => x[0]) };
+  return { cats: NAV_CATS.map(([k, e, n]) => ({ k, n, e, h: false, m: (NAV[role].cats[k] || []).slice() })), hid: [] };
 }
-/** 저장된 구성을 다듬어요: 모르는 메뉴는 빼고, 새로 생긴 메뉴는 옆 메뉴 끝에 붙여요 */
+/** 저장된 구성을 다듬어요: 모르는 메뉴는 빼고, 어디에도 없는 메뉴(새로 생긴 메뉴)는 기본 카테고리에 넣어요 */
 function navCfg(role, all) {
-  const keys = navItems(role).map(x => x[0]), def = navDefault(role);
-  const c = ((all || (S.d && S.d.settings && S.d.settings.navCfg) || {})[role]) || {};
-  const uniq = a => (Array.isArray(a) ? a : []).filter((k, i, arr) => keys.includes(k) && arr.indexOf(k) === i);
-  let side = uniq(c.side); if (!side.length) side = def.side;
-  side = [...side, ...def.side.filter(k => !side.includes(k))];
-  let bottom = uniq(c.bottom).slice(0, NAV_MAX_BOTTOM); if (!bottom.length) bottom = def.bottom;
-  return { side, bottom };
+  const def = navDefault(role), keys = navItems(role).map(x => x[0]);
+  const c = ((all || (S.d && S.d.settings && S.d.settings.navCats) || {})[role]) || null;
+  if (!c || !Array.isArray(c.cats) || !c.cats.length) return def;
+  const seenC = new Set(), seenM = new Set(), cats = [];
+  c.cats.forEach(x => {
+    if (!x || typeof x.k !== 'string' || !x.k || seenC.has(x.k) || cats.length >= NAV_MAX_CATS) return;
+    seenC.add(x.k);
+    const d = catDef(x.k), m = [];
+    (Array.isArray(x.m) ? x.m : []).forEach(k => { if (keys.includes(k) && !seenM.has(k)) { seenM.add(k); m.push(k); } });
+    cats.push({ k: x.k, n: String(x.n || (d ? d[2] : '카테고리')).slice(0, 12), e: String(x.e || (d ? d[1] : '📁')), h: !!x.h, m });
+  });
+  def.cats.forEach(d => { if (!seenC.has(d.k)) { cats.push({ k: d.k, n: d.n, e: d.e, h: false, m: [] }); seenC.add(d.k); } });
+  keys.filter(k => !seenM.has(k)).forEach(k => {
+    const dc = def.cats.find(d => d.m.includes(k)), to = cats.find(x => x.k === (dc ? dc.k : 'etc')) || cats[cats.length - 1];
+    to.m.push(k);
+  });
+  const hid = (Array.isArray(c.hid) ? c.hid : []).filter((k, i, a) => keys.includes(k) && a.indexOf(k) === i && k !== HOME[role]);
+  return { cats, hid };
 }
-const navPick = (role, ks) => ks.map(k => navItems(role).find(x => x[0] === k)).filter(Boolean);
-function allNav() { return navPick(S.role, navCfg(S.role).side); }
-const bottomNav = () => navPick(S.role, navCfg(S.role).bottom);
-/* 안 읽은 쪽지: 교사 = 학생·학부모가 보낸 것, 학생·학부모 = 선생님이 보낸 것 */
+/** 화면에 보이는 메뉴: [{ k, n, e, items: [[키, 아이콘, 이름]…] }] — 숨긴 카테고리·메뉴와 빈 카테고리는 빼요(첫 화면은 늘 보임) */
+function navTree(role = S.role, cfg) {
+  const c = cfg || navCfg(role), home = HOME[role];
+  return c.cats.filter(x => !x.h || x.m.includes(home))
+    .map(x => ({ k: x.k, n: x.n, e: x.e, items: x.m.filter(k => k === home || !c.hid.includes(k)).map(k => navItem(role, k)).filter(Boolean) }))
+    .filter(x => x.items.length);
+}
+function allNav() { return [].concat(...navTree().map(c => c.items)); }
+const curCat = (tree = navTree()) => tree.find(c => c.items.some(i => i[0] === S.page));
+/** 하단 메뉴의 카테고리를 누르면: 그 카테고리에서 마지막으로 본 메뉴(없으면 첫 메뉴)로 */
+function catGo(k) {
+  const c = navTree().find(x => x.k === k); if (!c) return;
+  const last = (S.catLast || {})[k];
+  go(c.items.some(i => i[0] === last) ? last : c.items[0][0]);
+}
+/** 왼쪽(☰) 메뉴: 카테고리를 눌러 펼치기·접기(지금 화면의 카테고리는 처음에 펼쳐져 있어요) */
+function sideOpen(k, cc) { return S.sideOpen && k in S.sideOpen ? S.sideOpen[k] : !!(cc && cc.k === k); }
+function sideCat(k) { const cc = curCat(); S.sideOpen = S.sideOpen || {}; S.sideOpen[k] = !sideOpen(k, cc); renderNav(); }
+function pageTitle(p = S.page) {
+  const it = navItem(S.role, p);
+  if (it) return `${it[1]} ${it[2]}`;
+  const t = TOP_PAGES[p];
+  return t ? `${t[0]} ${p === 'msg' && S.role !== 'teacher' ? '선생님께 쪽지' : t[1]}` : '';
+}/* 안 읽은 쪽지: 교사 = 학생·학부모가 보낸 것, 학생·학부모 = 선생님이 보낸 것 */
 function unreadMsgs() {
   const M = S.d.messages || [];
   return S.role === 'teacher' ? M.filter(m => !m.fromTeacher && !m.readAt) : M.filter(m => m.fromTeacher && !m.readAt);
@@ -1288,49 +1420,62 @@ function navCount(k) {
   if (k === 'msg') return unreadMsgs().length;
   if (S.role === 'teacher') {
     if (k === 'approve') return D.approvals.filter(a => a.status === 'pending').length;
-    if (k === 'fine') return D.fines.filter(f => f.status === 'unpaid').length;
+    if (k === 'fine') return D.fines.filter(f => f.status === 'unpaid').length + (D.trials || []).filter(t => t.status === 'pending').length;
     if (k === 'petition') return (D.petitions || []).filter(p => p.status === 'pending').length;
   }
   if (S.role === 'student') {
     if (k === 'me') return D.fines.filter(f => f.status === 'unpaid').length;
     if (k === 'board') return myTodo().length;
+    if (k === 'fine') return (D.trials || []).filter(t => t.role === 'against' && t.status === 'pending' && !t.defense).length; // 나를 상대로 한 재판(반론 전)
     if (k === 'petition') return (D.petitions || []).filter(p => p.status === 'open' && !p.mine && !p.myVote).length;
   }
   return 0;
 }
+function navBadge(k) {
+  if (S.role !== 'parent' && k === 'auction' && (S.d.auctions || []).some(a => a.status === 'open')) return '<b class="badge dot">●</b>';
+  const c = navCount(k);
+  return c ? `<b class="badge">${c}</b>` : '';
+}
+function catBadge(c) {
+  const n = sum(c.items, i => navCount(i[0]));
+  if (n) return `<b class="badge">${n}</b>`;
+  return c.items.some(i => navBadge(i[0])) ? '<b class="badge dot">●</b>' : '';
+}
 function renderNav() {
-  const D = S.d, st = D.settings;
-  const badge = k => {
-    if (S.role !== 'parent' && k === 'auction' && D.auctions.some(a => a.status === 'open')) return '<b class="badge dot">●</b>';
-    const c = navCount(k);
-    return c ? `<b class="badge">${c}</b>` : '';
-  };
+  const D = S.d, st = D.settings, T = S.role === 'teacher', tree = navTree(), cc = curCat(tree);
   const me = S.role === 'student' ? D.me : null;
   const mode = { teacher: '🧑‍🏫 관리자 모드', student: '🧒 국민(학생) 모드', parent: '👪 학부모 모드 · 보기 전용' }[S.role];
   $('#side').innerHTML = `<div class="brand"><div class="logo">${esc(st.currencyEmoji)}</div><div><b>${esc(st.className)}</b><small>${mode}</small></div></div>
     ${me ? `<div class="side-me">${avatar(me.character, 44)}<div><b>${esc(me.name)}</b><small>${D.myJail ? '🔒 감옥 · ' : ''}${esc(D.job ? D.job.name : '무직')} · ${fmt(me.bank)} ${esc(st.currencyName)}</small></div></div>` : ''}
     ${S.role === 'parent' ? `<div class="side-me"><div class="thr-ic">👪</div><div><b>${esc(D.me.name)}</b><small>자녀: ${esc((D.children || []).map(c => c.name).join(', ') || '-')}</small></div></div>` : ''}
-    <nav class="side-nav">${allNav().map(([k, ic, l]) => `<button class="sn ${S.page === k ? 'on' : ''}" onclick="go('${k}')"><span>${ic}</span>${l}${badge(k)}</button>`).join('')}</nav>
+    <nav class="side-nav">${tree.map(c => { const o = sideOpen(c.k, cc);
+      return `<button class="sn cat ${cc && cc.k === c.k ? 'cur' : ''}" aria-expanded="${o}" onclick="sideCat('${c.k}')"><span>${esc(c.e)}</span>${esc(c.n)}${o ? '' : catBadge(c)}<i class="chev">${o ? '▾' : '▸'}</i></button>
+        ${o ? `<div class="sn-sub">${c.items.map(([k, ic, l]) => `<button class="sn sub ${S.page === k ? 'on' : ''}" onclick="go('${k}')"><span>${ic}</span>${l}${navBadge(k)}</button>`).join('')}</div>` : ''}`; }).join('')}</nav>
+    <button class="sn rf" onclick="toggleSide(false);refresh(true)"><span>⟳</span>새로고침</button>
     ${canInstall() ? '<button class="sn" onclick="installApp()"><span>📲</span>앱으로 설치하기</button>' : ''}
     <button class="sn out" onclick="logout()"><span>🚪</span>로그아웃</button>`;
-  const bot = bottomNav();
-  $('#bottom').className = bot.length > 6 ? 'many' : '';
-  $('#bottom').innerHTML = bot.map(([k, ic, l]) => `<button class="bn ${S.page === k ? 'on' : ''}" onclick="go('${k}')"><span class="bi">${ic}${badge(k)}</span><span class="bl">${l}</span></button>`).join('');
-  const un = navCount('msg');
-  $('#topR').innerHTML = `<button class="icon-btn" title="새로고침" onclick="refresh(true)">⟳</button>` +
-    (S.role === 'parent' ? '' : `<button class="icon-btn ${S.page === 'msg' ? 'on' : ''}" title="쪽지" onclick="go('msg')">💬${un ? `<b class="badge">${un}</b>` : ''}</button>`) +
-    (S.role === 'parent' ? '' : `<button class="icon-btn dash-btn" title="파닉스 교실로 이동하기" aria-label="파닉스 교실로 이동하기" onclick="openPhonics()">🔤<span class="dl">파닉스 교실</span>${S.role === 'teacher' && D.phPending ? `<b class="badge">${D.phPending}</b>` : ''}</button>`) +
+  // 하단 메뉴(휴대폰·태블릿) = 카테고리. 누르면 그 카테고리의 메뉴가 화면 위쪽에 탭으로 나와요(subNav)
+  $('#bottom').className = tree.length > 6 ? 'many' : '';
+  $('#bottom').innerHTML = tree.map(c => `<button class="bn ${cc && cc.k === c.k ? 'on' : ''}" aria-label="${esc(c.n)}" onclick="catGo('${c.k}')"><span class="bi">${esc(c.e)}${catBadge(c)}</span><span class="bl">${esc(catShort(c.n))}</span></button>`).join('');
+  // 오른쪽 위: 새로고침 · (선생님) 대시보드 · 쪽지함 · 파닉스 교실 · 학급 대쉬보드 · (선생님) 설정 / (학생) 캐릭터
+  const un = navCount('msg'), mt = T ? '쪽지함' : '선생님께 쪽지';
+  $('#topR').innerHTML = `<button class="icon-btn rf-btn" title="새로고침" aria-label="새로고침" onclick="refresh(true)">⟳</button>` +
+    (T ? `<button class="icon-btn ${S.page === 'dash' ? 'on' : ''}" title="대시보드" aria-label="대시보드" onclick="go('dash')">🏠</button>` : '') +
+    `<button class="icon-btn ${S.page === 'msg' ? 'on' : ''}" title="${mt}" aria-label="${mt}" onclick="go('msg')">💬${un ? `<b class="badge">${un}</b>` : ''}</button>` +
+    (S.role === 'parent' ? '' : `<button class="icon-btn dash-btn" title="파닉스 교실로 이동하기" aria-label="파닉스 교실로 이동하기" onclick="openPhonics()">🔤<span class="dl">파닉스 교실</span>${T && D.phPending ? `<b class="badge">${D.phPending}</b>` : ''}</button>`) +
     `<button class="icon-btn dash-btn" title="학급 대쉬보드로 이동하기" aria-label="학급 대쉬보드로 이동하기" onclick="openDash()">🏫<span class="dl">대쉬보드</span></button>` +
-    (S.role === 'teacher' ? `<button class="icon-btn ${S.page === 'settings' ? 'on' : ''}" title="설정" onclick="go('settings')">⚙️</button>`
+    (T ? `<button class="icon-btn ${S.page === 'settings' ? 'on' : ''}" title="설정" aria-label="설정" onclick="go('settings')">⚙️</button>`
       : S.role === 'student' ? `<button class="icon-btn ava-btn" title="캐릭터" onclick="go('avatar')">${avatar(me.character, 38)}</button>` : '');
-  // ☰ 메뉴 안에만 있는 화면(옆 메뉴)에 알림이 있으면 ☰에 점 표시(휴대폰)
-  const sideOnly = navItems(S.role).filter(([k]) => !bot.some(b => b[0] === k)).some(([k]) => (k !== 'msg' || S.role === 'parent') && navCount(k) > 0);
-  $('#menuBadge').innerHTML = sideOnly ? '<b class="badge dot">●</b>' : '';
-  const cur = allNav().find(x => x[0] === S.page);
-  $('#title').textContent = cur ? `${cur[1]} ${cur[2]}` : st.className;
+  $('#menuBadge').innerHTML = '';
+  $('#title').textContent = pageTitle() || st.className;
   appBadge(un);
 }
-function render() {
+/** 카테고리 안 메뉴 탭(휴대폰·태블릿 화면 위쪽, 넓은 화면은 왼쪽 메뉴를 접었을 때만) */
+function subNav() {
+  const c = curCat();
+  if (!c || c.items.length < 2) return '';
+  return `<nav class="subnav" aria-label="${esc(c.n)} 메뉴">${c.items.map(([k, ic, l]) => `<button class="${S.page === k ? 'on' : ''}" onclick="go('${k}')">${ic} ${esc(l)}${navBadge(k)}</button>`).join('')}</nav>`;
+}function render() {
   if (!S.d) return;
   applyTheme(S.d.settings && S.d.settings.theme);
   renderNav();
@@ -1339,7 +1484,7 @@ function render() {
   const pages = S.role === 'teacher' ? TP : S.role === 'parent' ? PP : SP;
   if (!pages[S.page]) S.page = HOME[S.role];
   const top = S.role === 'student' && FRZ_PAGES.includes(S.page) ? (jailNote() || freezeNote()) : ''; // 감옥 · 거래중지 안내
-  try { $('#main').innerHTML = `<div class="page">${top}${pages[S.page]()}</div>`; }
+  try { $('#main').innerHTML = `<div class="page">${subNav()}${top}${pages[S.page]()}</div>`; }
   catch (e) { $('#main').innerHTML = card(`<b>화면을 그리는 중 오류가 났어요.</b><p class="muted">${esc(e.message)}</p>`); console.error(e); }
   if (S.page === 'accounts' && S.sub.q) filterCards(S.sub.q);
   if (S.page === 'msg') afterChat();
@@ -1523,18 +1668,19 @@ function sChecklists() {
   </div>`;
 }
 const SP = {
-  // 🚨 법위반: 선생님이 정한 법위반 항목(벌금)을 보기만 해요. 항목을 고치거나 지울 수 없어요(선생님만).
+  // ⚖️ 법원: 법위반 항목(선생님이 정한 벌금 · 보기만) + 재판(소송·고소 신청)
   fine() {
-    const D = S.d, items = D.fineItems || [], jl = D.myJail;
+    const D = S.d, items = D.fineItems || [], jl = D.myJail, tab = S.sub.courtTab === 'trial' ? 'trial' : 'law';
     const unpaid = D.fines.filter(f => f.status === 'unpaid'), done = D.fines.filter(f => f.status !== 'unpaid').slice(0, 10);
-    return `<div class="note">📜 우리 반 법을 어기면 아래 벌금을 내야 해요. 법위반 항목은 <b>선생님이 정하고</b>, 여기서는 보기만 할 수 있어요.</div>
+    if (tab === 'trial') return courtTabsS(tab) + trialStudent();
+    return `${courtTabsS(tab)}<div class="note">📜 우리 반 법을 어기면 아래 벌금을 내야 해요. 법위반 항목은 <b>선생님이 정하고</b>, 여기서는 보기만 할 수 있어요.</div>
       ${jl ? `<div class="note bad">🔒 지금 감옥에 있어요 · ${md(jl.until)}까지 · 사유: ${esc(jl.reason)}</div>` : ''}
       <div class="stats-row"><div><small>🚨 법위반 항목</small><b>${items.length}개</b></div><div class="clickable" onclick="go('me')"><small>📮 내 미납 벌금</small><b class="${unpaid.length ? 'minus' : ''}">${unpaid.length}건 · ${fmt(sum(unpaid, f => f.amount))}</b></div></div>
       <div class="pgrid">${items.length ? items.map(p => `<section class="card product fine-item"><div class="p-em">${esc(p.emoji || '🚨')}</div><h3>${esc(p.name)}</h3>${p.desc ? `<p class="muted">${esc(p.desc)}</p>` : '<p></p>'}<div>벌금 ${money(p.price, 'minus')}</div></section>`).join('') : card(empty('아직 정해진 법위반 항목이 없어요.'))}</div>
       <section class="card">
         <div class="card-h">📮 나의 벌금 고지서 <span class="pill ${unpaid.length ? 'red' : 'green'}">${unpaid.length ? unpaid.length + '건 미납' : '미납 없음'}</span></div>
         ${unpaid.length ? `<ul class="list">${unpaid.map(f => `<li><div><b>${esc(f.reason)}</b><small>${dt(f.ts)} 고지</small></div><div class="row-r">${money(f.amount, 'minus')}</div></li>`).join('')}</ul>
-          <div class="btn-row"><button class="btn danger" onclick="go('me')">👤 나의 정보에서 납부하기</button></div>` : empty('규칙을 잘 지키고 있어요. 멋져요!')}
+          <div class="btn-row"><button class="btn danger" onclick="go('me')">👤 나의 정보에서 납부하기</button><button class="btn ghost" onclick="S.sub.courtTab='trial';render()">⚖️ 억울하면 소송하기</button></div>` : empty('규칙을 잘 지키고 있어요. 멋져요!')}
         ${done.length ? `<details><summary>지난 벌금 기록</summary><ul class="list compact">${done.map(f => `<li><span>${esc(f.reason)} (${{ paid: '납부', cancelled: '취소' }[f.status] || esc(f.status)})</span><small>${dt(f.paidAt || f.ts)}</small><b>${fmt(f.amount)}</b></li>`).join('')}</ul></details>` : ''}
       </section>`;
   },
@@ -2050,13 +2196,13 @@ const TP = {
     return `<div class="tabs">${tabs.map(([k, l]) => `<button class="tab ${tab === k ? 'on' : ''}" onclick="S.sub.shopTab='${k}';render()">${l}</button>`).join('')}</div>${body}`;
   },
 
-  // 법위반: 법위반 항목 + 벌금 고지 현황 + 감옥 (걷은 벌금은 국가예산 수입)
+  // ⚖️ 법원: 법위반 항목 + 재판(소송·고소 판결) + 벌금 고지 현황 + 감옥 (걷은 벌금·재판 추가 금액은 국가예산 수입)
   fine() {
-    const D = S.d, tab = ['items', 'notice', 'jail'].includes(S.sub.fineTab) ? S.sub.fineTab : 'items';
+    const D = S.d, tab = ['items', 'trial', 'notice', 'jail'].includes(S.sub.fineTab) ? S.sub.fineTab : 'items', pendT = (D.trials || []).filter(t => t.status === 'pending').length;
     const unpaid = D.fines.filter(f => f.status === 'unpaid'), month = (D.today || '').slice(0, 7);
     const paidMonth = D.fines.filter(f => f.status === 'paid' && dayKey(f.paidAt).startsWith(month));
     const inJail = jailRows();
-    const tabs = [['items', '🚨 법위반 항목'], ['notice', `📮 벌금 고지 현황${unpaid.length ? `<b class="tab-n">${unpaid.length}</b>` : ''}`], ['jail', `🔒 감옥${inJail.length ? `<b class="tab-n">${inJail.length}</b>` : ''}`]];
+    const tabs = [['items', '🚨 법위반 항목'], ['trial', `⚖️ 재판${pendT ? `<b class="tab-n">${pendT}</b>` : ''}`], ['notice', `📮 벌금 고지 현황${unpaid.length ? `<b class="tab-n">${unpaid.length}</b>` : ''}`], ['jail', `🔒 감옥${inJail.length ? `<b class="tab-n">${inJail.length}</b>` : ''}`]];
     const top = `<div class="toolbar"><button class="btn danger" onclick="fineModal()">✍️ 벌금 고지</button><button class="btn danger" onclick="jailModal()">🔒 감옥 보내기</button>${tab === 'items' ? `<button class="btn ghost" onclick="productModal('','벌금')">＋ 법위반 항목 추가</button>` : ''}</div>
       <div class="stats-row"><div><small>미납 벌금</small><b class="${unpaid.length ? 'minus' : ''}">${unpaid.length}건 · ${fmt(sum(unpaid, f => f.amount))}</b></div><div><small>이번 달 걷은 벌금</small><b>${fmt(sum(paidMonth, f => f.amount))}</b></div><div><small>🔒 감옥</small><b class="${inJail.length ? 'minus' : ''}">${new Set(inJail.map(j => j.userId)).size}명</b></div><div><small>법위반 항목</small><b>${D.products.filter(p => p.category === '벌금').length}개</b></div></div>`;
     let body;
@@ -2068,6 +2214,8 @@ const TP = {
           <button class="btn ghost" onclick="jailModal('${p.id}')">🔒 감옥 보내기</button>
           <div class="btn-row sm" style="justify-content:center"><button class="btn sm ghost" onclick="productModal('${p.id}')">수정</button><button class="btn sm danger" onclick="delProduct('${p.id}')">삭제</button></div></section>`).join('') : card(empty('법위반 항목이 없어요. 자주 있는 법위반을 등록해 두면 바로 벌금을 고지하거나 감옥에 보낼 수 있어요.'))}</div>
         <p class="muted" style="font-size:13px">법위반 항목은 학생 기업 화면에 보이지 않아요. 벌금액은 물가 반영 때 자동으로 오르지 않고, 걷은 벌금은 국가예산 수입이 돼요.</p>`;
+    } else if (tab === 'trial') {
+      body = trialTeacher();
     } else if (tab === 'jail') {
       const hist = (D.jail || []).filter(j => !inJail.includes(j)).slice(0, 150);
       const stText = j => j.status === 'released' ? `🔓 석방 (${dt(j.endedAt)})` : j.until < D.today ? '⏱️ 기간 끝' : '대기';
@@ -2130,7 +2278,7 @@ const TP = {
     const hours = Array.from({ length: 24 }, (_, h) => [h, h + '시']);
     return `<div class="bento">
       <section class="card c4"><div class="card-h">🎨 화면 디자인 <small class="muted">고르면 학생·학부모 화면까지 반 전체가 바로 바뀌어요</small></div>${themePicker(THEMES[st.theme] ? st.theme : 'flat')}</section>
-      <section class="card c4"><div class="card-h">🧭 메뉴 순서·하단 메뉴 <small class="muted">선생님·학생·학부모 화면마다 따로 정해요</small></div><div id="navBox">${navEditor()}</div></section>
+      <section class="card c4"><div class="card-h">🧭 메뉴 구성 <small class="muted">카테고리·메뉴의 순서와 숨김 · 선생님·학생·학부모 화면마다 따로 정해요</small></div><div id="navBox">${navEditor()}</div></section>
       <section class="card c2"><div class="card-h">🏳️ 나라와 화폐</div>
         ${fld('나라(학급) 이름', inp('s-cn', st.className))}
         <div class="grid2">${fld('화폐 이름', inp('s-cur', st.currencyName))}${fld('화폐 이모티콘', inp('s-emo', st.currencyEmoji))}</div>
@@ -3142,6 +3290,167 @@ function petAnswer(id) {
 async function petDel(id) {
   if (!(await confirmBox('이 청원을 지울까요? 투표 결과도 함께 사라져요.', '지우기', true))) return;
   run(S.role === 'teacher' ? 'tDeletePetition' : 'sPetitionDelete', { id });
+}
+
+/* =====================================================
+   ⚖️ 재판(법원): 소송(벌금·감옥 이의 / 친구에게 배상 요구) · 고소(친구 법위반 신고)
+   판결은 선생님. 기간마다 무료 횟수, 넘으면 추가 금액(국가예산 수입 · 이기면 돌려줌) — Code.gs sTrial·tTrialJudge
+   ===================================================== */
+const TR_PER = { day: ['하루', '오늘', '내일'], week: ['1주일', '이번 주', '다음 주'], month: ['1달', '이번 달', '다음 달'] };
+const TR_PUB = { none: '당사자(신청한 학생·상대 학생)와 선생님만', anon: '판결이 나면 반 전체에 공개 (이름은 가림)', named: '판결이 나면 반 전체에 공개 (이름도 공개)' };
+function trCfg() {
+  const v = (S.d.settings || {}).trialCfg || {}, d = { n: 1, per: 'week', fee: 100 };
+  const one = k => {
+    const x = v[k] || {}, n = Number(x.n), f = Number(x.fee);
+    return { n: x.n !== '' && n >= 0 ? Math.min(50, Math.round(n)) : d.n, per: TR_PER[x.per] ? x.per : d.per, fee: x.fee !== '' && f >= 0 ? Math.round(f) : d.fee };
+  };
+  return { suit: one('suit'), complaint: one('complaint'), showName: !!v.showName, publicDone: TR_PUB[v.publicDone] ? v.publicDone : 'none' };
+}
+const trKind = t => t.type === 'complaint' ? ['📢', '고소', ''] : t.kind === 'damage' ? ['💰', '소송', '배상 요구'] : ['🚨', '소송', '벌금·감옥 이의'];
+const trKindText = t => { const [ic, nm, sub] = trKind(t); return `${ic} ${nm}${sub ? ' · ' + sub : ''}`; };
+function trStatus(t) {
+  if (t.status === 'pending') return ['⏳ 재판 대기', 'orange'];
+  if (t.status === 'withdrawn') return ['↩️ 취하', 'gray'];
+  const c = t.type === 'complaint';
+  return t.status === 'won' ? [c ? '🔨 유죄' : '✅ 승소', 'green'] : [c ? '🕊️ 무죄' : '❌ 기각', 'red'];
+}
+function trResult(t) {
+  const r = t.result || {}, out = [];
+  if (r.refund) out.push(`낸 벌금 ${fmt(r.refund)} 돌려줌`); else if (r.fineCancel) out.push('벌금 고지 취소');
+  if (r.released) out.push('감옥에서 석방');
+  if (r.pay) out.push(`배상금 ${fmt(r.pay)} (상대 → 신청한 학생)`);
+  if (r.fine) out.push(`벌금 ${fmt(r.fine)} 고지`);
+  if (r.jail) out.push(`감옥 ${r.jail}일`);
+  if (r.feeBack) out.push(`추가 금액 ${fmt(r.feeBack)} 돌려줌`);
+  return out.join(' · ');
+}
+const trFind = id => (S.d.trials || []).find(x => x.id === id);
+/** 재판 카드(선생님·학생 같이 씀). noFoot = 단추 없이(판결 창 안에서) */
+function trCard(t, noFoot) {
+  const Tch = S.role === 'teacher', mine = t.role === 'mine', against = t.role === 'against', [stx, scls] = trStatus(t), cpl = t.type === 'complaint';
+  const p = t.userId ? esc(uname(t.userId)) : against ? '🙈 이름 비공개' : '익명의 국민';
+  const q = t.kind === 'appeal' ? '🏛️ 나라(벌금·감옥 처분)' : t.targetId ? esc(uname(t.targetId)) : '익명의 국민';
+  const what = t.kind === 'appeal' ? `<div class="tr-ref">${esc(t.refText)}</div>`
+    : t.kind === 'damage' ? `<div class="tr-ref">💰 요구 금액 <b>${fmt(t.amount)}</b> ${esc(S.d.settings.currencyName)}</div>`
+    : t.item ? `<div class="tr-ref">🚨 어긴 법: ${esc(t.item.emoji || '')} ${esc(t.item.name)} (벌금 ${fmt(t.item.price)})</div>` : '';
+  const defense = t.kind === 'appeal' ? '' : t.defense ? `<div class="pet-ans"><b>🙋 상대 학생의 입장(반론)</b> <small class="muted">${dt(t.defenseAt)}</small><div class="pre">${esc(t.defense)}</div></div>`
+    : t.status === 'pending' ? '<small class="muted">상대 학생이 아직 입장(반론)을 적지 않았어요.</small>' : '';
+  const res = trResult(t);
+  const verdict = t.status === 'won' || t.status === 'lost' ? `<div class="pet-ans tr-v ${t.status}"><b>⚖️ 판결: ${stx}</b> <small class="muted">${dt(t.decidedAt)}</small>${res ? `<div class="tr-res">${res}</div>` : ''}${t.verdict ? `<div class="pre">${esc(t.verdict)}</div>` : ''}</div>` : '';
+  const fee = (Tch || mine) && t.fee > 0 ? `<small class="muted" style="display:block;margin-top:6px">💸 추가 금액 ${fmt(t.fee)} 냄${t.status === 'won' ? ' (이겨서 돌려받음)' : t.status === 'pending' ? ' · 이기면 돌려받아요' : ''}</small>` : '';
+  let foot = '';
+  if (!noFoot && t.status === 'pending') {
+    if (Tch) foot = `<button class="btn sm" onclick="trJudge('${t.id}')">⚖️ 판결하기</button>`;
+    else if (mine) foot = `<button class="btn sm ghost" onclick="trWithdraw('${t.id}')">↩️ 취하하기</button>`;
+    else if (against) foot = `<button class="btn sm" onclick="trDefense('${t.id}')">✍️ ${t.defense ? '내 입장 고치기' : '내 입장(반론) 쓰기'}</button>`;
+  }
+  return `<section class="card c2 pet trial"><div class="pet-meta"><span class="pill ${scls}">${stx}</span><span class="pill">${trKindText(t)}</span>${mine ? '<span class="pill black">✍️ 내가 신청</span>' : against ? '<span class="pill red">🙋 나를 상대로</span>' : ''}<span>· ${dt(t.ts)}</span></div>
+    <div class="tr-who"><span><small>${cpl ? '고소한 학생' : '신청한 학생'}</small><b>${p}</b></span><i>→</i><span><small>${cpl ? '고소당한 학생' : '상대'}</small><b>${q}</b></span></div>
+    ${what}<p class="pet-body">${esc(t.content)}</p>${defense}${verdict}${fee}${foot ? `<div class="btn-row sm">${foot}</div>` : ''}</section>`;
+}
+/* 학생: 법원 > 재판 */
+function courtTabsS(tab) {
+  const n = navCount('fine');
+  return `<div class="tabs">${[['law', '🚨 법위반 항목'], ['trial', `⚖️ 재판${n ? `<b class="tab-n">${n}</b>` : ''}`]].map(([k, l]) => `<button class="tab ${tab === k ? 'on' : ''}" onclick="S.sub.courtTab='${k}';render()">${l}</button>`).join('')}</div>`;
+}
+function trialStudent() {
+  const D = S.d, cfg = trCfg(), used = D.trialUsed || { suit: 0, complaint: 0 }, L = D.trials || [], cur = esc(D.settings.currencyName);
+  const against = L.filter(t => t.role === 'against'), mine = L.filter(t => t.role === 'mine'), pub = L.filter(t => t.role === 'public');
+  const pend = against.filter(t => t.status === 'pending').length;
+  const lim = k => {
+    const r = cfg[k], u = used[k] || 0, left = Math.max(0, r.n - u);
+    return `<div><small>${k === 'suit' ? '📝 소송' : '📢 고소'} · ${TR_PER[r.per][1]}</small><b>${u} / ${r.n}번</b><small>${left ? `무료 ${left}번 남음` : r.fee > 0 ? `더 하려면 1번에 ${fmt(r.fee)} ${cur}` : `${TR_PER[r.per][2]}에 다시 할 수 있어요`}</small></div>`;
+  };
+  const sec = (title, list, msg) => `<h3 class="tr-h">${title}</h3><div class="bento">${list.length ? list.map(t => trCard(t)).join('') : card(empty(msg), 'c4')}</div>`;
+  return `<div class="note">⚖️ 억울한 일이 있으면 재판을 신청해요. <b>소송</b>은 내가 받은 벌금·감옥이 억울하거나 친구 때문에 손해를 봤을 때, <b>고소</b>는 친구가 법을 어겼는데 그냥 넘어갔을 때 해요. 판결은 선생님(판사)이 내려요.</div>
+    <div class="stats-row tr-lim">${lim('suit')}${lim('complaint')}</div>
+    <div class="toolbar"><button class="btn" onclick="trialModal('suit')">📝 소송하기</button><button class="btn danger" onclick="trialModal('complaint')">📢 고소하기</button><small class="muted">거짓으로 신청하면 안 돼요. 상대 학생도 자기 입장을 적을 수 있어요.</small></div>
+    ${against.length ? sec(`🙋 나를 상대로 한 재판${pend ? ` <span class="pill red">${pend}건 진행 중</span>` : ''}`, against, '') : ''}
+    ${sec('📂 내가 신청한 재판', mine, '아직 신청한 재판이 없어요.')}
+    ${cfg.publicDone !== 'none' ? sec('📢 공개된 판결', pub, '아직 공개된 판결이 없어요.') : ''}`;
+}
+/** 재판 신청 창: type = suit(소송) / complaint(고소), kind(소송만) = appeal(벌금·감옥 이의) / damage(배상 요구) */
+function trialModal(type, kind) {
+  const D = S.d, cfg = trCfg(), r = cfg[type], used = (D.trialUsed || {})[type] || 0, over = used >= r.n, cur = esc(D.settings.currencyName), w = TR_PER[r.per];
+  const isSuit = type === 'suit', nm = isSuit ? '소송' : '고소';
+  kind = isSuit ? (kind === 'damage' ? 'damage' : 'appeal') : '';
+  const mates = (D.classmates || []).filter(u => u.id !== D.me.id).sort(byNum).map(u => [u.id, `${u.number ? u.number + '. ' : ''}${u.name}`]);
+  const taken = new Set((D.trials || []).filter(t => t.role === 'mine' && t.status !== 'withdrawn' && t.refId).map(t => t.refId));
+  const refs = [...D.fines.filter(f => (f.status === 'unpaid' || f.status === 'paid') && !taken.has('fine:' + f.id)).map(f => ['fine:' + f.id, `🚨 벌금 ${fmt(f.amount)} · ${f.reason} (${f.status === 'paid' ? '냄' : '안 냄'} · ${dt(f.ts)})`]),
+    ...(D.myJails || []).filter(j => !taken.has('jail:' + j.id)).map(j => ['jail:' + j.id, `🔒 감옥 · ${j.reason} (${md(j.start)} ~ ${md(j.until)})`])];
+  let body = isSuit ? `<div class="seg tr-kind"><button type="button" class="${kind === 'appeal' ? 'on' : ''}" onclick="trialModal('suit','appeal')">🚨 벌금·감옥 이의</button><button type="button" class="${kind === 'damage' ? 'on' : ''}" onclick="trialModal('suit','damage')">💰 배상 요구</button></div>` : '';
+  if (kind === 'appeal') body += refs.length ? fld('억울한 벌금·감옥', sel('tr-ref', refs, ''), '이기면 벌금이 취소되고(낸 벌금은 돌려받아요), 감옥에서 바로 나와요.')
+    : '<div class="note">이의를 신청할 수 있는 벌금·감옥 기록이 없어요. (취소된 벌금, 끝난 감옥, 이미 소송한 기록은 고를 수 없어요)</div>';
+  if (kind === 'damage') body += `<div class="grid2">${fld('상대 학생', sel('tr-to', [['', '골라 주세요'], ...mates], ''))}${fld('요구 금액', inp('tr-amt', '', 'number', 'min="1" inputmode="numeric"'), `이기면 상대 계좌에서 내 계좌로 들어와요 (${cur})`)}</div>`;
+  if (!isSuit) body += `<div class="grid2">${fld('고소할 학생', sel('tr-to', [['', '골라 주세요'], ...mates], ''))}${fld('어긴 법 (법위반 항목)', sel('tr-item', [['', '목록에 없음 · 내용에 적기'], ...(D.fineItems || []).map(p => [p.id, `${p.emoji || '🚨'} ${p.name} (벌금 ${fmt(p.price)})`])], ''))}</div>`;
+  body += fld(kind === 'appeal' ? '왜 억울한가요?' : '무슨 일이 있었나요?', `<textarea class="in" id="tr-c" maxlength="600" style="min-height:130px" placeholder="${kind === 'appeal' ? '그때 있었던 일과 억울한 까닭을 적어 주세요.' : '언제, 어디서, 무슨 일이 있었는지, 본 친구가 있는지 적어 주세요.'}"></textarea>`, '5~600자');
+  const blocked = over && r.fee <= 0, poor = over && r.fee > 0 && D.me.bank < r.fee, noRef = kind === 'appeal' && !refs.length;
+  body += !over ? `<div class="note">📌 ${nm}은 ${w[0]}에 ${r.n}번까지 무료예요. (${w[1]} ${used}번 씀)${isSuit ? '' : ' 고소당한 학생은 자기 입장(반론)을 적을 수 있어요.'}</div>`
+    : r.fee > 0 ? `<div class="note ${poor ? 'bad' : ''}">💸 ${w[1]} 무료 ${nm} 횟수(${r.n}번)를 다 썼어요. <b>추가 금액 ${fmt(r.fee)} ${cur}</b>을 내면 신청할 수 있어요. 낸 돈은 국가예산으로 가고, <b>재판에서 이기면 돌려받아요.</b>${poor ? ` 지금 은행 잔액(${fmt(D.me.bank)})이 모자라요.` : ''}</div>`
+    : `<div class="note bad">${w[1]} ${nm} 횟수(${r.n}번)를 다 썼어요. ${w[2]}에 다시 신청해 주세요.</div>`;
+  const ok = !blocked && !poor && !noRef;
+  modal(isSuit ? '📝 소송하기' : '📢 고소하기', body, [{ label: '취소', cls: 'ghost' }].concat(ok ? [{ label: over ? `${fmt(r.fee)} ${D.settings.currencyName} 내고 신청` : '신청하기', cls: isSuit ? '' : 'danger', onClick: () => trialSubmit(type, kind, over) }] : []), { wide: true });
+}
+async function trialSubmit(type, kind, pay) {
+  const a = { type, kind, content: val('tr-c'), pay: !!pay };
+  if (kind === 'appeal') a.refId = val('tr-ref');
+  else { a.targetId = val('tr-to'); if (!a.targetId) { toast('상대 학생을 골라 주세요.', 'err'); return false; } }
+  if (kind === 'damage') a.amount = val('tr-amt');
+  if (type === 'complaint') a.itemId = val('tr-item');
+  if (a.content.trim().length < 5) { toast('무슨 일이 있었는지 5자 이상 적어 주세요.', 'err'); return false; }
+  await act('sTrial', a);
+}
+function trDefense(id) {
+  const t = trFind(id); if (!t) return;
+  modal('✍️ 내 입장(반론) 쓰기', `<div class="note"><b>${trKindText(t)}</b><br>${esc(t.content)}</div>${fld('내 입장', `<textarea class="in" id="tr-d" maxlength="600" style="min-height:130px" placeholder="그때 있었던 일과 내 생각을 솔직하게 적어 주세요.">${esc(t.defense || '')}</textarea>`, '판결 전까지 고칠 수 있어요')}`,
+    [{ label: '취소', cls: 'ghost' }, { label: '내기', onClick: () => act('sTrialDefense', { id, text: val('tr-d') }) }], { wide: true });
+}
+async function trWithdraw(id) {
+  const t = trFind(id); if (!t) return;
+  if (await confirmBox(`이 ${t.type === 'complaint' ? '고소를' : '소송을'} 취하할까요? 신청 횟수에는 그대로 들어가${t.fee > 0 ? '고, 낸 추가 금액은 돌려받지 못해' : ''}요.`, '↩️ 취하', true)) run('sTrialWithdraw', { id });
+}
+/* 선생님: 법원 > 재판 */
+function trialTeacher() {
+  const D = S.d, cfg = trCfg(), L = D.trials || [], cur = esc(D.settings.currencyName);
+  const pend = L.filter(t => t.status === 'pending'), done = L.filter(t => t.status !== 'pending');
+  const rule = k => { const r = cfg[k]; return `<div><small>${k === 'suit' ? '📝 소송' : '📢 고소'}</small><b>${TR_PER[r.per][0]}에 ${r.n}번 무료</b><small>${r.fee > 0 ? `넘으면 1번에 ${fmt(r.fee)} ${cur} (이기면 돌려줌)` : '넘으면 신청할 수 없음'}</small></div>`; };
+  return `<section class="card" style="margin-bottom:14px"><div class="card-h">⚙️ 재판 규칙 <button class="btn sm ghost" style="margin-left:auto" onclick="trialCfgModal()">✏️ 바꾸기</button></div>
+      <div class="stats-row tr-lim">${rule('suit')}${rule('complaint')}<div><small>👀 공개 범위</small><b style="font-size:1em">${TR_PUB[cfg.publicDone]}</b><small>상대 학생에게 신청한 학생 이름: ${cfg.showName ? '보임' : '숨김'}</small></div></div>
+      <small class="muted">📝 소송: 벌금·감옥 이의(이기면 벌금 취소·낸 벌금 환불·석방) / 친구에게 배상 요구(이기면 상대 계좌에서 신청한 학생 계좌로). 📢 고소: 친구의 법위반 신고(유죄면 벌금 고지·감옥). 추가 금액은 국가예산 수입이고, 이기면 돌려줘요.</small></section>
+    <h3 class="tr-h">⏳ 판결을 기다리는 재판 <span class="pill ${pend.length ? 'orange' : 'green'}">${pend.length}건</span></h3>
+    <div class="bento">${pend.length ? pend.map(t => trCard(t)).join('') : card(empty('판결을 기다리는 재판이 없어요.'), 'c4')}</div>
+    <section class="card"><div class="card-h">📚 지난 재판 <span class="pill">${done.length}건</span></div>
+      <div class="tbl-wrap"><table class="tbl"><thead><tr><th>날짜</th><th>종류</th><th>신청한 학생</th><th>상대</th><th>결과</th><th></th></tr></thead><tbody>
+      ${done.map(t => { const s = trStatus(t), res = trResult(t); return `<tr><td>${dt(t.ts)}</td><td>${trKindText(t)}</td><td>${esc(uname(t.userId))}</td><td>${t.kind === 'appeal' ? '🏛️ 나라' : esc(uname(t.targetId))}</td><td><span class="pill ${s[1]}">${s[0]}</span>${res ? `<small class="muted" style="display:block">${res}</small>` : ''}</td><td><button class="btn sm ghost" onclick="trView('${t.id}')">보기</button></td></tr>`; }).join('') || `<tr><td colspan="6">${empty('지난 재판이 없어요.')}</td></tr>`}
+      </tbody></table></div></section>`;
+}
+function trView(id) { const t = trFind(id); if (t) modal('⚖️ 재판 기록', `<div class="trial-one">${trCard(t, true)}</div>`, [{ label: '닫기', cls: 'ghost' }], { wide: true }); }
+function trJudge(id) {
+  const D = S.d, t = trFind(id); if (!t) return;
+  const cpl = t.type === 'complaint', cur = esc(D.settings.currencyName);
+  const won = cpl ? '🔨 유죄 (법을 어긴 게 맞아요)' : t.kind === 'appeal' ? '✅ 승소 (억울한 게 맞아요 · 처분 취소)' : '✅ 승소 (배상해야 해요)';
+  const lost = cpl ? '🕊️ 무죄 (벌하지 않아요)' : '❌ 기각 (받아들이지 않아요)';
+  let opts = t.kind === 'appeal' ? `<div class="note ok">이기면 ${/^🔒/.test(t.refText) ? '감옥에서 바로 석방돼요.' : '벌금 고지가 취소되고, 이미 낸 벌금은 국가예산에서 돌려줘요.'}</div>`
+    : t.kind === 'damage' ? `${fld('배상 금액', inp('tj-a', t.amount, 'number', 'min="1" inputmode="numeric"'), `요구 금액 ${fmt(t.amount)} · 바꿀 수 있어요`)}<div class="note ok">상대 학생 계좌에서 빠져나가 신청한 학생 계좌로 들어가요. 잔액이 모자라면 마이너스가 돼요.</div>`
+    : `<div class="grid2">${fld('벌금', inp('tj-f', t.item ? t.item.price : 0, 'number', 'min="0" inputmode="numeric"'), `0이면 벌금 없음 · 고지서로 가요 (${cur})`)}${fld('감옥(일)', inp('tj-j', 0, 'number', 'min="0" max="60" inputmode="numeric"'), '0이면 감옥 없음 · 오늘부터')}</div>`;
+  if (t.fee > 0) opts += `<small class="muted">💸 신청한 학생이 낸 추가 금액 ${fmt(t.fee)} ${cur}도 돌려줘요.</small>`;
+  modal('⚖️ 판결하기', `<div class="trial-one">${trCard(t, true)}</div>
+    ${fld('판결', sel('tj-r', [['won', won], ['lost', lost]], 'won', `onchange="document.getElementById('tj-o').hidden=this.value!=='won'"`))}
+    <div id="tj-o">${opts}</div>
+    ${fld('판결 이유', '<textarea class="in" id="tj-v" maxlength="600" style="min-height:110px" placeholder="이렇게 판결한 까닭을 적어 주세요. 신청한 학생과 상대 학생이 봐요."></textarea>', '600자까지')}`,
+    [{ label: '취소', cls: 'ghost' }, { label: '⚖️ 판결하기', onClick: () => act('tTrialJudge', { id, result: val('tj-r'), verdict: val('tj-v'), amount: val('tj-a'), fine: val('tj-f'), jailDays: val('tj-j') }) }], { wide: true });
+}
+function trialCfgModal() {
+  const c = trCfg(), per = Object.entries(TR_PER).map(([k, v]) => [k, v[0]]);
+  const row = (k, l) => `<h4 class="tr-h" style="margin:6px 0">${l}</h4><div class="grid3">${fld('기간', sel(`tc-${k}-p`, per, c[k].per))}${fld('무료 횟수', inp(`tc-${k}-n`, c[k].n, 'number', 'min="0" max="50" inputmode="numeric"'), '0~50번')}${fld('넘으면 1번에', inp(`tc-${k}-f`, c[k].fee, 'number', 'min="0" inputmode="numeric"'), '0이면 더 신청 못 함')}</div>`;
+  modal('⚙️ 재판 규칙', `${row('suit', '📝 소송 (벌금·감옥 이의, 배상 요구)')}${row('complaint', '📢 고소 (친구 법위반 신고)')}
+    <div class="note">하루 = 날마다, 1주일 = 월요일마다, 1달 = 1일마다 무료 횟수가 다시 채워져요. 추가 금액은 국가예산으로 들어가고, 재판에서 이기면 학생에게 돌려줘요.</div>
+    ${fld('판결 공개 범위', sel('tc-pub', Object.entries(TR_PUB), c.publicDone))}
+    ${tog('tc-name', c.showName, '상대 학생(고소·소송당한 학생)에게 신청한 학생 이름 보여 주기')}`,
+    [{ label: '취소', cls: 'ghost' }, { label: '저장', onClick: () => act('tTrialCfg', { cfg: {
+      suit: { per: val('tc-suit-p'), n: val('tc-suit-n'), fee: val('tc-suit-f') },
+      complaint: { per: val('tc-complaint-p'), n: val('tc-complaint-n'), fee: val('tc-complaint-f') },
+      publicDone: val('tc-pub'), showName: chk('tc-name') } }) }], { wide: true });
 }
 
 /* =====================================================
