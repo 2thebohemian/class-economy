@@ -264,6 +264,7 @@ hr{border:none;border-top:var(--div);margin:14px 0}
 .icon-btn.ava-btn{background:none;border:none;width:auto;box-shadow:none}
 .icon-btn.dash-btn{width:auto;padding:0 12px;display:flex;gap:5px;align-items:center;justify-content:center}
 .icon-btn.dash-btn .dl{font-size:14px;font-weight:700}
+.hj-ic{font-family:'Noto Serif KR','Batang','바탕','AppleMyungjo',serif;font-weight:900;font-size:19px;line-height:1}
 @media(max-width:620px){.icon-btn.dash-btn{width:42px;padding:0}.icon-btn.dash-btn .dl{display:none}}
 /* 좁은 휴대폰: 위쪽 버튼(새로고침·쪽지·파닉스·대쉬보드·설정)이 제목을 가리지 않게 조금 작게 */
 @media(max-width:430px){#top{gap:6px;padding-left:10px;padding-right:10px}.top-r{gap:5px}#top .icon-btn:not(.ava-btn){width:36px;height:36px;font-size:16px}#top .icon-btn.dash-btn{width:36px}}
@@ -1165,7 +1166,7 @@ function navEditor() {
       <div class="nav-prev" aria-label="하단 메뉴 미리보기">${tree.map(x => `<span><b>${esc(x.e)}</b>${esc(catShort(x.n))}</span>`).join('')}</div></div>
     <div class="nc-list">${c.cats.map(block).join('')}</div>
     <div class="nav-add"><button class="btn sm ghost" onclick="navCatModal(-1)" ${c.cats.length >= NAV_MAX_CATS ? 'disabled' : ''}>＋ 새 카테고리</button>
-      <small class="muted">메뉴는 지울 수 없고 🙈 숨기기만 돼요. 숨긴 메뉴·카테고리는 👁로 다시 보이게 할 수 있어요. 메뉴를 다른 카테고리로 옮기려면 메뉴 옆 칸에서 카테고리를 골라요. 🏠 대시보드·💬 쪽지함·🔤 파닉스 교실·🏫 학급 대쉬보드·⚙️ 설정은 오른쪽 위 단추에 늘 있어요.</small></div>
+      <small class="muted">메뉴는 지울 수 없고 🙈 숨기기만 돼요. 숨긴 메뉴·카테고리는 👁로 다시 보이게 할 수 있어요. 메뉴를 다른 카테고리로 옮기려면 메뉴 옆 칸에서 카테고리를 골라요. 🏠 대시보드·💬 쪽지함·漢 한자 교실·🔤 파닉스 교실·🏫 학급 대쉬보드·⚙️ 설정은 오른쪽 위 단추에 늘 있어요.</small></div>
     <div class="nav-foot"><button class="btn" onclick="navSave()" ${dirty ? '' : 'disabled'}>💾 메뉴 저장</button>
       <button class="btn ghost" onclick="navResetRole()" ${navSame(c, def) ? 'disabled' : ''}>↺ ${NAV_ROLE_NAME[role]} 화면 처음 상태로</button>
       ${dirty ? '<button class="btn ghost" onclick="navUndo()">저장 전으로 되돌리기</button><small class="muted">아직 저장하지 않았어요. 💾 메뉴 저장을 눌러야 반영돼요.</small>' : '<small class="muted">저장된 그대로예요. 저장하면 학생·학부모 화면에도 반영돼요.</small>'}</div>`;
@@ -1257,6 +1258,13 @@ function openPhonics() {
   const t = THEMES[document.documentElement.getAttribute('data-theme')] ? document.documentElement.getAttribute('data-theme') : 'flat';
   if (ON_GAS) window.open(PH_PAGE + '#tk=' + encodeURIComponent(S.token || '') + '&t=' + t, '_top'); // 앱스크립트 화면에서는 로그인 열쇠를 함께 넘겨요(주소에서 바로 지워져요)
   else location.href = 'phonics.html#t=' + t;
+}
+/** 漢 한자 교실로 이동하기: 파닉스 교실과 같은 방식(hanja.html, 같은 로그인) */
+const HJ_PAGE = 'https://2thebohemian.github.io/class-economy/hanja.html';
+function openHanja() {
+  const t = THEMES[document.documentElement.getAttribute('data-theme')] ? document.documentElement.getAttribute('data-theme') : 'flat';
+  if (ON_GAS) window.open(HJ_PAGE + '#tk=' + encodeURIComponent(S.token || '') + '&t=' + t, '_top');
+  else location.href = 'hanja.html#t=' + t;
 }
 function toast(msg, type = '', ms = 3000) {
   const el = document.createElement('div');
@@ -1457,11 +1465,12 @@ function renderNav() {
   // 하단 메뉴(휴대폰·태블릿) = 카테고리. 누르면 그 카테고리의 메뉴가 화면 위쪽에 탭으로 나와요(subNav)
   $('#bottom').className = tree.length > 6 ? 'many' : '';
   $('#bottom').innerHTML = tree.map(c => `<button class="bn ${cc && cc.k === c.k ? 'on' : ''}" aria-label="${esc(c.n)}" onclick="catGo('${c.k}')"><span class="bi">${esc(c.e)}${catBadge(c)}</span><span class="bl">${esc(catShort(c.n))}</span></button>`).join('');
-  // 오른쪽 위: 새로고침 · (선생님) 대시보드 · 쪽지함 · 파닉스 교실 · 학급 대쉬보드 · (선생님) 설정 / (학생) 캐릭터
+  // 오른쪽 위: 새로고침 · (선생님) 대시보드 · 쪽지함 · 한자 교실 · 파닉스 교실 · 학급 대쉬보드 · (선생님) 설정 / (학생) 캐릭터
   const un = navCount('msg'), mt = T ? '쪽지함' : '선생님께 쪽지';
   $('#topR').innerHTML = `<button class="icon-btn rf-btn" title="새로고침" aria-label="새로고침" onclick="refresh(true)">⟳</button>` +
     (T ? `<button class="icon-btn ${S.page === 'dash' ? 'on' : ''}" title="대시보드" aria-label="대시보드" onclick="go('dash')">🏠</button>` : '') +
     `<button class="icon-btn ${S.page === 'msg' ? 'on' : ''}" title="${mt}" aria-label="${mt}" onclick="go('msg')">💬${un ? `<b class="badge">${un}</b>` : ''}</button>` +
+    (S.role === 'parent' ? '' : `<button class="icon-btn dash-btn" title="한자 교실로 이동하기" aria-label="한자 교실로 이동하기" onclick="openHanja()"><span class="hj-ic">漢</span><span class="dl">한자 교실</span>${T && D.hjPending ? `<b class="badge">${D.hjPending}</b>` : ''}</button>`) +
     (S.role === 'parent' ? '' : `<button class="icon-btn dash-btn" title="파닉스 교실로 이동하기" aria-label="파닉스 교실로 이동하기" onclick="openPhonics()">🔤<span class="dl">파닉스 교실</span>${T && D.phPending ? `<b class="badge">${D.phPending}</b>` : ''}</button>`) +
     `<button class="icon-btn dash-btn" title="학급 대쉬보드로 이동하기" aria-label="학급 대쉬보드로 이동하기" onclick="openDash()">🏫<span class="dl">대쉬보드</span></button>` +
     (T ? `<button class="icon-btn ${S.page === 'settings' ? 'on' : ''}" title="설정" aria-label="설정" onclick="go('settings')">⚙️</button>`
@@ -1481,6 +1490,8 @@ function subNav() {
   renderNav();
   // 🔤 파닉스 교실: 학생이 평가를 통과해 승인을 요청하면 선생님께 알림(숫자가 늘었을 때만)
   if (S.role === 'teacher') { const n = S.d.phPending || 0; if (n > (S.phLast || 0)) toast(`🔤 파닉스 교실에 승인 요청이 ${n}건 있어요. 🔤 버튼을 눌러 확인해 주세요.`, 'ok', 5000); S.phLast = n; }
+  // 漢 한자 교실: 같은 방식으로 승인 요청 알림
+  if (S.role === 'teacher') { const n = S.d.hjPending || 0; if (n > (S.hjLast || 0)) toast(`漢 한자 교실에 승인 요청이 ${n}건 있어요. 漢 버튼을 눌러 확인해 주세요.`, 'ok', 5000); S.hjLast = n; }
   const pages = S.role === 'teacher' ? TP : S.role === 'parent' ? PP : SP;
   if (!pages[S.page]) S.page = HOME[S.role];
   const top = S.role === 'student' && FRZ_PAGES.includes(S.page) ? (jailNote() || freezeNote()) : ''; // 감옥 · 거래중지 안내
