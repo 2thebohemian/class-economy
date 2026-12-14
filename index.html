@@ -348,6 +348,7 @@ body.side-open #scrim{opacity:1;pointer-events:auto}
 .pill.gray{background:var(--surface-2);color:var(--c-muted)}
 .pill.orange{background:var(--accent);color:var(--on-accent)}
 .pill.black{background:var(--ink);color:var(--surface)}
+.pill.new{background:var(--minus);color:#fff} /* 📋 아직 안 읽은 새 글 */
 .hero .chip.red{background:var(--minus-soft);color:var(--minus);border-color:var(--minus)}
 .note{margin:10px 0;padding:10px 14px;border-radius:var(--r-sm);background:var(--surface-2);border:var(--cell-bd);font-size:.9em}
 .note.ok{background:var(--surface);border-color:var(--plus);color:var(--plus)}
@@ -1433,10 +1434,11 @@ function navCount(k) {
   }
   if (S.role === 'student') {
     if (k === 'me') return D.fines.filter(f => f.status === 'unpaid').length;
-    if (k === 'board') return myTodo().length;
+    if (k === 'board') return myTodo().length + unreadPosts().length; // 할 일 체크리스트 + 아직 안 읽은 새 글
     if (k === 'fine') return (D.trials || []).filter(t => t.role === 'against' && t.status === 'pending' && !t.defense).length; // 나를 상대로 한 재판(반론 전)
     if (k === 'petition') return (D.petitions || []).filter(p => p.status === 'open' && !p.mine && !p.myVote).length;
   }
+  if (S.role === 'parent' && k === 'board') return unreadPosts().length; // 아직 안 읽은 새 글
   return 0;
 }
 function navBadge(k) {
@@ -1499,6 +1501,10 @@ function subNav() {
   catch (e) { $('#main').innerHTML = card(`<b>화면을 그리는 중 오류가 났어요.</b><p class="muted">${esc(e.message)}</p>`); console.error(e); }
   if (S.page === 'accounts' && S.sub.q) filterCards(S.sub.q);
   if (S.page === 'msg') afterChat();
+  if (S.page === 'board') { // 📋 고른 게시판 탭이 화면 밖(휴대폰 가로 스크롤)에 있으면 보이게
+    const t = $('#main .tabs .tab.on'), tb = t && t.parentElement;
+    if (tb && tb.scrollWidth > tb.clientWidth) { const d = t.getBoundingClientRect().left - tb.getBoundingClientRect().left; if (d < 0 || d + t.offsetWidth > tb.clientWidth) tb.scrollLeft += d - 12; }
+  }
 }
 function canRender() {
   if ($('#modal').classList.contains('show')) return false;
@@ -1836,9 +1842,11 @@ const SP = {
 
   board() {
     const D = S.d, boards = boardsOrd();
-    let bid = S.sub.board; if (bid !== CK && !boards.find(b => b.id === bid)) bid = CK; S.sub.board = bid;
+    let bid = S.sub.board;
+    if (bid === undefined) { const nb = boards.find(b => unreadPosts(b.id).length); bid = nb ? nb.id : CK; } // 처음 열면 새 글이 있는 게시판부터
+    if (bid !== CK && !boards.find(b => b.id === bid)) bid = CK; S.sub.board = bid;
     const left = myTodo().length;
-    const tabs = `<div class="tabs"><button class="tab ${bid === CK ? 'on' : ''}" onclick="S.sub.board=CK;render()">✅ 체크리스트${left ? `<b class="tab-n">${left}</b>` : ''}</button>${boards.map(x => `<button class="tab ${x.id === bid ? 'on' : ''}" onclick="S.sub.board='${x.id}';render()">${esc(x.icon)} ${esc(x.name)}</button>`).join('')}</div>`;
+    const tabs = `<div class="tabs"><button class="tab ${bid === CK ? 'on' : ''}" onclick="S.sub.board=CK;render()">✅ 체크리스트${left ? `<b class="tab-n">${left}</b>` : ''}</button>${boards.map(x => `<button class="tab ${x.id === bid ? 'on' : ''}" onclick="S.sub.board='${x.id}';render()">${esc(x.icon)} ${esc(x.name)}${newTabN(x.id)}</button>`).join('')}</div>`;
     if (bid === CK) return tabs + sChecklists();
     return tabs + boardPosts(boards.find(x => x.id === bid), false);
   },
@@ -2888,7 +2896,7 @@ function backupNote(st) {
 }
 async function backupNow() { if (await confirmBox('지금 상태를 구글 드라이브에 스프레드시트 사본으로 백업할까요?', '백업')) run('tBackup', {}); }
 const RESET_INFO = {
-  year: ['🌱 새 학년도 시작', '학생 계정, 학부모 계정, 쪽지, 국민청원, 거래·세금 기록, 국가·기업 예산 계좌 기록(잔액이 0이 돼요), 신용점수 기록, 결재, 경매, 벌금 고지·감옥 기록, 자리·사물함 소유·임대, 체크리스트', '학급 이름·화폐·금리·세율·일정 같은 설정, 직업, 기업과 상품, 법위반 항목, 세금 규칙, 게시판, 자리·사물함 배치, 관리자 계정, 자동 실행, 첨부파일(드라이브)'],
+  year: ['🌱 새 학년도 시작', '학생 계정, 학부모 계정, 쪽지, 국민청원, 게시판 읽음 기록, 거래·세금 기록, 국가·기업 예산 계좌 기록(잔액이 0이 돼요), 신용점수 기록, 결재, 경매, 벌금 고지·감옥 기록, 자리·사물함 소유·임대, 체크리스트', '학급 이름·화폐·금리·세율·일정 같은 설정, 직업, 기업과 상품, 법위반 항목, 세금 규칙, 게시판, 자리·사물함 배치, 관리자 계정, 자동 실행, 첨부파일(드라이브)'],
   tx: ['🔄 거래·잔액만 초기화', '거래·세금 기록, 국가·기업 예산 계좌 기록(잔액이 0이 돼요), 잔액·투자, 신용점수(기준 점수로), 자리·사물함 소유·임대, 경매, 결재, 벌금 고지·감옥 기록', '학생·학부모 계정, 쪽지, 국민청원, 직업, 기업과 상품, 법위반 항목, 세금 규칙, 게시판, 체크리스트, 자리·사물함 배치, 설정'],
   all: ['🧨 전체 초기화', '학생·학부모 계정, 쪽지, 국민청원, 직업, 기업과 상품, 법위반 항목, 세금 규칙, 게시판, 자리·사물함 배치, 설정, 모든 기록', '관리자 계정, 자동 실행, 첨부파일(드라이브) (예시 데이터가 다시 들어가요)']
 };
@@ -2923,17 +2931,35 @@ function attSummary(p) {
   const pdf = a.filter(isPdf).length, img = a.length - pdf;
   return `<div class="att-chips">${img ? `<span class="pill">🖼️ 사진 ${img}</span>` : ''}${pdf ? `<span class="pill">📄 PDF ${pdf}</span>` : ''}</div>`;
 }
-function postCard(p, teacher) {
+function postCard(p, teacher, isNew) {
   const tools = teacher ? `<button class="btn sm ghost" onclick="event.stopPropagation();postModal('${p.id}')">수정</button><button class="btn sm danger" onclick="event.stopPropagation();delPost('${p.id}')">삭제</button>` : '';
-  return `<section class="card c2 post" onclick="viewPost('${p.id}')"><div class="post-h">${p.pinned ? '<span class="pill">📌 고정</span>' : ''}${isSched(p) ? `<span class="pill black">⏰ ${dt(p.publishAt)} 발행 예약</span>` : ''}${teacher && !p.visible ? '<span class="pill gray">🔒 비공개</span>' : ''}<h3>${esc(p.title)}</h3></div>
+  return `<section class="card c2 post" onclick="viewPost('${p.id}')"><div class="post-h">${isNew ? '<span class="pill new">🔔 새 글</span>' : ''}${p.pinned ? '<span class="pill">📌 고정</span>' : ''}${isSched(p) ? `<span class="pill black">⏰ ${dt(p.publishAt)} 발행 예약</span>` : ''}${teacher && !p.visible ? '<span class="pill gray">🔒 비공개</span>' : ''}<h3>${esc(p.title)}</h3></div>
     ${p.content ? `<p class="clamp">${esc(p.content)}</p>` : ''}${attSummary(p)}
     <div class="btn-row sm"><small class="muted" style="margin-right:auto">${dt(pubAt(p))}</small>${tools}</div></section>`;
 }
 function boardPosts(b, teacher) {
   if (!b) return card(empty('게시판이 없어요.'));
   const posts = S.d.posts.filter(p => p.boardId === b.id).sort(postSort);
+  const nw = new Set(teacher ? [] : unreadPosts(b.id).map(p => p.id)); // 📋 아직 안 읽은 새 글
   return `${!teacher && b.desc ? `<p class="muted" style="margin:0 0 12px">${esc(b.desc)}</p>` : ''}
-    <div class="bento">${posts.length ? posts.map(p => postCard(p, teacher)).join('') : card(empty('글이 없어요.'), 'c4')}</div>`;
+    <div class="bento">${posts.length ? posts.map(p => postCard(p, teacher, nw.has(p.id))).join('') : card(empty('글이 없어요.'), 'c4')}</div>`;
+}
+/* 📋 게시판 새 글 알림(국민청원처럼 메뉴에 숫자): 학생·학부모가 아직 열어 보지 않은 새 글
+   서버가 보내 주는 postReads = { since: 이 시각 전에 발행된 글은 이미 본 글, seen: 열어 본 글 id들 } */
+function unreadPosts(boardId) {
+  const r = S.d && S.d.postReads;
+  if (S.role === 'teacher' || !r) return [];
+  const since = new Date(r.since || 0).getTime(), seen = new Set(r.seen || []);
+  return (S.d.posts || []).filter(p => (!boardId || p.boardId === boardId) && !seen.has(p.id) && new Date(pubAt(p)).getTime() > since);
+}
+function newTabN(boardId) { const n = unreadPosts(boardId).length; return n ? `<b class="tab-n">${n}</b>` : ''; }
+/** 글을 열어 보면 읽음으로: 화면의 숫자는 바로 줄이고, 서버에는 조용히 기록(다른 기기에서도 사라지게) */
+async function markPostRead(id) {
+  const r = S.d && S.d.postReads;
+  if (!r || !unreadPosts().some(p => p.id === id)) return;
+  r.seen = (r.seen || []).concat(id);
+  renderNav(); if (canRender()) render(); else S.stale = true; // 글 창을 닫으면 목록의 🆕 표시도 사라짐
+  try { const x = await api(S.role === 'parent' ? 'pPostRead' : 'sPostRead', { id }); if (x && x.data) { S.d = x.data; renderNav(); } } catch (e) {}
 }
 function autoTitle(d, name) { return `${d.getMonth() + 1}월 ${d.getDate()}일 ${DAYS[d.getDay()]}요일 ${name}`; }
 function boardModal(id) {
@@ -3050,6 +3076,7 @@ function viewPost(id) {
     ${p.content ? `<div class="post-body">${esc(p.content)}</div>` : ''}
     ${atts.length ? `<div class="att-view">${atts.map(f => `<div class="att-box" id="att-${esc(f.id)}"><div class="att-h"><b>${isPdf(f) ? '📄' : '🖼️'}</b><span>${esc(f.name)}</span><small class="muted">${fsize(f.size)}</small><button class="btn sm ghost" onclick="attSave('${p.id}','${esc(f.id)}')">💾 저장</button></div><div class="att-b"><div class="att-load">⏳ 불러오는 중…</div></div></div>`).join('')}</div>` : ''}`, btns, { wide: true });
   atts.forEach(f => attLoad(p.id, f));
+  if (S.role !== 'teacher') markPostRead(p.id); // 📋 새 글 알림 숫자 줄이기
 }
 async function attFile(postId, f) {
   if (FILES[f.id]) return FILES[f.id];
@@ -3553,8 +3580,10 @@ const PP = {
   board() {
     const boards = boardsOrd();
     if (!boards.length) return card(empty('선생님이 학부모에게 공개한 게시판이 아직 없어요.'));
-    let bid = S.sub.board; if (!boards.some(b => b.id === bid)) bid = boards[0].id; S.sub.board = bid;
-    return `<div class="tabs">${boards.map(x => `<button class="tab ${x.id === bid ? 'on' : ''}" onclick="S.sub.board='${x.id}';render()">${esc(x.icon)} ${esc(x.name)}</button>`).join('')}</div>${boardPosts(boards.find(x => x.id === bid), false)}`;
+    let bid = S.sub.board;
+    if (bid === undefined) { const nb = boards.find(b => unreadPosts(b.id).length); if (nb) bid = nb.id; } // 처음 열면 새 글이 있는 게시판부터
+    if (!boards.some(b => b.id === bid)) bid = boards[0].id; S.sub.board = bid;
+    return `<div class="tabs">${boards.map(x => `<button class="tab ${x.id === bid ? 'on' : ''}" onclick="S.sub.board='${x.id}';render()">${esc(x.icon)} ${esc(x.name)}${newTabN(x.id)}</button>`).join('')}</div>${boardPosts(boards.find(x => x.id === bid), false)}`;
   },
   msg: msgPage,
   pw() {
