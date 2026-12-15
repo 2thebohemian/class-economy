@@ -3378,7 +3378,7 @@ function trCard(t, noFoot) {
   const fee = (Tch || mine) && t.fee > 0 ? `<small class="muted" style="display:block;margin-top:6px">💸 추가 금액 ${fmt(t.fee)} 냄${t.status === 'won' ? ' (이겨서 돌려받음)' : t.status === 'pending' ? ' · 이기면 돌려받아요' : ''}</small>` : '';
   let foot = '';
   if (!noFoot && t.status === 'pending') {
-    if (Tch) foot = `<button class="btn sm" onclick="trJudge('${t.id}')">⚖️ 판결하기</button>`;
+    if (Tch) foot = `<button class="btn sm" onclick="trJudge('${t.id}')">⚖️ 판결하기</button><button class="btn sm ghost" onclick="trEdit('${t.id}')">✏️ 고치기</button>`;
     else if (mine) foot = `<button class="btn sm ghost" onclick="trWithdraw('${t.id}')">↩️ 취하하기</button>`;
     else if (against) foot = `<button class="btn sm" onclick="trDefense('${t.id}')">✍️ ${t.defense ? '내 입장 고치기' : '내 입장(반론) 쓰기'}</button>`;
   }
@@ -3459,23 +3459,62 @@ function trialTeacher() {
     <div class="bento">${pend.length ? pend.map(t => trCard(t)).join('') : card(empty('판결을 기다리는 재판이 없어요.'), 'c4')}</div>
     <section class="card"><div class="card-h">📚 지난 재판 <span class="pill">${done.length}건</span></div>
       <div class="tbl-wrap"><table class="tbl"><thead><tr><th>날짜</th><th>종류</th><th>신청한 학생</th><th>상대</th><th>결과</th><th></th></tr></thead><tbody>
-      ${done.map(t => { const s = trStatus(t), res = trResult(t); return `<tr><td>${dt(t.ts)}</td><td>${trKindText(t)}</td><td>${esc(uname(t.userId))}</td><td>${t.kind === 'appeal' ? '🏛️ 나라' : esc(uname(t.targetId))}</td><td><span class="pill ${s[1]}">${s[0]}</span>${res ? `<small class="muted" style="display:block">${res}</small>` : ''}</td><td><button class="btn sm ghost" onclick="trView('${t.id}')">보기</button></td></tr>`; }).join('') || `<tr><td colspan="6">${empty('지난 재판이 없어요.')}</td></tr>`}
+      ${done.map(t => { const s = trStatus(t), res = trResult(t); return `<tr><td>${dt(t.ts)}</td><td>${trKindText(t)}</td><td>${esc(uname(t.userId))}</td><td>${t.kind === 'appeal' ? '🏛️ 나라' : esc(uname(t.targetId))}</td><td><span class="pill ${s[1]}">${s[0]}</span>${res ? `<small class="muted" style="display:block">${res}</small>` : ''}</td><td><div style="display:flex;flex-direction:column;gap:4px;align-items:stretch"><button class="btn sm ghost" onclick="trView('${t.id}')">보기</button><button class="btn sm ghost" style="white-space:nowrap" onclick="trEdit('${t.id}')">✏️ 고치기</button></div></td></tr>`; }).join('') || `<tr><td colspan="6">${empty('지난 재판이 없어요.')}</td></tr>`}
       </tbody></table></div></section>`;
 }
-function trView(id) { const t = trFind(id); if (t) modal('⚖️ 재판 기록', `<div class="trial-one">${trCard(t, true)}</div>`, [{ label: '닫기', cls: 'ghost' }], { wide: true }); }
-function trJudge(id) {
-  const D = S.d, t = trFind(id); if (!t) return;
+const trDecided = t => t.status === 'won' || t.status === 'lost';
+function trView(id) {
+  const t = trFind(id); if (!t) return;
+  modal('⚖️ 재판 기록', `<div class="trial-one">${trCard(t, true)}</div>`, [{ label: '닫기', cls: 'ghost' }, { label: '✏️ 고치기', cls: 'ghost', onClick: () => { trEdit(id); return false; } }]
+    .concat(trDecided(t) ? [{ label: '↩️ 판결 다시 하기', onClick: () => { trReopen(id); return false; } }] : []), { wide: true });
+}
+/** ✏️ 재판 기록 고치기(선생님): 글(신청 내용·상대 입장·판결 이유)만. 돈·벌금·감옥은 그대로 — Code.gs tTrialEdit */
+function trEdit(id) {
+  const t = trFind(id); if (!t) return;
+  const dec = trDecided(t), ta = (i, v, h, ph) => `<textarea class="in" id="${i}" maxlength="600" style="min-height:${h}px" placeholder="${ph}">${esc(v || '')}</textarea>`;
+  let body = `<div class="note"><b>${trKindText(t)}</b> · ${esc(uname(t.userId))} → ${t.kind === 'appeal' ? '🏛️ 나라' : esc(uname(t.targetId))} · ${trStatus(t)[0]} · ${dt(t.ts)}</div>`;
+  body += fld(t.type === 'complaint' ? '고소 내용' : '신청 내용', ta('te-c', t.content, 120, '무슨 일이 있었는지'), '600자까지');
+  if (t.kind !== 'appeal') body += fld('상대 학생의 입장(반론)', ta('te-d', t.defense, 90, '비워 두면 입장이 없는 것으로 보여요.'), '600자까지 · 다 지우면 입장이 없어져요');
+  if (dec) body += fld('판결 이유', ta('te-v', t.verdict, 100, '이렇게 판결한 까닭'), '600자까지');
+  body += `<div class="note">✏️ 글만 고쳐져요. 돈·벌금·감옥은 바뀌지 않아요.${dec ? '<br>판결(승소·기각, 배상금, 벌금, 감옥)을 바꾸려면 <b>↩️ 판결 다시 하기</b>를 누르세요. 판결 때 생긴 일을 되돌린 뒤 다시 판결할 수 있어요.' : ''}</div>`;
+  const save = () => {
+    if (!val('te-c').trim()) { toast('신청 내용을 적어 주세요.', 'err'); return false; }
+    return act('tTrialEdit', { id, content: val('te-c'), defense: t.kind !== 'appeal' ? val('te-d') : undefined, verdict: dec ? val('te-v') : undefined });
+  };
+  modal('✏️ 재판 기록 고치기', body, [{ label: '취소', cls: 'ghost' }]
+    .concat(dec ? [{ label: '↩️ 판결 다시 하기', cls: 'ghost', onClick: () => { trReopen(id); return false; } }] : [], [{ label: '저장', onClick: save }]), { wide: true });
+}
+/** ↩️ 판결 다시 하기: 판결 때 생긴 일(벌금 취소·환불·석방·배상금·고소 벌금·감옥·추가 금액 환불)을 되돌리고 재판 대기로 → 바로 판결 창 — Code.gs tTrialReopen */
+async function trReopen(id) {
+  const t = trFind(id); if (!t || !trDecided(t)) return;
+  const r = t.result || {}, cur = esc(S.d.settings.currencyName), L = [];
+  if (r.refund) L.push(`돌려준 벌금을 다시 걷고, 벌금 기록을 '냄'으로 되살려요 (${fmt(r.refund)} ${cur})`);
+  else if (r.fineCancel) L.push('취소한 벌금 고지를 되살려요');
+  if (r.released) L.push('석방한 학생을 다시 감옥으로 보내요 (감옥 기간이 남아 있을 때)');
+  if (r.pay) L.push(`배상금을 신청한 학생에게서 상대 학생에게 돌려줘요 (${fmt(r.pay)} ${cur})`);
+  if (r.fine) L.push(`고지한 벌금을 취소해요. 이미 냈으면 돌려줘요 (${fmt(r.fine)} ${cur})`);
+  if (r.jail) L.push('보낸 감옥을 끝내요');
+  if (r.feeBack) L.push(`돌려준 추가 금액을 다시 걷어요 (${fmt(r.feeBack)} ${cur})`);
+  const minus = r.refund || r.pay || r.feeBack ? '<br><small class="muted">잔액이 모자라면 마이너스가 될 수 있어요.</small>' : '';
+  const msg = `<b>${trStatus(t)[0]}</b> 판결을 되돌리고 '재판 대기'로 돌릴까요?<br><br>${L.length ? `판결 때 생긴 일도 함께 되돌려요.<br>• ${L.join('<br>• ')}${minus}` : '이 판결로 바뀐 돈·벌금·감옥은 없어요.'}<br><br>되돌리면 바로 판결 창이 열려요. 판결 이유는 그대로 남아 있어서 고쳐 쓸 수 있어요.`;
+  if (!(await confirmBox(msg, '↩️ 되돌리기', true))) return;
+  const x = await run('tTrialReopen', { id });
+  const n = x && trFind(id);
+  if (n && n.status === 'pending') trJudge(id, r);
+}
+function trJudge(id, prev) {
+  const D = S.d, t = trFind(id), p = prev || {}; if (!t) return; // prev = 되돌리기 전 판결 결과(같은 값으로 채워 둠)
   const cpl = t.type === 'complaint', cur = esc(D.settings.currencyName);
   const won = cpl ? '🔨 유죄 (법을 어긴 게 맞아요)' : t.kind === 'appeal' ? '✅ 승소 (억울한 게 맞아요 · 처분 취소)' : '✅ 승소 (배상해야 해요)';
   const lost = cpl ? '🕊️ 무죄 (벌하지 않아요)' : '❌ 기각 (받아들이지 않아요)';
   let opts = t.kind === 'appeal' ? `<div class="note ok">이기면 ${/^🔒/.test(t.refText) ? '감옥에서 바로 석방돼요.' : '벌금 고지가 취소되고, 이미 낸 벌금은 국가예산에서 돌려줘요.'}</div>`
-    : t.kind === 'damage' ? `${fld('배상 금액', inp('tj-a', t.amount, 'number', 'min="1" inputmode="numeric"'), `요구 금액 ${fmt(t.amount)} · 바꿀 수 있어요`)}<div class="note ok">상대 학생 계좌에서 빠져나가 신청한 학생 계좌로 들어가요. 잔액이 모자라면 마이너스가 돼요.</div>`
-    : `<div class="grid2">${fld('벌금', inp('tj-f', t.item ? t.item.price : 0, 'number', 'min="0" inputmode="numeric"'), `0이면 벌금 없음 · 고지서로 가요 (${cur})`)}${fld('감옥(일)', inp('tj-j', 0, 'number', 'min="0" max="60" inputmode="numeric"'), '0이면 감옥 없음 · 오늘부터')}</div>`;
+    : t.kind === 'damage' ? `${fld('배상 금액', inp('tj-a', p.pay || t.amount, 'number', 'min="1" inputmode="numeric"'), `요구 금액 ${fmt(t.amount)} · 바꿀 수 있어요`)}<div class="note ok">상대 학생 계좌에서 빠져나가 신청한 학생 계좌로 들어가요. 잔액이 모자라면 마이너스가 돼요.</div>`
+    : `<div class="grid2">${fld('벌금', inp('tj-f', p.fine !== undefined ? p.fine : t.item ? t.item.price : 0, 'number', 'min="0" inputmode="numeric"'), `0이면 벌금 없음 · 고지서로 가요 (${cur})`)}${fld('감옥(일)', inp('tj-j', p.jail || 0, 'number', 'min="0" max="60" inputmode="numeric"'), '0이면 감옥 없음 · 오늘부터')}</div>`;
   if (t.fee > 0) opts += `<small class="muted">💸 신청한 학생이 낸 추가 금액 ${fmt(t.fee)} ${cur}도 돌려줘요.</small>`;
   modal('⚖️ 판결하기', `<div class="trial-one">${trCard(t, true)}</div>
     ${fld('판결', sel('tj-r', [['won', won], ['lost', lost]], 'won', `onchange="document.getElementById('tj-o').hidden=this.value!=='won'"`))}
     <div id="tj-o">${opts}</div>
-    ${fld('판결 이유', '<textarea class="in" id="tj-v" maxlength="600" style="min-height:110px" placeholder="이렇게 판결한 까닭을 적어 주세요. 신청한 학생과 상대 학생이 봐요."></textarea>', '600자까지')}`,
+    ${fld('판결 이유', `<textarea class="in" id="tj-v" maxlength="600" style="min-height:110px" placeholder="이렇게 판결한 까닭을 적어 주세요. 신청한 학생과 상대 학생이 봐요.">${esc(t.verdict || '')}</textarea>`, '600자까지')}`,
     [{ label: '취소', cls: 'ghost' }, { label: '⚖️ 판결하기', onClick: () => act('tTrialJudge', { id, result: val('tj-r'), verdict: val('tj-v'), amount: val('tj-a'), fine: val('tj-f'), jailDays: val('tj-j') }) }], { wide: true });
 }
 function trialCfgModal() {
