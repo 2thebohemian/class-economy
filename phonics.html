@@ -289,13 +289,13 @@ button.res-item{text-align:left;white-space:normal;font-weight:400;min-height:0;
 .res-item .ans{display:flex;flex-direction:column;line-height:1.35;font-family:var(--ui);font-weight:var(--fw-ui)}
 .res-item .ans .my{color:#B91C1C;margin-left:0;white-space:normal;font-family:'Noto Sans KR',sans-serif;font-weight:400}
 .res-item .ans .my s{opacity:.8}
-/* 4지 선다 평가(1~13단계) */
+/* 3지 선다 평가(1~13단계) */
 .qcard{justify-content:flex-start;min-height:0;gap:14px}
 .qcard .en.w{font-size:clamp(46px,11vw,96px);margin:6px 0 2px}
 .qgrp{width:100%;max-width:620px;text-align:left}
 .qgrp h4{font-size:1.02rem;margin:0 0 6px;color:var(--muted)}
 .qgrp h4 small{font-weight:400;font-size:.85rem}
-.ogrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ogrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .ogrid button{min-height:56px;font-size:1.15rem;background:var(--panel);color:var(--ink);white-space:normal;box-shadow:var(--sh-sm);border-width:var(--bw2);border-color:var(--bc)}
 [data-theme="flat"] .ogrid button{border-color:var(--in-bc)}
 .ogrid button.on{background:var(--g);color:var(--on-g)}
@@ -356,6 +356,9 @@ table.tb tr.click:hover td{background:var(--stripe)}
   .ctrl button{min-width:0;flex:1;padding:.5em .3em;white-space:nowrap;font-size:.95rem}
   .judge button{flex:1;min-width:0}
   .ogrid button{font-size:1.05rem;min-height:52px}
+  .ogrid:not(.snd){grid-template-columns:1fr} /* 뜻 보기는 휴대폰에서 한 줄에 하나씩 */
+  .ogrid.snd button{padding-left:.2em;padding-right:.2em}
+  .ogrid.snd .lbl{display:none}
   .qcard{padding:30px 10px 14px}
 }
 </style>
@@ -1087,65 +1090,65 @@ What did you eat|in Jeonju?=너는 무엇을 먹었니|전주에서=전주에서
    ===================================================== */
 const SIM = {
   // 1~2단계 알파벳 (평가 예시 단어)
-  alligator: 'elevator=엘리베이터; aviator=비행사; calculator=계산기',
-  bear: 'pear=배(과일); hair=머리카락; beard=턱수염',
-  camel: 'candle=양초; cancel=취소하다; kennel=개집',
-  dinosaur: 'dynasty=왕조; dynamite=다이너마이트; dinner=저녁 식사',
+  alligator: 'elevator=엘리베이터; navigator=길 안내자',
+  bear: 'pear=배(과일); hair=머리카락',
+  camel: 'kennel=개집; channel=채널',
+  dinosaur: 'dancer=춤추는 사람; dinosaurs',
   egg: 'edge=가장자리; leg=다리; ache=아프다',
-  feather: 'father=아버지; weather=날씨; leather=가죽',
-  guitar: 'sitar=시타르(인도 악기); gutter=빗물받이; jaguar=재규어',
-  hippo: 'hero=영웅; happy=행복한; hip=엉덩이',
-  igloo: 'eagle=독수리; ugly=못생긴; wiggle=꿈틀거리다',
+  feather: 'father=아버지; leather=가죽',
+  guitar: 'sitar=시타르(인도 악기); gutter=빗물받이',
+  hippo: 'happy=행복한; hippie',
+  igloo: 'ugly=못생긴; glue=풀',
   juice: 'goose=거위; choose=고르다; loose=헐거운',
-  kangaroo: 'caribou=순록; cockatoo=코카투(앵무새); shampoo=샴푸',
+  kangaroo: 'kangaroos; tangaroo',
   lion: 'liar=거짓말쟁이; line=선; iron=다리미',
-  melon: 'lemon=레몬; million=백만; melody=멜로디',
+  melon: 'lemon=레몬; million=백만',
   noodle: 'poodle=푸들; needle=바늘; doodle=낙서',
-  ostrich: 'oyster=굴; office=사무실; orchard=과수원',
-  potato: 'tomato=토마토; photo=사진; patio=테라스',
-  question: 'cushion=쿠션; kitchen=부엌; section=부분',
-  rainbow: 'raincoat=비옷; raindrop=빗방울; elbow=팔꿈치',
-  seven: 'eleven=열하나(11); oven=오븐; heaven=천국',
-  tiger: 'timer=타이머; digger=굴착기; bigger=더 큰',
-  uncle: 'ankle=발목; angle=각도; jungle=정글',
-  volcano: 'falcon=매; balcony=발코니; volume=음량',
-  watermelon: 'waterfall=폭포; watercolor=수채화; waterproof=방수의',
+  ostrich: 'office=사무실; cottage=오두막',
+  potato: 'tomato=토마토; potatoes',
+  question: 'western=서부의; questions',
+  rainbow: 'raincoat=비옷; rainbows',
+  seven: 'heaven=천국; seventh=일곱 번째',
+  tiger: 'timer=타이머; diver=잠수부',
+  uncle: 'ankle=발목; jungle=정글',
+  volcano: 'balcony=발코니; volcanoes',
+  watermelon: 'watermelons; water lemon',
   fox: 'box=상자; fax=팩스; fix=고치다',
-  yellow: 'hello=안녕; fellow=친구; pillow=베개',
-  zipper: 'slipper=슬리퍼; supper=저녁밥; dipper=국자',
+  yellow: 'yell=소리치다; allow=허락하다',
+  zipper: 'slipper=슬리퍼; dipper=국자',
   // 3단계 단모음 a · i
   rat: 'rot=썩다; rate=비율; wrote=썼다',
   can: 'cane=지팡이; cone=원뿔; cab=택시',
   nap: 'nip=꼬집다; nape=목덜미; map=지도',
   tap: 'tip=끝; top=꼭대기; tape=테이프',
-  sad: 'said=말했다; side=옆; sat=앉았다',
-  mad: 'mud=진흙; made=만들었다; mat=매트',
+  sad: 'side=옆; sand=모래',
+  mad: 'mud=진흙; made=만들었다',
   dad: 'did=했다; bad=나쁜; add=더하다',
-  van: 'fan=선풍기; vine=덩굴; ban=금지하다',
-  bag: 'big=큰; beg=빌다; back=등',
-  tag: 'tug=잡아당기다; tack=압정; bag=가방',
-  cab: 'cub=새끼 곰; cap=야구 모자; crab=게',
+  van: 'fan=선풍기; vine=덩굴',
+  bag: 'big=큰; bug=벌레',
+  tag: 'tug=잡아당기다; bag=가방',
+  cab: 'cub=새끼 곰; crab=게',
   fin: 'fan=선풍기; fine=좋은; thin=얇은',
-  hit: 'hat=모자; heat=열; hut=오두막',
-  kit: 'kite=연; cat=고양이; kid=아이',
-  hip: 'hop=깡충 뛰다; heap=더미; hope=희망',
-  rib: 'rub=문지르다; rip=찢다; robe=가운',
+  hit: 'hat=모자; hut=오두막',
+  kit: 'kite=연; cat=고양이',
+  hip: 'hop=깡충 뛰다; hope=희망',
+  rib: 'rub=문지르다; robe=가운',
   dig: 'dog=개; big=큰; dip=살짝 담그다',
-  win: 'when=언제; wing=날개; pin=핀',
-  zip: 'sip=홀짝 마시다; ship=배; lip=입술',
+  win: 'when=언제; wing=날개',
+  zip: 'sip=홀짝 마시다; lip=입술',
   lid: 'lip=입술; kid=아이; load=짐',
   mix: 'six=여섯; fix=고치다; mist=옅은 안개',
-  fit: 'fat=뚱뚱한; feet=발 (여러 개); fight=싸우다',
+  fit: 'fat=뚱뚱한; fight=싸우다',
   // 4단계 단모음 o · u · e
   hop: 'hip=엉덩이; hope=희망; hoop=고리',
-  dot: 'date=날짜; dart=다트; pot=냄비',
+  dot: 'date=날짜; pot=냄비',
   fog: 'fig=무화과; frog=개구리; dog=개',
   job: 'jog=조깅하다; chop=잘게 썰다; rob=훔치다',
   rod: 'road=길; red=빨간색; rock=바위',
-  nod: 'not=아니다; need=필요하다; nap=낮잠',
-  jog: 'jug=주전자; dog=개; job=직업',
+  nod: 'need=필요하다; nut=견과',
+  jog: 'jug=주전자; job=직업',
   cut: 'cat=고양이; cot=간이침대; cute=귀여운',
-  hug: 'huge=거대한; bug=벌레; hog=멧돼지',
+  hug: 'bug=벌레; hog=멧돼지',
   nut: 'not=아니다; net=그물; note=메모',
   tub: 'tube=관; tab=탭(손잡이); tug=잡아당기다',
   pup: 'pop=펑 터지다; cup=컵; pump=펌프',
@@ -1153,46 +1156,46 @@ const SIM = {
   hut: 'hat=모자; hot=뜨거운; hit=치다',
   net: 'nut=견과; not=아니다; neat=깔끔한',
   wet: 'wait=기다리다; what=무엇; west=서쪽',
-  hen: 'ten=열(10); him=그를; when=언제',
-  jet: 'get=얻다; yet=아직; debt=빚',
-  web: 'wet=젖은; wed=결혼하다; when=언제',
-  vet: 'bet=내기하다; vote=투표; wet=젖은',
-  pet: 'pat=토닥이다; pit=구덩이; put=놓다',
-  men: 'man; mean=못된; main=주된',
+  hen: 'ten=열(10); pen=펜',
+  jet: 'get=얻다; debt=빚',
+  web: 'wet=젖은; when=언제',
+  vet: 'vote=투표하다; net=그물',
+  pet: 'pit=구덩이; put=놓다',
+  men: 'mean=못된; main=주된',
   // 5단계 이중자음
-  shut: 'shot=주사; shout=외치다; shirt=셔츠',
+  shut: 'shot=주사; shout=외치다',
   shed: 'said=말했다; shade=그늘; shell=조개껍데기',
   cash: 'catch=잡다; mash=으깨다; crash=충돌하다',
-  wish: 'wash=씻다; witch=마녀; fish=물고기',
-  chop: 'shop=가게; chip=조각; cheap=값싼',
+  wish: 'wash=씻다; witch=마녀',
+  chop: 'chip=조각; shop=가게',
   chat: 'cheat=속이다; cat=고양이; that=저것',
-  chick: 'check=확인하다; cheek=볼; chalk=분필',
+  chick: 'check=확인하다; chalk=분필',
   much: 'match=성냥; such=그런; munch=우적우적 먹다',
-  this: 'these; thus=그러므로; miss=놓치다',
+  this: 'thus=그러므로; miss=놓치다',
   that: 'than=~보다; chat=수다 떨다; fat=뚱뚱한',
-  with: 'wish=소원; wit=재치; width=너비',
-  moth: 'math=수학; moss=이끼; mouth=입',
-  which: 'wish=소원; watch=손목시계; rich=부유한',
+  with: 'wish=소원; width=너비',
+  moth: 'math=수학; mouth=입',
+  which: 'wish=소원; watch=손목시계',
   kick: 'quick=빠른; kit=도구 세트; cake=케이크',
-  rock: 'rack=선반; rake=갈퀴; lock=자물쇠',
-  pack: 'pick=고르다; peck=쪼다; back=등',
+  rock: 'rack=선반; rake=갈퀴',
+  pack: 'pick=고르다; back=등',
   lock: 'luck=행운; look=보다; lack=부족',
   king: 'kick=차다; thing=물건; kid=아이',
-  song: 'sang; sun=해; long=긴',
+  song: 'sang; long=긴',
   hang: 'ham=햄; hand=손; bang=쾅 (소리)',
-  wing: 'win=이기다; wink=윙크하다; ring=반지',
+  wing: 'win=이기다; wink=윙크하다',
   bang: 'bag=가방; band=밴드; bank=은행',
   // 6단계 자음 블렌드
   block: 'black=검은색; lock=자물쇠; blog=블로그',
   clock: 'click=딸깍 누르다; cloak=망토; lock=자물쇠',
   flat: 'float=뜨다; fat=뚱뚱한; flag=깃발',
-  glass: 'grass=풀, 잔디; class=수업; gas=가스',
+  glass: 'class=수업; gas=가스',
   plan: 'plane=비행기; pan=프라이팬; plant=식물',
   sled: 'slide=미끄럼틀; said=말했다; slept=잤다',
-  brush: 'blush=얼굴이 붉어지다; rush=서두르다; crush=으깨다',
+  brush: 'rush=서두르다; crush=으깨다',
   dress: 'press=누르다; mess=엉망; chess=체스',
-  fresh: 'flesh=살; flash=번쩍임; fish=물고기',
-  grin: 'green=초록색; grain=곡식; grill=석쇠',
+  fresh: 'press=누르다; trash=쓰레기',
+  grin: 'grain=곡식; grill=석쇠',
   truck: 'track=선로; trick=속임수; duck=오리',
   step: 'stop=멈추다; steep=가파른; stem=줄기',
   spin: 'spine=척추; pin=핀; spoon=숟가락',
@@ -1200,32 +1203,32 @@ const SIM = {
   skip: 'skin=피부; slip=미끄러지다; keep=지키다',
   tent: 'ten=열(10); test=시험; dent=움푹 팬 곳',
   lamp: 'lump=혹; limp=절뚝거리다; lamb=새끼 양',
-  milk: 'silk=비단; mild=순한; mix=섞다',
-  gift: 'lift=들어 올리다; give=주다; guest=손님',
-  best: 'beast=짐승; vest=조끼; pest=해충',
-  sand: 'send=보내다; sound=소리; stand=서다',
+  milk: 'silk=비단; mix=섞다',
+  gift: 'lift=들어 올리다; give=주다',
+  best: 'beast=짐승; pest=해충',
+  sand: 'sound=소리; stand=서다',
   crop: 'drop=떨어뜨리다; crab=게; top=꼭대기',
   // 7단계 매직 e
-  wave: 'save=구하다; wake=깨다; wife=아내',
-  made: 'mad=화난; mate=친구; mode=방식',
+  wave: 'wake=깨다; wife=아내',
+  made: 'mad=화난; mode=방식',
   same: 'seem=~처럼 보이다; shame=부끄러움; sum=합계',
   tape: 'tap=톡톡 두드리다; type=유형; take=가져가다',
-  plane: 'plan=계획; plant=식물; plate=접시',
+  plane: 'plan=계획; plate=접시',
   shake: 'shape=모양; shark=상어; shack=판잣집',
-  like: 'lick=핥다; lake=호수; leak=새다',
+  like: 'lick=핥다; lake=호수',
   nine: 'line=선; mine=나의 것; nice=멋진',
   pine: 'pin=핀; pain=아픔; pipe=파이프',
   smile: 'smell=냄새 맡다; small=작은; mile=마일(거리 단위)',
   white: 'wheat=밀; wait=기다리다; what=무엇',
   hide: 'side=옆; ride=타다; hike=하이킹',
-  hole: 'hall=복도; hill=언덕; pole=막대기',
-  stone: 'stain=얼룩; store=가게; stove=난로',
+  hole: 'hill=언덕; pole=막대기',
+  stone: 'stain=얼룩; stove=난로',
   joke: 'choke=숨이 막히다; poke=콕 찌르다; jog=조깅하다',
   note: 'not=아니다; nut=견과; net=그물',
   rule: 'roll=구르다; real=진짜의; rail=철로',
-  flute: 'fruit=과일; float=뜨다; flat=평평한',
-  june: 'tune=곡조; soon=곧; moon=달',
-  theme: 'team=팀; them=그들을; seem=~처럼 보이다',
+  flute: 'float=뜨다; flat=평평한',
+  june: 'soon=곧; moon=달',
+  theme: 'team=팀; thumb=엄지',
   drive: 'dive=다이빙하다; dry=마른; drip=똑똑 떨어지다',
   grape: 'grab=움켜잡다; grip=꽉 쥐다; great=멋진',
   // 8단계 장모음 짝
@@ -1233,139 +1236,139 @@ const SIM = {
   wait: 'wet=젖은; white=흰색; wheat=밀',
   train: 'drain=배수구; rain=비; tray=쟁반',
   stay: 'say=말하다; stair=계단; stew=스튜',
-  way: 'why=왜; we=우리; hay=건초',
+  way: 'why=왜; we=우리',
   gray: 'grow=자라다; tray=쟁반; clay=찰흙',
   tray: 'try=시도하다; tree=나무; true=진실의',
   bee: 'buy=사다; pea=완두콩; boy=소년',
-  sheep: 'ship=배; cheap=값싼; shape=모양',
-  sleep: 'slip=미끄러지다; sweep=쓸다; slope=비탈',
-  week: 'wake=깨다; weed=잡초; seek=찾다',
-  meat: 'mat=매트; meal=식사; met=만났다',
-  leaf: 'life=삶; loaf=빵 한 덩이; leave=떠나다',
+  sheep: 'cheap=값싼; shape=모양',
+  sleep: 'slope=비탈; sheep=양',
+  week: 'wake=깨다; weed=잡초',
+  meat: 'mat=매트; meal=식사',
+  leaf: 'life=삶; loaf=빵 한 덩이',
   team: 'theme=주제; time=시간; tame=길들이다',
-  beach: 'peach=복숭아; bench=벤치; reach=닿다',
+  beach: 'peach=복숭아; reach=닿다',
   coat: 'cot=간이침대; cat=고양이; goat=염소',
   goat: 'got=얻었다; gate=대문; coat=코트',
   toast: 'taste=맛; test=시험; roast=굽다',
   slow: 'snow=눈; flow=흐르다; low=낮은',
-  show: 'shoe=신발; shy=수줍은; throw=던지다',
-  bowl: 'ball=공; bell=종; boil=끓이다',
-  low: 'law=법; lie=거짓말; blow=불다',
+  show: 'shoe=신발; shy=수줍은',
+  bowl: 'bell=종; boil=끓이다',
+  low: 'lie=거짓말; blow=불다',
   // 9단계 r 모음
-  card: 'cord=줄; cart=수레; guard=지키다',
-  yard: 'yarn=털실; hard=딱딱한; word=단어',
-  hard: 'heard=들었다; card=카드; hurt=다치게 하다',
-  shark: 'shake=흔들다; sharp=날카로운; park=공원',
+  card: 'cord=줄; guard=지키다',
+  yard: 'yarn=털실; word=단어',
+  hard: 'heard=들었다; card=카드',
+  shark: 'shake=흔들다; sharp=날카로운',
   art: 'arm=팔; out=밖으로; heart=심장',
-  cart: 'cat=고양이; card=카드; court=법정',
-  born: 'barn=헛간; burn=타다; bone=뼈',
-  sport: 'spot=점; short=짧은; support=지지하다',
-  north: 'worth=가치; nurse=간호사; mouth=입',
+  cart: 'cat=고양이; court=법정',
+  born: 'barn=헛간; burn=타다',
+  sport: 'spot=점; support=지지하다',
+  north: 'nurse=간호사; horse=말',
   horn: 'corn=옥수수; horse=말; thorn=가시',
-  torch: 'touch=만지다; porch=현관; church=교회',
-  after: 'offer=제안하다; otter=수달; laughter=웃음',
-  winter: 'winner=승자; wonder=궁금해하다; printer=프린터',
-  number: 'lumber=목재; member=회원; plumber=배관공',
+  torch: 'touch=만지다; porch=현관',
+  after: 'laughter=웃음; actor=배우',
+  winter: 'winner=우승자; enter=들어가다',
+  number: 'lumber=목재; plumber=배관공',
   first: 'fist=주먹; fast=빠른; thirst=갈증',
-  skirt: 'shirt=셔츠; skate=스케이트; start=시작하다',
-  dirt: 'dart=다트; date=날짜; dot=점',
-  third: 'thread=실; bird=새; first=첫 번째',
-  hurt: 'heart=심장; hut=오두막; hard=딱딱한',
+  skirt: 'skate=스케이트; scout=스카우트',
+  dirt: 'dart=다트; date=날짜',
+  third: 'bird=새; first=첫 번째',
+  hurt: 'heart=심장; hat=모자',
   curl: 'girl=소녀; coil=감다; call=부르다',
-  church: 'search=찾다; chirp=짹짹 울다; torch=횃불',
-  purple: 'people=사람들; paper=종이; pebble=조약돌',
+  church: 'search=찾다; chirp=짹짹 울다',
+  purple: 'people=사람들; pebble=조약돌',
   // 10단계 여러 모음
   soon: 'sun=해; soup=수프; spoon=숟가락',
   room: 'roof=지붕; broom=빗자루; rim=테두리',
-  zoo: 'shoe=신발; chew=씹다; zoom=확대하다',
+  zoo: 'chew=씹다; zoom=확대하다',
   cook: 'hook=갈고리; look=보다; cool=시원한',
   good: 'hood=후드; wood=나무; food=음식',
   loud: 'load=짐; cloud=구름; lid=뚜껑',
-  cloud: 'crowd=군중; clown=광대; claw=발톱',
+  cloud: 'clown=광대; loud=시끄러운',
   round: 'ground=땅; sound=소리; found=찾았다',
   now: 'no=아니다; new=새로운; cow=소',
   how: 'who=누구; hi=안녕; hay=건초',
   owl: 'oil=기름; all=모두; howl=울부짖다',
-  crown: 'clown=광대; crow=까마귀; brown=갈색',
+  crown: 'brown=갈색; crane=두루미',
   oil: 'all=모두; owl=부엉이; eel=장어',
   point: 'paint=페인트; pond=연못; joint=관절',
-  join: 'coin=동전; chain=사슬; joy=기쁨',
+  join: 'coin=동전; joy=기쁨',
   joy: 'jaw=턱; toy=장난감; jar=병',
-  enjoy: 'annoy=짜증 나게 하다; employ=고용하다; destroy=파괴하다',
+  enjoy: 'employ=고용하다; destroy=파괴하다',
   paw: 'pay=지불하다; pie=파이; jaw=턱',
-  straw: 'stray=길 잃은; draw=그리다; stir=젓다',
+  straw: 'stray=길 잃은; draw=그리다',
   few: 'view=경치; fee=요금; fur=털',
   blue: 'glue=풀; clue=단서; blow=불다',
   true: 'tree=나무; try=시도하다; drew=그렸다',
   // 11단계 묵음 · 바뀌는 소리
-  knock: 'neck=목; lock=자물쇠; rock=바위',
+  knock: 'neck=목; lock=자물쇠',
   knot: 'net=그물; nut=견과; note=메모',
   wrap: 'rip=찢다; rope=밧줄; trap=덫',
-  wrist: 'rest=쉬다; list=목록; twist=비틀다',
-  thumb: 'some=약간의; gum=껌; drum=북',
+  wrist: 'rest=쉬다; mist=안개',
+  thumb: 'gum=껌; drum=북',
   comb: 'come=오다; calm=차분한; cone=원뿔',
-  right: 'ride=타다; light=빛; rat=쥐',
-  bright: 'bride=신부; brought=가져왔다; fright=공포',
-  fight: 'fat=뚱뚱한; fit=꼭 맞다; feet=발 (여러 개)',
-  sight: 'sit=앉다; seat=자리; side=옆',
+  right: 'rat=쥐; night=밤; rate=비율',
+  bright: 'brought=가져왔다; fright=공포',
+  fight: 'fat=뚱뚱한; fit=꼭 맞다',
+  sight: 'sit=앉다; kite=연',
   nice: 'niece=조카딸; mice=생쥐들; noise=소음',
-  race: 'rice=쌀; raise=올리다; lace=레이스',
-  center: 'enter=들어가다; winter=겨울; sender=보내는 사람',
+  race: 'rice=쌀; face=얼굴',
+  center: 'enter=들어가다; sender=보내는 사람',
   cage: 'cake=케이크; page=쪽; case=상자',
-  gem: 'gym=체육관; jam=잼; game=게임',
+  gem: 'gym=체육관; germ=세균',
   large: 'charge=충전하다; march=행진하다; lark=종달새',
   cry: 'dry=마른; fry=튀기다; crow=까마귀',
   sky: 'ski=스키; spy=스파이; sigh=한숨',
   try: 'tray=쟁반; tree=나무; dry=마른',
-  happy: 'hobby=취미; puppy=강아지; heavy=무거운',
-  candy: 'handy=편리한; candle=양초; sandy=모래투성이의',
-  puppy: 'poppy=양귀비; happy=행복한; guppy=구피(물고기)',
+  happy: 'heavy=무거운; hippo=하마',
+  candy: 'handy=편리한; sandy=모래투성이의',
+  puppy: 'poppy=양귀비; guppy=구피(물고기)',
   // 12단계 사이트 워드
-  there: 'where=어디에; here=여기에; chair=의자',
-  where: 'there=거기에; were=~였다 (여럿이); wire=전선',
+  there: 'chair=의자; care=돌보다',
+  where: 'were=~였다 (여럿이); wire=전선',
   here: 'hair=머리카락; her=그녀의; hire=고용하다',
-  were: 'war=전쟁; wear=입다; wire=전선',
-  who: 'how=어떻게; shoe=신발; hook=갈고리',
-  would: 'could=~할 수 있었다; should=~해야 한다; word=단어',
-  could: 'cold=추운; good=좋은; should=~해야 한다',
-  should: 'could=~할 수 있었다; would=~할 것이다; shoot=쏘다',
+  were: 'wear=입다; wire=전선',
+  who: 'how=어떻게; hook=갈고리',
+  would: 'could=~할 수 있었다; word=단어',
+  could: 'good=좋은; kid=아이',
+  should: 'shade=그늘; shed=헛간',
   many: 'money=돈; any=어떤; penny=페니(동전)',
-  any: 'many=많은; envy=부러워하다; only=오직',
-  again: 'against=~에 맞서; begin=시작하다; agent=요원',
-  because: 'became=~이 되었다; cause=원인; bacon=베이컨',
-  friend: 'fried=튀긴; front=앞; trend=유행',
+  any: 'many=많은; envy=부러워하다',
+  again: 'against=~에 맞서; organ=오르간',
+  because: 'beakers; zeros',
+  friend: 'front=앞; trend=유행',
   people: 'purple=보라색; pupil=학생; pebble=조약돌',
-  once: 'one=하나; ounce=온스; onion=양파',
-  only: 'lonely=외로운; oily=기름진; own=자신의',
-  other: 'mother=어머니; otter=수달; author=작가',
-  water: 'waiter=종업원; daughter=딸; quarter=4분의 1',
-  busy: 'dizzy=어지러운; bossy=으스대는; bushy=덥수룩한',
-  move: 'movie=영화; moon=달; love=사랑',
-  want: 'won\'t=~하지 않을 것이다; went=갔다; wand=마술 지팡이',
+  once: 'one=하나; ounce=온스',
+  only: 'lonely=외로운; pony=조랑말',
+  other: 'mother=어머니; order=주문하다',
+  water: 'waiter=종업원; quarter=4분의 1',
+  busy: 'dizzy=어지러운; easy=쉬운',
+  move: 'moon=달; mood=기분',
+  want: 'went=갔다; wand=마술 지팡이',
   four: 'far=먼; fur=털; fire=불',
   // 13단계 어미 · 긴 단어
   bells: 'balls=공들; bills=지폐들; belts=벨트들',
-  classes: 'glasses=안경; grasses=풀들; classic=고전의',
+  classes: 'glasses=안경; classic=고전의',
   peaches: 'beaches=해변들; patches=조각들; speeches=연설들',
   kissed: 'missed=놓쳤다; kicked=찼다; kiss',
   looked: 'locked=잠갔다; cooked=요리했다; look',
-  filled: 'field=들판; failed=실패했다; fill',
+  filled: 'failed=실패했다; fill',
   rained: 'ruined=망쳤다; trained=훈련했다; rain',
-  painted: 'pointed=가리켰다; printed=인쇄했다; paint',
-  landed: 'handed=건네주었다; loaded=실었다; land',
-  sleeping: 'slipping=미끄러지는 중; sweeping=쓰는 중; sleep',
-  playing: 'paying=지불하는 중; player=선수; play',
-  sitting: 'setting=배경; hitting=치는 중; sit',
-  making: 'baking=굽는 중; taking=가져가는 중; make',
+  painted: 'pointed=가리켰다; hated=싫어했다',
+  landed: 'handed=건네주었다; ended=끝났다',
+  sleeping: 'sleepy=졸린; keeping=지키는',
+  playing: 'paying=지불하는 중; play',
+  sitting: 'setting=배경; hitting=치는 중',
+  making: 'baking=굽는 중; taking=가져가는 중',
   rabbit: 'robot=로봇; habit=습관; rapid=빠른',
-  button: 'bottom=바닥; butter=버터; cotton=솜',
-  pencil: 'parcel=소포; cancel=취소하다; stencil=본뜨는 판',
-  hotdog: 'bulldog=불도그; hedgehog=고슴도치; hotel=호텔',
-  cupcake: 'pancake=팬케이크; cupboard=찬장; cheesecake=치즈케이크',
-  tennis: 'tunnel=터널; tense=긴장한; dentist=치과 의사',
-  happen: 'happy=행복한; heaven=천국; open=열다',
-  student: 'studio=스튜디오; study=공부하다; stunt=곡예',
-  magnet: 'market=시장; magic=마술; magpie=까치'
+  button: 'mutton=양고기; bitten=물린',
+  pencil: 'cancel=취소하다; stencil=본뜨는 판',
+  hotdog: 'hotdogs; hot rod',
+  cupcake: 'mug cake; cupcakes',
+  tennis: 'tense=긴장한; dentist=치과 의사',
+  happen: 'lemon=레몬; cannon=대포',
+  student: 'students; prudent=신중한',
+  magnet: 'magic=마술; magnets'
 };
 </script>
 <script>
@@ -1474,7 +1477,8 @@ function makeTest(n) {
   return shuffle(cur.slice(0, nCur).concat(prev.slice(0, cnt - nCur)));
 }
 
-/* ---------- 1~13단계 평가: 단어를 보고 ① 뜻 4지 선다 + ② 소리 4지 선다 (둘 다 맞아야 정답) ---------- */
+/* ---------- 1~13단계 평가: 단어를 보고 ① 뜻 3지 선다 + ② 소리 3지 선다 (둘 다 맞아야 정답) ----------
+   소리 오답(SIM)은 정답과 한글로 적었을 때 자음만 다르거나 모음만 다른 단어예요(phonics-src/sound-rule.js · ko.js로 검사) */
 const MCQ_LAST = 13;
 const isMcq = n => n <= MCQ_LAST;
 const lc = w => String(w || '').toLowerCase();
@@ -1514,9 +1518,9 @@ function wordInfo(t) { // 평가 기록 보기: 단어 → 뜻
 }
 function makeQ(it) {
   const sims = simOf(it.t), ms = [it.m];
-  shuffle(sims.filter(x => x.m)).forEach(x => { if (ms.length < 3 && !ms.some(o => similarM(o, x.m))) ms.push(x.m); });
-  for (const m of shuffle(meanPool())) { if (ms.length >= 4) break; if (!ms.some(o => similarM(o, m))) ms.push(m); }
-  return { it, ms: shuffle(ms), ss: shuffle([it.t].concat(sims.slice(0, 3).map(x => x.w))), pm: '', ps: -1 };
+  shuffle(sims.filter(x => x.m)).forEach(x => { if (ms.length < 2 && !ms.some(o => similarM(o, x.m))) ms.push(x.m); }); // 비슷한 소리 단어의 뜻 1개
+  for (const m of shuffle(meanPool())) { if (ms.length >= 3) break; if (!ms.some(o => similarM(o, m))) ms.push(m); }
+  return { it, ms: shuffle(ms), ss: shuffle([it.t].concat(shuffle(sims).slice(0, 2).map(x => x.w))), pm: '', ps: -1 };
 }
 
 /* ---------- 화면 글자 꾸미기 ---------- */
@@ -1837,7 +1841,7 @@ function tabTestInfo(s) {
     : `평가를 볼 때마다 결과가 선생님께 가요. ${passP} 이상이면 선생님이 승인할 때${a ? ` 아르바이트 ${payTag(a)}를 받고,` : ''} 새 문장으로 다시 도전할 수 있어요. ${passP}에 못 미치면 선생님이 허락해 주셔야 다시 볼 수 있어요.`;
   const how = isMcq(s.n)
     ? `<p>문제 <b>${cnt}개</b> (이번 단계 ${cnt - nPrev}개${nPrev ? ` + 지난 단계 ${nPrev}개` : ''})</p>
-    <ol style="padding-left:1.3em;margin:8px 0;line-height:1.8"><li>화면에 나온 <b>단어</b>를 보고, <b>① 뜻</b> 4개 중에서 하나를 골라요.</li><li><b>② 소리</b> 4개를 눌러 들어 보고, 이 단어를 맞게 읽은 소리를 골라요. (여러 번 들어도 돼요)</li><li><b>뜻과 소리가 모두 맞아야</b> 정답이에요.</li></ol>
+    <ol style="padding-left:1.3em;margin:8px 0;line-height:1.8"><li>화면에 나온 <b>단어</b>를 보고, <b>① 뜻</b> 3개 중에서 하나를 골라요.</li><li><b>② 소리</b> 3개를 눌러 들어 보고, 이 단어를 맞게 읽은 소리를 골라요. (여러 번 들어도 돼요)</li><li><b>뜻과 소리가 모두 맞아야</b> 정답이에요.</li></ol>
     <p class="muted small">${after}</p>`
     : `<p>문제 <b>${cnt}개</b> (이번 단계 ${cnt - nPrev}개${nPrev ? ` + 지난 단계 ${nPrev}개` : ''})</p>
     <ol style="padding-left:1.3em;margin:8px 0;line-height:1.8"><li>먼저 화면의 글자를 <b>소리 내어 읽어요.</b></li><li><b>[🔊 확인]</b>을 눌러 정답 소리를 들어요.</li><li>내가 맞게 읽었으면 <b>[⭕ 통과]</b>, 틀렸으면 <b>[❌ 오답]</b>을 눌러요.</li></ol>
@@ -1888,7 +1892,7 @@ function viewMcq() { // 1~13단계: 단어 → ① 뜻 고르기 ② 소리 고�
       <div class="en w">${it.kind === 'abcw' ? firstHl(it.t) : esc(it.t)}</div>
       <div class="qgrp"><h4>① 이 단어의 뜻은?</h4><div class="ogrid">${q.ms.map((m, k) => `<button class="${q.pm === m ? 'on' : ''}" data-pm="${k}">${esc(m)}</button>`).join('')}</div></div>
       <div class="qgrp"><h4>② 이 단어는 어떻게 읽을까요? <small>소리를 눌러 듣고, 맞는 소리를 골라요</small></h4>
-        <div class="ogrid snd">${q.ss.map((w, k) => `<button class="${q.ps === k ? 'on' : ''}" data-ps="${k}" aria-label="${k + 1}번 소리 듣고 고르기">🔊 ${k + 1}번 소리${q.ps === k ? ' ✔' : ''}</button>`).join('')}</div></div>
+        <div class="ogrid snd">${q.ss.map((w, k) => `<button class="${q.ps === k ? 'on' : ''}" data-ps="${k}" aria-label="${k + 1}번 소리 듣고 고르기">🔊 ${k + 1}번<span class="lbl"> 소리</span>${q.ps === k ? ' ✔' : ''}</button>`).join('')}</div></div>
     </div>
     <div class="ctrl"><button class="b-w" data-qnav="-1" ${T.i === 0 ? 'disabled' : ''}>◀ 이전</button>
       ${last ? `<button class="b-g b-lg" data-qsubmit="1" ${ansN < N ? 'disabled' : ''}>📮 다 풀었어요 · 제출</button>` : `<button class="b-g b-lg" data-qnav="1" ${q.pm && q.ps >= 0 ? '' : 'disabled'}>다음 ▶</button>`}</div>
@@ -1949,7 +1953,7 @@ function leaveTest(after) {
     if (after) after(); else { P.view = 'stage'; P.tab = 'learn'; P.idx = 0; render(); }
   });
 }
-function resRows(items, n) { // 문제별 결과(4지 선다는 내가 고른 답도 보여 줘요 · 누르면 정답 소리)
+function resRows(items, n) { // 문제별 결과(3지 선다는 내가 고른 답도 보여 줘요 · 누르면 정답 소리)
   return `<div class="res-list">${(items || []).map(x => {
     const prev = x.s && n && x.s !== n ? '<small>지난 단계</small>' : '';
     if (x.pm === undefined && x.ps === undefined) return `<div class="res-item"><span class="mk">${x.ok ? '⭕' : '❌'}</span><span class="en">${esc(x.t)}</span>${prev}</div>`;
@@ -2031,7 +2035,7 @@ function tTests() {
 const maxCnt = n => Number(P.d && P.d.maxc && P.d.maxc[n]) || 20; // 1단계는 평가 문제 은행이 13개라 13개까지
 function tCounts() {
   const c = P.d.counts;
-  return `<div class="card"><h2>⚙️ 단계별 평가 문항 수</h2><p class="muted small" style="margin-bottom:10px">평가 한 번에 낼 문제 수예요(3~20개, 1단계는 13개까지). 이 중 약 70%는 이번 단계, 30%는 지난 단계에서 나와요. 1~13단계는 한 문제에 뜻·소리 4지 선다가 2개씩 나와요.</p>
+  return `<div class="card"><h2>⚙️ 단계별 평가 문항 수</h2><p class="muted small" style="margin-bottom:10px">평가 한 번에 낼 문제 수예요(3~20개, 1단계는 13개까지). 이 중 약 70%는 이번 단계, 30%는 지난 단계에서 나와요. 1~13단계는 한 문제에 뜻·소리 3지 선다가 2개씩 나와요.</p>
     <div class="row" style="margin-bottom:10px"><span class="ui">모든 단계를</span><input type="number" id="cntAll" min="3" max="20" value="10" style="width:80px"><button class="b-sm b-w" data-cnt-all="1">개로 맞추기</button></div>
     <div class="cnt-grid">${STAGES.map(s => `<label><span>${s.icon} ${s.n}. ${esc(s.title)}</span><input type="number" min="3" max="${maxCnt(s.n)}" data-cnt="${s.n}" value="${c[s.n]}"> 개</label>`).join('')}</div>
     <div class="row" style="margin-top:14px"><button class="b-g b-lg" data-save-cnt="1">💾 저장</button></div></div>`;

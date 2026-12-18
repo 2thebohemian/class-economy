@@ -5,7 +5,7 @@
  *  - 화면(index.html·dashboard.html·phonics.html·hanja.html)은 "네트워크 먼저": 인터넷이 되면 언제나 새 버전, 안 되면 저장된 화면.
  *  - 아이콘·manifest를 바꿨다면 아래 CACHE 숫자를 올려 주세요(v5 → v6).
  */
-const CACHE = 'ce-v7';
+const CACHE = 'ce-v8';
 const SHELL = ['./', './index.html', './dashboard.html', './phonics.html', './hanja.html', './manifest.json', './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png'];
 
 self.addEventListener('install', e => {
