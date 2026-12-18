@@ -5,7 +5,7 @@
  *  - 화면(index.html·dashboard.html·phonics.html·hanja.html)은 "네트워크 먼저": 인터넷이 되면 언제나 새 버전, 안 되면 저장된 화면.
  *  - 아이콘·manifest를 바꿨다면 아래 CACHE 숫자를 올려 주세요(v5 → v6).
  */
-const CACHE = 'ce-v9';
+const CACHE = 'ce-v10';
 const SHELL = ['./', './index.html', './dashboard.html', './phonics.html', './hanja.html', './manifest.json', './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png'];
 
 self.addEventListener('install', e => {
@@ -27,6 +27,9 @@ self.addEventListener('fetch', e => {
 
   // 앱스크립트(데이터)는 건드리지 않음 → 브라우저가 그대로 서버에 요청
   if (/script\.google(usercontent)?\.com$/.test(url.hostname)) return;
+
+  // 파닉스 교실 소리 파일(audio/…mp3)도 건드리지 않음 → 브라우저가 바로 받아요(아이폰은 저장본으로 소리를 못 낼 때가 있어요)
+  if (url.origin === self.location.origin && /\/audio\//.test(url.pathname)) return;
 
   // 화면(페이지): 네트워크 먼저(브라우저 저장본도 건너뛰고 새로 확인), 실패하면 기기에 저장해 둔 화면
   //   학급 경제 나라 = index.html / 우리반 대쉬보드 = dashboard.html / 파닉스 교실 = phonics.html / 한자 교실 = hanja.html (같은 앱 창 안에서 오가요)
