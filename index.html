@@ -1075,7 +1075,7 @@ const val = id => { const el = document.getElementById(id); return el ? el.value
 const chk = id => { const el = document.getElementById(id); return !!(el && el.checked); };
 
 function txIcon(t) {
-  const m = { '급여':'💼','세금':'🏛️','이자':'💹','상점':'🛒','벌금':'🚨','국가 지급':'🏛️','기업 지급':'🏢','경매':'🔨','이체':'💸','부동산':'🪑','임대료':'🏠','계좌 이동':'🔄','교사 조정':'🧑‍🏫','보유 조정':'🧑‍🏫' };
+  const m = { '급여':'💼','세금':'🏛️','이자':'💹','상점':'🛒','벌금':'🚨','국가 지급':'🏛️','기업 지급':'🏢','경매':'🔨','이체':'💸','부동산':'🪑','임대료':'🏠','계좌 이동':'🔄','교사 조정':'🧑‍🏫','보유 조정':'🧑‍🏫','한자 교실 아르바이트':'📜','파닉스 교실 아르바이트':'🔤' };
   if (m[t]) return m[t];
   if (/매수/.test(t)) return '📥'; if (/매도/.test(t)) return '📤';
   return '🧾';
