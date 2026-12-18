@@ -256,17 +256,15 @@ input[type=checkbox]{width:22px;height:22px;min-height:0;accent-color:var(--g)}
 .hcard .hz.big{font-size:clamp(96px,24vw,132px);padding:6px 0}
 .hc-ms{display:flex;align-items:center;gap:8px;justify-content:center;flex-wrap:wrap;font-family:var(--ui);font-weight:var(--fw-ui);font-size:1.7rem;line-height:1.2}
 .hc-ms .s{color:var(--em)}
-.sayb{min-height:40px;padding:.2em .55em;font-size:1.1rem;background:var(--gs);color:var(--on-gs);box-shadow:var(--sh-sm);border-width:var(--bw2)}
 .exam{font-size:.88rem;color:var(--muted)}
 .exam b{color:var(--ink)}
 .note{font-size:.93rem;line-height:1.5;background:var(--ys);color:var(--ink);border-radius:var(--r-sm);padding:7px 10px;width:100%;text-align:left}
 .words{display:flex;flex-direction:column;gap:6px;width:100%}
-.word{display:grid;grid-template-columns:auto auto 1fr;align-items:center;gap:4px 10px;text-align:left;background:var(--panel);color:var(--ink);box-shadow:none;border-width:var(--bw2);min-height:46px;padding:.45em .7em;white-space:normal;font-weight:400}
+.word{display:grid;grid-template-columns:auto auto 1fr;align-items:center;gap:4px 10px;text-align:left;background:var(--panel);color:var(--ink);border:var(--bw2) solid var(--bc);border-radius:var(--r-btn);min-height:46px;padding:.45em .7em;line-height:1.15;font-weight:400}
 .word .wk{font-family:var(--ui);font-weight:var(--fw-ui);font-size:1.1rem}
 .word .wh{font-size:1.15rem;font-weight:400}
 .word .wh b{color:var(--em);font-weight:700}
 .word .wm{font-family:var(--font);font-size:.86rem;color:var(--muted)}
-.word .wk::after{content:' 🔊';font-size:.7em}
 @media (max-width:420px){ .word{grid-template-columns:auto 1fr} .word .wm{grid-column:1/-1} }
 
 /* 가리고 읽기 · 평가 카드 */
@@ -896,28 +894,6 @@ const P = {
   preview: false          // 선생님이 단계 화면을 미리 볼 때
 };
 
-/* ---------- 소리 (기기에 들어 있는 한국어 음성) ---------- */
-const TTS = { ok: typeof window.speechSynthesis !== 'undefined' && typeof window.SpeechSynthesisUtterance !== 'undefined', voice: null };
-function pickVoice() {
-  if (!TTS.ok) return;
-  const vs = speechSynthesis.getVoices().filter(v => /^ko/i.test(v.lang));
-  const pref = [/Google/i, /Yuna|유나/i, /SunHi|Heami|InJoon/i];
-  let v = null;
-  for (const re of pref) { v = vs.find(x => re.test(x.name)); if (v) break; }
-  TTS.voice = v || vs.find(x => x.localService) || vs[0] || null;
-}
-if (TTS.ok) { pickVoice(); try { speechSynthesis.onvoiceschanged = pickVoice; } catch (e) {} }
-function speak(text) {
-  if (!TTS.ok) { toast('이 기기에서는 소리를 낼 수 없어요.', 'err', 3500); return; }
-  if (!TTS.voice) pickVoice();
-  stopSpeech();
-  try { speechSynthesis.resume(); } catch (e) {}
-  const u = new SpeechSynthesisUtterance(text);
-  u.lang = 'ko-KR'; if (TTS.voice) u.voice = TTS.voice; u.rate = 0.85;
-  speechSynthesis.speak(u);
-}
-function stopSpeech() { try { if (TTS.ok && (speechSynthesis.speaking || speechSynthesis.pending)) speechSynthesis.cancel(); } catch (e) {} }
-const sayOf = c => c.m + ' ' + c.s;
 
 /* ---------- 서버 ---------- */
 let loadN = 0;
@@ -966,7 +942,7 @@ function dlg(title, body, btns) {
   (btns || [['확인', 'b-g', null]]).forEach(([label, cls, fn]) => {
     const b = document.createElement('button');
     b.textContent = label; b.className = cls || '';
-    b.onclick = () => { $('#dlg').classList.remove('show'); stopSpeech(); if (fn) fn(); };
+    b.onclick = () => { $('#dlg').classList.remove('show'); if (fn) fn(); };
     box.appendChild(b);
   });
   $('#dlg').classList.add('show');
@@ -997,7 +973,6 @@ function gate(kind, msg) {
 }
 const inTest = () => P.view === 'test' && P.test && !P.test.done && !P.test.preview;
 function goEconomy() {
-  stopSpeech();
   if (inTest()) { leaveTest(goEconomy2); return; }
   goEconomy2();
 }
@@ -1058,10 +1033,10 @@ function cardHtml(c) {
   return `<div class="hcard">
     <div class="hc-top"><span class="pill">${c.lv}</span><span class="pill info">${c.st}단계</span><span class="sp"></span><span class="muted small">${c.i + 1}번째</span></div>
     <div class="hz big">${esc(c.h)}</div>
-    <div class="hc-ms"><span class="m">${esc(c.m)}</span><span class="s">${esc(c.s)}</span><button class="sayb" data-say="${esc(sayOf(c))}" aria-label="${esc(sayOf(c))} 읽어 주기">🔊</button></div>
+    <div class="hc-ms"><span class="m">${esc(c.m)}</span><span class="s">${esc(c.s)}</span></div>
     ${c.o ? `<div class="exam">📝 급수 시험에서는 <b>${esc(c.o)} ${esc(c.s)}</b></div>` : ''}
     ${c.note ? `<div class="note">💡 ${esc(c.note)}</div>` : ''}
-    <div class="words">${c.w.map(w => `<button class="word" data-say="${esc(w.ko)}" aria-label="${esc(w.ko)} 읽어 주기"><span class="wk">${esc(w.ko)}</span><span class="wh hz">${hlWord(w.hz, c.h)}</span><span class="wm">${esc(w.m)}</span></button>`).join('')}</div>
+    <div class="words">${c.w.map(w => `<div class="word"><span class="wk">${esc(w.ko)}</span><span class="wh hz">${hlWord(w.hz, c.h)}</span><span class="wm">${esc(w.m)}</span></div>`).join('')}</div>
   </div>`;
 }
 function showChar(h) { const c = BY[h]; if (!c) return; dlg(`${c.h} · ${c.m} ${c.s}`, cardHtml(c), [['닫기', 'b-g', null]]); }
@@ -1146,7 +1121,7 @@ function viewStage() {
     <div class="tabs">${tabs}</div>${body}`;
 }
 function tabLearn() {
-  return `<p class="pg small" style="margin-bottom:10px">한자 모양을 잘 보고 <b>뜻</b>과 <b>음</b>을 소리 내어 읽어요. 🔊를 누르면 읽어 주고, 낱말을 누르면 낱말을 읽어 줘요.</p>
+  return `<p class="pg small" style="margin-bottom:10px">한자 모양을 잘 보고 <b>뜻</b>과 <b>음</b>을 소리 내어 읽어요.</p>
     <div class="hgrid">${stageChars(P.n).map(cardHtml).join('')}</div>
     <div class="row center"><button class="b-g b-lg" data-tab="cover">🙈 가리고 읽기 시작</button></div>`;
 }
@@ -1161,7 +1136,7 @@ function tabCover() {
   return `<div class="learn-top"><span class="ui">${C.round}바퀴 · ${C.pos + 1}/${C.queue.length}</span><div class="prog"><i style="width:${okN / PER * 100}%"></i></div><span class="pill ok">⭕ ${okN}/${PER}자</span></div>
     <div class="fcard"><span class="cnt">🙈 가리고 읽기</span>
       <div class="hz huge">${esc(c.h)}</div>
-      ${C.shown ? `<div class="hc-ms"><span class="m">${esc(c.m)}</span><span class="s">${esc(c.s)}</span><button class="sayb" data-say="${esc(sayOf(c))}">🔊</button></div>${c.o ? `<div class="exam">📝 급수 시험에서는 <b>${esc(c.o)} ${esc(c.s)}</b></div>` : ''}`
+      ${C.shown ? `<div class="hc-ms"><span class="m">${esc(c.m)}</span><span class="s">${esc(c.s)}</span></div>${c.o ? `<div class="exam">📝 급수 시험에서는 <b>${esc(c.o)} ${esc(c.s)}</b></div>` : ''}`
         : `<div class="coverbox">🙈 뜻과 음을 소리 내어 말해 보세요<br><span class="small muted">예) 學 → "배울 학"</span></div>`}
     </div>
     ${C.shown ? `<p class="ui pg" style="text-align:center;margin-top:12px">내가 말한 뜻과 음이 맞았나요?</p><div class="judge"><button class="b-ok" data-cv="1">⭕ 맞았어요</button><button class="b-no" data-cv="0">❌ 틀렸어요</button></div>`
@@ -1483,12 +1458,10 @@ document.addEventListener('click', async e => {
   const b = e.target.closest('button,[data-detail]');
   if (!b || b.disabled) return;
   const ds = b.dataset;
-  if (ds.say) { speak(ds.say); return; }
-  if (ds.open || ds.go || ds.tab) stopSpeech();
   if (ds.open) { if (inTest()) { leaveTest(() => openStage(Number(ds.open), P.role === 'teacher')); return; } openStage(Number(ds.open), P.role === 'teacher'); return; }
   if (ds.go) { if (inTest()) { leaveTest(() => { P.view = ds.go; render(); }); return; } P.view = ds.go; render(); return; }
   if (ds.tab) { P.tab = ds.tab; if (ds.tab === 'cover' && P.cover && P.cover.done) P.cover = null; render(); return; }
-  if (ds.reveal) { const C = P.cover; C.shown = true; render(true); speak(sayOf(BY[C.queue[C.pos]])); return; }
+  if (ds.reveal) { const C = P.cover; C.shown = true; render(true); return; }
   if (ds.cv !== undefined) { coverJudge(ds.cv === '1'); return; }
   if (ds.coverAgain) { P.cover = null; render(); return; }
   if (ds.coverSend) { coverFinish(); return; }
@@ -1501,7 +1474,7 @@ document.addEventListener('click', async e => {
   if (ds.submit) { submitTest(); return; }
   if (ds.quit) { if (P.test && P.test.preview) { const T = P.test; P.test = null; if (T.mode !== 'stage') P.view = homeView(); else P.view = 'stage'; render(); } else leaveTest(); return; }
   if (ds.char) { showChar(ds.char); return; }
-  if (ds.tile) { const h = ds.tile; if (P.allHide && !P.allOpen.has(h)) { P.allOpen.add(h); render(true); speak(sayOf(BY[h])); } else showChar(h); return; }
+  if (ds.tile) { const h = ds.tile; if (P.allHide && !P.allOpen.has(h)) { P.allOpen.add(h); render(true); } else showChar(h); return; }
   if (ds.allf) { P.allF = ds.allf; render(true); return; }
   if (ds.detail) { showDetail(ds.detail); return; }
   // 선생님
@@ -1571,7 +1544,7 @@ document.addEventListener('keydown', e => {
   }
 });
 $('#btnBack').onclick = goEconomy;
-$('#logo').onclick = () => { if (!P.d) return; stopSpeech(); if (inTest()) { leaveTest(() => { P.view = homeView(); render(); }); return; } P.view = homeView(); render(); };
+$('#logo').onclick = () => { if (!P.d) return; if (inTest()) { leaveTest(() => { P.view = homeView(); render(); }); return; } P.view = homeView(); render(); };
 window.addEventListener('beforeunload', e => { if (inTest()) { e.preventDefault(); e.returnValue = ''; } });
 
 /* ---------- 연습용 가짜 서버 (localhost ?preview= 일 때만) ---------- */
